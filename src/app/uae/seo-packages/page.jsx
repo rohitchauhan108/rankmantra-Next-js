@@ -500,7 +500,7 @@ export default function RankMantraLandingPage() {
         </section>
 
         {/* 3. TRUSTED UAE BRANDS */}
-        <section
+        {/* <section
           aria-label="Brands we have worked with"
           className="border-b border-gray-100 bg-white py-7 sm:py-9"
         >
@@ -532,7 +532,7 @@ export default function RankMantraLandingPage() {
               </div>
             ))}
           </Marquee>
-        </section>
+        </section> */}
 
         {/* 4. FEATURE PILL STRIP */}
         <div className="bg-white border-b border-gray-100 py-4">

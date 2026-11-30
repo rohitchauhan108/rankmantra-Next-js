@@ -2,6 +2,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import Marquee from "react-fast-marquee";
 import {
   Check,
   MessageCircle,
@@ -497,7 +499,42 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 3. FEATURE PILL STRIP */}
+        {/* 3. TRUSTED UAE BRANDS */}
+        <section
+          aria-label="Brands we have worked with"
+          className="border-b border-gray-100 bg-white py-7 sm:py-9"
+        >
+          <p className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B7280] sm:text-[13px]">
+            Trusted by <span className="text-[#D71920]">150+ brands</span> in
+            the UAE &amp; beyond
+          </p>
+          <Marquee
+            pauseOnHover
+            speed={35}
+            gradient
+            gradientColor="#ffffff"
+            gradientWidth={48}
+            aria-label="Client logos"
+          >
+            {Array.from({ length: 27 }, (_, index) => (
+              <div
+                key={index}
+                className="mx-2 flex h-[76px] w-[148px] items-center justify-center rounded-2xl border border-[#F0ECE7] bg-white px-5 shadow-[0_3px_12px_rgba(17,24,39,0.04)] sm:mx-3 sm:h-[82px] sm:w-[168px]"
+              >
+                <Image
+                  src={`/client-logo/${index + 1}.webp`}
+                  alt={`Client ${index + 1}`}
+                  width={140}
+                  height={56}
+                  className="max-h-12 w-full object-contain"
+                  sizes="168px"
+                />
+              </div>
+            ))}
+          </Marquee>
+        </section>
+
+        {/* 4. FEATURE PILL STRIP */}
         <div className="bg-white border-b border-gray-100 py-4">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-center lg:justify-between gap-4 sm:gap-6">
             {[
@@ -516,7 +553,7 @@ export default function RankMantraLandingPage() {
           </div>
         </div>
 
-        {/* 4. DUBAI-QUALITY SEO COMPARISON SECTION */}
+        {/* 5. DUBAI-QUALITY SEO COMPARISON SECTION */}
         <section className="py-16 lg:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -585,7 +622,7 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 5. PRICING PACKAGES SECTION */}
+        {/* 6. PRICING PACKAGES SECTION */}
         <section id="packages" className="py-16 lg:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="max-w-7xl mx-auto">
@@ -739,7 +776,7 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 6. WHY OUR CLIENTS RANK FASTER (BEIGE BAND) */}
+        {/* 7. WHY OUR CLIENTS RANK FASTER (BEIGE BAND) */}
         <section className="py-16 lg:py-20 bg-[#F3ECE3]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <h2 className="text-[30px] sm:text-[36px] font-extrabold text-[#111827] tracking-tight">
@@ -796,7 +833,7 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 7. RED CALLOUT BANNER */}
+        {/* 8. RED CALLOUT BANNER */}
         <section className="bg-[#D71920] text-white py-7">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <p className="text-[16px] leading-snug">
@@ -827,7 +864,7 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 8. YOUR FIRST 90 DAYS TIMELINE */}
+        {/* 9. YOUR FIRST 90 DAYS TIMELINE */}
         <section id="how-it-works" className="py-16 lg:py-20 bg-white">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <h2 className="text-[30px] sm:text-[36px] font-extrabold text-[#111827] tracking-tight">
@@ -895,7 +932,7 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 9. UAE SEO QUESTIONS (FAQ ACCORDION ON BEIGE) */}
+        {/* 10. UAE SEO QUESTIONS (FAQ ACCORDION ON BEIGE) */}
         <section id="faq" className="py-20 lg:py-24 bg-[#F3ECE3]">
           <div className="max-w-[740px] mx-auto px-5 sm:px-8">
             <h2 className="text-[30px] sm:text-[36px] font-extrabold text-[#111827] text-center tracking-tight">
@@ -966,7 +1003,7 @@ export default function RankMantraLandingPage() {
           </div>
         </section>
 
-        {/* 10. FINAL DARK CTA SECTION */}
+        {/* 11. FINAL DARK CTA SECTION */}
         <section className="bg-[#141416] text-white py-20 lg:py-24">
           <div className="max-w-[820px] mx-auto px-5 sm:px-8 text-center">
             <h2 className="text-[30px] sm:text-[40px] font-extrabold leading-[1.15] tracking-tight text-white">
@@ -1016,24 +1053,95 @@ export default function RankMantraLandingPage() {
               </div>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <button
-                onClick={() =>
-                  openLeadModal("Fill the 1-Minute Free Audit Form")
-                }
-                className="bg-[#D71920] hover:bg-[#B9141A] text-white text-[14px] font-bold px-6 py-3 rounded-full transition-colors cursor-pointer"
-              >
-                Fill the 1-minute form
-              </button>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#16A34A] hover:bg-[#15803D] text-white text-[14px] font-bold px-6 py-3 rounded-full transition-colors"
-              >
-                Chat on WhatsApp
-              </a>
+            <div className="mx-auto mt-8 max-w-[560px] rounded-2xl bg-white p-5 text-left text-[#111827] shadow-[0_16px_45px_rgba(0,0,0,0.28)] sm:p-7">
+              {formSubmitted ? (
+                <div className="py-5 text-center" role="status">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-[#16A34A]">
+                    <CheckCircle2 className="h-7 w-7" />
+                  </div>
+                  <h3 className="text-lg font-extrabold">
+                    Audit request received!
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+                    Thank you, {formData.name}. Our SEO team will review{" "}
+                    {formData.website} and prepare your free audit.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h3 className="text-[17px] font-extrabold">
+                    Get your free audit + AED 599 offer
+                  </h3>
+                  <p className="mt-1 text-[12px] text-[#6B7280]">
+                    It takes 30 seconds. We’ll reply within 24 hours.
+                  </p>
+                  <form
+                    onSubmit={handleFormSubmit}
+                    className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
+                  >
+                    <label className="text-[11px] font-bold text-[#374151]">
+                      Full name
+                      <input
+                        type="text"
+                        required
+                        autoComplete="name"
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-[13px] font-normal focus:border-[#D71920] focus:outline-none"
+                      />
+                    </label>
+                    <label className="text-[11px] font-bold text-[#374151]">
+                      Email address
+                      <input
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-[13px] font-normal focus:border-[#D71920] focus:outline-none"
+                      />
+                    </label>
+                    <label className="text-[11px] font-bold text-[#374151] sm:col-span-2">
+                      Website URL
+                      <input
+                        type="url"
+                        required
+                        placeholder="https://yourwebsite.com"
+                        autoComplete="url"
+                        value={formData.website}
+                        onChange={(e) =>
+                          setFormData({ ...formData, website: e.target.value })
+                        }
+                        className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-[13px] font-normal focus:border-[#D71920] focus:outline-none"
+                      />
+                    </label>
+                    <label className="text-[11px] font-bold text-[#374151] sm:col-span-2">
+                      WhatsApp number
+                      <input
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        placeholder="+971 50 123 4567"
+                        value={formData.whatsapp}
+                        onChange={(e) =>
+                          setFormData({ ...formData, whatsapp: e.target.value })
+                        }
+                        className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-[13px] font-normal focus:border-[#D71920] focus:outline-none"
+                      />
+                    </label>
+                    <button
+                      type="submit"
+                      className="sm:col-span-2 rounded-full bg-[#D71920] px-5 py-3 text-[13px] font-bold text-white transition-colors hover:bg-[#B9141A]"
+                    >
+                      Claim AED 599 offer
+                    </button>
+                  </form>
+                </>
+              )}
             </div>
 
             <p className="mt-5 text-[11.5px] text-gray-400">

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from "react";
+import React from "react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
 const TermsAndConditions = () => {

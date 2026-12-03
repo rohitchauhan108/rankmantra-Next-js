@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useEffect } from 'react'
+import { useRef } from 'react'
 import emailjs from "@emailjs/browser"
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'

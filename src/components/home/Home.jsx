@@ -5,7 +5,6 @@ import NavBar from '@/components/ui/NavBar'
 import Hero from './Hero'
 import About from './About'
 import Services from '@/components/services/Services'
-// import Portfolio from '@/components/portfolio/Portfolio'
 import Clients from './Clients'
 import Team from './Team'
 import Contact from '@/components/contact/Contact'
@@ -32,10 +31,6 @@ const Home = () => {
       </section>
 
       <WhyChooseUs />
-
-      {/* <section id="portfolio" className="w-full max-h-fit py-20 lg:px-10 overflow-hidden border-b border-orange-100">
-        <Portfolio />
-      </section> */}
 
       <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden border-b border-orange-100">
         <Team />

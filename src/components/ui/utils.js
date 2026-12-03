@@ -1,7 +1,7 @@
-import { Circle, Link, OrigamiIcon, Search, WebhookIcon, Server, Cloud, Layout, Users, Zap, Database, Globe, ArrowRightLeft } from "lucide-react";
+import { Circle, OrigamiIcon, Search, WebhookIcon } from "lucide-react";
 import { DraftingCompass } from "lucide-react";
 import { MdDesignServices, MdDeveloperBoard, MdEco, MdLogoDev } from "react-icons/md";
-import { SiErpnext, SiShopify, SiWebstorm, SiWix, SiWordpress } from "react-icons/si";
+import { SiShopify, SiWebstorm, SiWix, SiWordpress } from "react-icons/si";
 import { FaCode, FaSearch, FaShareAlt } from "react-icons/fa";
 
 const websiteServiceColumns = [

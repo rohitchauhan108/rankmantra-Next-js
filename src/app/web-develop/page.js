@@ -1,13 +1,12 @@
 "use client";
 import { useRef } from "react";
 import emailjs from "@emailjs/browser";
-import React, { useEffect } from "react";
+import React from "react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
 import Image from "next/image";
 import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
 import { TfiEmail } from "react-icons/tfi";
-import { fromJSON } from "postcss";
 import { StructuredData, webDevelopmentSchema } from "@/components/ui/StructuredData";
 
 const WebDevelopPage = () => {

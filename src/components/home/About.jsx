@@ -1,30 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import CtaButton from "../ui/CtaButton";
 import { BsPeople } from "react-icons/bs";
 import Image from "next/image";
 
 const About = () => {
-  const [show, setShow] = useState(false);
-
-  const videoStartHandler = () => {
-    const video = document.querySelector("#video");
-    if (video) {
-      video.currentTime = 0;
-      video.load();
-      setShow(true);
-    }
-  };
-
-  const clickHandler = () => {
-    const video = document.querySelector("#video");
-    if (video) {
-      video.pause();
-      setShow(false);
-    }
-  };
-
   return (
     <div className="relative lg:mx-30">
       <h2 className="mb-10 text-3xl font-semibold text-center text-[#7A6960]">

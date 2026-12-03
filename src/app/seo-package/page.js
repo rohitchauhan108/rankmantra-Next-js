@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
@@ -89,7 +89,7 @@ const SEOPage = () => {
       <section className="relative w-full h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 scale-105">
           <Image
-            src="/img/seo.webp"
+            src="/seo.webp"
             alt="SEO Packages Hero"
             fill
             className="object-cover opacity-60 grayscale-[20%] animate-slow-zoom"

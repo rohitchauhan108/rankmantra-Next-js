@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from "react";
+import React from "react";
 import { FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 
@@ -10,19 +10,19 @@ const Team = () => {
       name: "Priyanka Anand",
       role: "CEO",
       linkedin: "https://www.linkedin.com/in/priyanka-anand-13a359b6/",
-      img: "/img/team/ceo.jpeg"
+      img: "/team/ceo.jpeg"
     },
     {
       name: "Abhishek Anand",
       role: "Co-Founder",
       linkedin: "https://www.linkedin.com/in/abhishek-anand-47265815/",
-      img: "/img/team/founder.jpeg"
+      img: "/team/founder.jpeg"
     },
     {
       name: "Paras Arora",
       role: "Director",
       linkedin: "https://www.linkedin.com/in/paras-arora-7289253b/",
-      img: "/img/team/director.jpg"
+      img: "/team/director.jpg"
     }
   ];
 

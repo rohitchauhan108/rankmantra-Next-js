@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
-import Contact from "@/components/contact/Contact";
 import Image from "next/image";
 import {
   IoLocationOutline,

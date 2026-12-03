@@ -1,6 +1,6 @@
 "use client";
 import emailjs from "@emailjs/browser";
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
 import Image from "next/image";

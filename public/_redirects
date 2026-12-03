@@ -1,2 +1,3 @@
 /search /seo/ 301
 /search/ /seo/ 301
+/img/*  /:splat  301

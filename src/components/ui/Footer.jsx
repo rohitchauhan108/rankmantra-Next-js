@@ -38,7 +38,7 @@ const Footer = () => {
             </span>
           </p>
 
-          <p className="font-medium mt-2">
+          <div className="font-medium mt-2">
             Phone:
             <div className="flex flex-col gap-1 mt-1">
               <a href="tel:+918979249912" className="font-normal hover:text-red-600">
@@ -52,7 +52,7 @@ const Footer = () => {
                 +91 7055596464
               </a>
             </div>
-          </p>
+          </div>
 
           <p className="font-medium">
             Email:
@@ -113,7 +113,7 @@ const Footer = () => {
             <Link href="/uk/seo-services" onClick={scrollToTop} className="hover:text-red-600">SEO Services UK</Link>
             <Link href="/us/seo-services" onClick={scrollToTop} className="hover:text-red-600">SEO Company USA</Link>
             <Link href="/uae/seo-services" onClick={scrollToTop} className="hover:text-red-600">SEO Services Dubai & UAE</Link>
-            <Link href="/uae/seo-packages" onClick={scrollToTop} className="hover:text-red-600">SEO Packages Dubai & UAE</Link>
+            <Link href="/seo/dubai-packages" onClick={scrollToTop} className="hover:text-red-600">SEO Packages Dubai & UAE</Link>
 
           </div>
 

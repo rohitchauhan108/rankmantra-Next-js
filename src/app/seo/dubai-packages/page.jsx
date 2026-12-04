@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import Image from 'next/image'
+import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowRight,
@@ -11,162 +11,164 @@ import {
   Settings2,
   ShoppingBag,
   Sparkles,
-} from 'lucide-react'
-import NavBar from '@/components/ui/NavBar'
-import Footer from '@/components/ui/Footer'
-import FaqAccordion from './FaqAccordion'
+} from "lucide-react";
+import NavBar from "@/components/ui/NavBar";
+import Footer from "@/components/ui/Footer";
+import FaqAccordion from "./FaqAccordion";
 
 export const metadata = {
-  title: 'SEO Packages Dubai & UAE from AED 599 | RankMantra',
+  title: "SEO Packages Dubai & UAE from AED 599 | RankMantra",
   description:
-    'Grow your business with affordable, AI-powered SEO services in Dubai and across the UAE. Explore RankMantra SEO packages starting at AED 599/month.',
+    "Grow your business with affordable, AI-powered SEO services in Dubai and across the UAE. Explore RankMantra SEO packages starting at AED 599/month.",
   alternates: {
-    canonical: 'https://rankmantra.com/seo/dubai-packages/',
+    canonical: "https://rankmantra.com/seo/dubai-packages/",
   },
-}
+};
 
 const benefits = [
   {
-    title: 'Affordable SEO Packages',
-    description: 'Professional SEO services starting at just AED 599/month.',
+    title: "Affordable SEO Packages",
+    description: "Professional SEO services starting at just AED 599/month.",
     icon: BarChart3,
   },
   {
-    title: 'AI-Powered SEO',
-    description: 'Smart keyword research and advanced SEO optimization.',
+    title: "AI-Powered SEO",
+    description: "Smart keyword research and advanced SEO optimization.",
     icon: Sparkles,
   },
   {
-    title: 'Local SEO Expertise',
-    description: 'Reach customers in Dubai, Abu Dhabi, Sharjah, and across the UAE.',
+    title: "Local SEO Expertise",
+    description:
+      "Reach customers in Dubai, Abu Dhabi, Sharjah, and across the UAE.",
     icon: MapPin,
   },
   {
-    title: 'English & Arabic SEO',
-    description: 'Connect with customers searching in both languages.',
+    title: "English & Arabic SEO",
+    description: "Connect with customers searching in both languages.",
     icon: Globe2,
   },
   {
-    title: 'Transparent Reporting',
-    description: 'Track keyword rankings and SEO progress with monthly reports.',
+    title: "Transparent Reporting",
+    description:
+      "Track keyword rankings and SEO progress with monthly reports.",
     icon: Search,
   },
   {
-    title: 'Dedicated Support',
-    description: 'Get clear updates and assistance whenever you need them.',
+    title: "Dedicated Support",
+    description: "Get clear updates and assistance whenever you need them.",
     icon: Settings2,
   },
-]
+];
 
 const services = [
   {
-    title: 'Technical SEO',
+    title: "Technical SEO",
     description:
-      'Improve website health, indexing, loading speed, and technical performance.',
+      "Improve website health, indexing, loading speed, and technical performance.",
     icon: Settings2,
   },
   {
-    title: 'On-Page SEO',
+    title: "On-Page SEO",
     description:
-      'Optimize website pages, titles, meta descriptions, headings, and content.',
+      "Optimize website pages, titles, meta descriptions, headings, and content.",
     icon: Search,
   },
   {
-    title: 'Keyword Research',
+    title: "Keyword Research",
     description:
-      'Discover valuable keywords and search opportunities for your business.',
+      "Discover valuable keywords and search opportunities for your business.",
     icon: BarChart3,
   },
   {
-    title: 'Local SEO',
+    title: "Local SEO",
     description:
-      'Optimize your Google Business Profile and improve visibility in local searches.',
+      "Optimize your Google Business Profile and improve visibility in local searches.",
     icon: MapPin,
   },
   {
-    title: 'AI SEO Optimization',
+    title: "AI SEO Optimization",
     description:
-      'Use AI-powered research and optimization strategies to improve search visibility.',
+      "Use AI-powered research and optimization strategies to improve search visibility.",
     icon: Sparkles,
   },
   {
-    title: 'E-commerce SEO',
+    title: "E-commerce SEO",
     description:
-      'Optimize product pages, category pages, and site structure to attract buyers.',
+      "Optimize product pages, category pages, and site structure to attract buyers.",
     icon: ShoppingBag,
   },
-]
+];
 
 const starterFeatures = [
-  '15 target keywords (English or Arabic)',
-  'AI SEO keyword gap & search intent research',
-  'On-page optimization of key pages',
-  'Technical health fixes & speed checks',
-  'Google Business Profile optimization',
-  'Monthly keyword ranking report',
-]
+  "15 target keywords (English or Arabic)",
+  "AI SEO keyword gap & search intent research",
+  "On-page optimization of key pages",
+  "Technical health fixes & speed checks",
+  "Google Business Profile optimization",
+  "Monthly keyword ranking report",
+];
 
 const growthFeatures = [
-  'Advanced AI SEO optimization & content briefs',
-  'E-commerce product & category SEO',
-  'Product, Review & FAQ schema implementation',
-  'Dedicated SEO support manager',
-  'Advanced optimization for competitive keywords',
-  'Customized growth strategy',
-]
+  "Advanced AI SEO optimization & content briefs",
+  "E-commerce product & category SEO",
+  "Product, Review & FAQ schema implementation",
+  "Dedicated SEO support manager",
+  "Advanced optimization for competitive keywords",
+  "Customized growth strategy",
+];
 
 const steps = [
   {
-    number: '01',
-    title: 'Website Analysis',
+    number: "01",
+    title: "Website Analysis",
     description:
-      'We review your website, existing SEO performance, and competitors.',
+      "We review your website, existing SEO performance, and competitors.",
   },
   {
-    number: '02',
-    title: 'Keyword Research',
+    number: "02",
+    title: "Keyword Research",
     description:
-      'We identify relevant keywords and opportunities for your business.',
+      "We identify relevant keywords and opportunities for your business.",
   },
   {
-    number: '03',
-    title: 'SEO Implementation',
+    number: "03",
+    title: "SEO Implementation",
     description:
-      'We optimize your website, improve technical issues, and work on search visibility.',
+      "We optimize your website, improve technical issues, and work on search visibility.",
   },
   {
-    number: '04',
-    title: 'Monitor & Improve',
+    number: "04",
+    title: "Monitor & Improve",
     description:
-      'We track keyword rankings, analyze progress, and share monthly reports.',
+      "We track keyword rankings, analyze progress, and share monthly reports.",
   },
-]
+];
 
 const faqs = [
   {
-    question: 'What does the AED 599 SEO package include?',
+    question: "What does the AED 599 SEO package include?",
     answer:
-      'The Starter plan covers 15 target keywords with AI-assisted SEO: keyword research, on-page optimisation, technical fixes and a monthly ranking report.',
+      "The Starter plan covers 15 target keywords with AI-assisted SEO: keyword research, on-page optimisation, technical fixes and a monthly ranking report.",
   },
   {
-    question: 'How fast will my website rank in the UAE?',
+    question: "How fast will my website rank in the UAE?",
     answer:
-      'Most sites see early movement on lower-competition keywords within 6–8 weeks. Competitive Dubai keywords usually take 3–6 months. We report progress every month.',
+      "Most sites see early movement on lower-competition keywords within 6–8 weeks. Competitive Dubai keywords usually take 3–6 months. We report progress every month.",
   },
   {
-    question: 'What is AI SEO?',
+    question: "What is AI SEO?",
     answer:
-      'We use AI tools to find keyword gaps, cluster search intent and draft optimised content faster, then our SEO team reviews every change so your pages read well for people, Google and AI answer engines.',
+      "We use AI tools to find keyword gaps, cluster search intent and draft optimised content faster, then our SEO team reviews every change so your pages read well for people, Google and AI answer engines.",
   },
   {
-    question: 'Do you work with e-commerce stores?',
+    question: "Do you work with e-commerce stores?",
     answer:
-      'Yes. The Growth plan is built for online stores on Shopify, WooCommerce and other platforms, with product and category page optimisation and a dedicated support contact.',
+      "Yes. The Growth plan is built for online stores on Shopify, WooCommerce and other platforms, with product and category page optimisation and a dedicated support contact.",
   },
-]
+];
 
 const whatsappUrl =
-  'https://wa.me/918979249912?text=Hi%20RankMantra%2C%20I%27d%20like%20to%20know%20more%20about%20your%20SEO%20packages%20for%20Dubai%20and%20the%20UAE.'
+  "https://wa.me/918979249912?text=Hi%20RankMantra%2C%20I%27d%20like%20to%20know%20more%20about%20your%20SEO%20packages%20for%20Dubai%20and%20the%20UAE.";
 
 function SectionHeading({ eyebrow, children, description, light = false }) {
   return (
@@ -174,7 +176,7 @@ function SectionHeading({ eyebrow, children, description, light = false }) {
       {eyebrow && (
         <p
           className={`mb-3 text-xs font-bold uppercase tracking-[0.2em] ${
-            light ? 'text-red-200' : 'text-red-600'
+            light ? "text-red-200" : "text-red-600"
           }`}
         >
           {eyebrow}
@@ -182,7 +184,7 @@ function SectionHeading({ eyebrow, children, description, light = false }) {
       )}
       <h2
         className={`text-3xl font-bold leading-tight sm:text-4xl ${
-          light ? 'text-white' : 'text-zinc-900'
+          light ? "text-white" : "text-zinc-900"
         }`}
       >
         {children}
@@ -190,14 +192,14 @@ function SectionHeading({ eyebrow, children, description, light = false }) {
       {description && (
         <p
           className={`mt-4 text-base leading-7 sm:text-lg ${
-            light ? 'text-white/75' : 'text-zinc-600'
+            light ? "text-white/75" : "text-zinc-600"
           }`}
         >
           {description}
         </p>
       )}
     </div>
-  )
+  );
 }
 
 function DubaiPackagesPage() {
@@ -226,13 +228,13 @@ function DubaiPackagesPage() {
               RankMantra · SEO Services in Dubai & UAE
             </p>
             <h1 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight text-zinc-950 sm:text-5xl md:text-6xl lg:text-7xl">
-              Grow Your Business with Expert{' '}
+              Grow Your Business with Expert{" "}
               <span className="text-red-600">SEO Services</span> in Dubai
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
               Get your business found on Google. Rank higher, attract more
-              customers, and generate quality leads with affordable,
-              AI-powered SEO solutions for Dubai and UAE businesses.
+              customers, and generate quality leads with affordable, AI-powered
+              SEO solutions for Dubai and UAE businesses.
             </p>
             <p className="mx-auto mt-3 max-w-3xl text-sm leading-6 text-zinc-500 sm:text-base">
               We combine smart SEO strategies, keyword research, technical
@@ -265,13 +267,18 @@ function DubaiPackagesPage() {
 
         <section className="px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-            <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-red-600">
+            {/* Left Side Content */}
+            <div className="text-left">
+              <p className="mb-3 inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.2em] text-red-600">
                 Why choose RankMantra?
               </p>
               <h2 className="text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl">
-                SEO That Focuses on Your Business Growth
+                SEO That <span className="text-red-700">Focuses on Your</span>{" "}
+                Business <span className="text-red-700">Growth</span>
               </h2>
+              {/* Left-aligned decorative line under heading */}
+              <div className="mt-4 flex items-start justify-start">
+              </div>
               <p className="mt-5 leading-7 text-zinc-600">
                 We help businesses improve their Google visibility through
                 practical SEO strategies designed around their goals and target
@@ -284,13 +291,15 @@ function DubaiPackagesPage() {
                 Explore affordable packages <ArrowRight size={16} />
               </a>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+
+            {/* Right Side Cards */}
+            <div className="grid gap-6 pt-4 sm:grid-cols-2 sm:gap-6">
               {benefits.map(({ title, description, icon: Icon }) => (
                 <article
                   key={title}
-                  className="rounded-2xl border border-zinc-100 bg-white p-5 shadow-[0_8px_30px_-20px_rgba(24,24,27,0.35)]"
+                  className="relative rounded-2xl border border-red-600 bg-white p-5 pt-8 shadow-[0_8px_30px_-20px_rgba(24,24,27,0.35)]"
                 >
-                  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                  <span className="absolute -left-4 -top-4 flex h-12 w-12 items-center justify-center rounded-full border-[5px] border-white bg-red-600 text-white shadow-sm">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <h3 className="text-base font-bold text-zinc-900">{title}</h3>
@@ -315,7 +324,7 @@ function DubaiPackagesPage() {
               {services.map(({ title, description, icon: Icon }) => (
                 <article
                   key={title}
-                  className="group rounded-2xl border border-zinc-100 bg-white p-6 transition hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/5"
+                  className="group rounded-2xl border border-red-300 bg-white p-6 transition hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/5"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white">
                     <Icon size={21} aria-hidden="true" />
@@ -332,7 +341,10 @@ function DubaiPackagesPage() {
           </div>
         </section>
 
-        <section id="packages" className="scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+        <section
+          id="packages"
+          className="scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20 lg:py-24"
+        >
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               eyebrow="SEO packages & pricing"
@@ -457,14 +469,12 @@ function DubaiPackagesPage() {
               {steps.map((step) => (
                 <article
                   key={step.number}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                  className="relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 pt-8"
                 >
-                  <p className="text-sm font-bold tracking-[0.18em] text-red-400">
+                  <p className="absolute -left-4 -top-4 flex h-11 w-11 items-center justify-center rounded-full border-[5px] border-black bg-white text-sm font-bold tracking-[0.18em] text-black">
                     {step.number}
                   </p>
-                  <h3 className="mt-5 text-lg font-bold text-white">
-                    {step.title}
-                  </h3>
+                  <h3 className="text-lg font-bold text-white">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-white/65">
                     {step.description}
                   </p>
@@ -497,8 +507,8 @@ function DubaiPackagesPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-white/85">
               Give your business the online visibility it deserves. Start with
-              our affordable AED 599 SEO package and take the first step
-              towards better rankings, more visibility, and quality leads.
+              our affordable AED 599 SEO package and take the first step towards
+              better rankings, more visibility, and quality leads.
             </p>
             <p className="mt-6 font-bold">Get Your Free SEO Consultation</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -526,7 +536,7 @@ function DubaiPackagesPage() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default DubaiPackagesPage
+export default DubaiPackagesPage;

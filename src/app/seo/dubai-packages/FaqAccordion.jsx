@@ -1,20 +1,24 @@
 'use client'
 
 import { useState } from 'react'
+import { Plus } from 'lucide-react'
 
 export default function FaqAccordion({ faqs }) {
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
-    <div className="mt-9 divide-y divide-zinc-200">
+    <div className="space-y-3.5">
       {faqs.map(({ question, answer }, index) => {
         const isOpen = openIndex === index
         const questionId = `dubai-seo-faq-question-${index}`
         const answerId = `dubai-seo-faq-answer-${index}`
 
         return (
-          <div key={question} className="py-5">
-            <h3>
+          <div
+            key={question}
+            className="rounded-xl border border-zinc-100 bg-white shadow-[0_6px_24px_-14px_rgba(24,24,27,0.25)]"
+          >
+            <h3 className="!text-zinc-900">
               <button
                 id={questionId}
                 type="button"
@@ -25,17 +29,17 @@ export default function FaqAccordion({ faqs }) {
                     currentIndex === index ? null : index,
                   )
                 }
-                className="flex w-full cursor-pointer items-center justify-between gap-5 text-left text-base font-bold text-zinc-900 sm:text-lg"
+                className="flex w-full cursor-pointer items-center justify-between gap-5 px-5 py-4 text-left font-sans text-[15px] font-medium text-zinc-900 sm:px-6 sm:py-[18px] sm:text-base"
               >
                 {question}
-                <span
+                <Plus
+                  size={20}
+                  strokeWidth={3}
                   aria-hidden="true"
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xl leading-none text-red-600 transition-transform ${
+                  className={`shrink-0 text-red-600 transition-transform duration-300 ${
                     isOpen ? 'rotate-45' : ''
                   }`}
-                >
-                  +
-                </span>
+                />
               </button>
             </h3>
             <div
@@ -43,7 +47,7 @@ export default function FaqAccordion({ faqs }) {
               role="region"
               aria-labelledby={questionId}
               hidden={!isOpen}
-              className="max-w-3xl pt-3 pr-10 text-sm leading-7 text-zinc-600 sm:text-base"
+              className="px-5 pb-5 pr-12 text-sm leading-7 text-zinc-600 sm:px-6"
             >
               {answer}
             </div>

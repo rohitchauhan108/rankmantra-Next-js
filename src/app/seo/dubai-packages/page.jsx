@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Poppins } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import {
   ArrowRight,
   BadgeCheck,
@@ -13,7 +13,6 @@ import {
   FileText,
   Languages,
   MapPin,
-  Megaphone,
   MessageCircle,
   Phone,
   Search,
@@ -28,11 +27,11 @@ import FaqAccordion from "./FaqAccordion";
 import LeadForm, { TrackedLink } from "./LeadForm";
 import styles from "./dubai.module.css";
 
-const poppins = Poppins({
+// Variable font: one file covers every weight used on the page (400-800).
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-jakarta",
 });
 
 export const metadata = {
@@ -74,32 +73,32 @@ const trustPoints = [
 const services = [
   {
     title: "On-Page SEO",
-    description: "Optimize your website for better rankings",
+    description: "Titles, headings and copy that match what Dubai customers search.",
     icon: Search,
   },
   {
     title: "Off-Page SEO",
-    description: "Build authority with high-quality backlinks",
+    description: "High-quality backlinks that build your site's authority.",
     icon: ChartColumnIncreasing,
   },
   {
     title: "Local SEO",
-    description: "Get found in your local area in Dubai",
+    description: "A Google Maps listing that shows up in 'near me' searches.",
     icon: MapPin,
   },
   {
     title: "Technical SEO",
-    description: "Improve site performance and crawlability",
-    icon: Megaphone,
+    description: "Faster pages, clean structure and schema Google can read.",
+    icon: Cog,
   },
   {
     title: "Content Strategy",
-    description: "Get engaging content that ranks",
+    description: "Pages and articles written to rank, in English or Arabic.",
     icon: FileText,
   },
   {
     title: "SEO Analytics",
-    description: "Track performance & measure growth",
+    description: "Monthly reports on rankings, traffic and leads.",
     icon: ChartLine,
   },
 ];
@@ -131,19 +130,25 @@ const whyUs = [
 
 const steps = [
   {
+    when: "Kick-off",
     title: "Strategy & Analysis",
     description: "We audit your website, keywords and competitors.",
     icon: FileSearch,
+    deliverables: ["Free SEO audit", "AI keyword gap research", "Competitor review"],
   },
   {
+    when: "Ongoing",
     title: "Optimization",
     description: "We implement proven on-page, technical & local SEO.",
     icon: Cog,
+    deliverables: ["On-page fixes on key pages", "Speed & technical health", "Google Business Profile"],
   },
   {
+    when: "Every month",
     title: "Growth & Reporting",
     description: "We track rankings and report progress every month.",
     icon: ChartColumnIncreasing,
+    deliverables: ["Keyword ranking report", "Traffic & leads review", "Next month's priorities"],
   },
 ];
 
@@ -196,13 +201,129 @@ const faqSchema = {
   })),
 };
 
-function Eyebrow({ children }) {
+function Eyebrow({ children, align = "center" }) {
   return (
-    <p className="flex items-center justify-center gap-3 text-sm font-semibold text-red-600">
+    <p
+      className={`flex items-center gap-3 text-sm font-semibold text-red-600 ${
+        align === "center" ? "justify-center" : ""
+      }`}
+    >
       <span aria-hidden="true" className="h-px w-6 bg-red-600" />
       {children}
-      <span aria-hidden="true" className="h-px w-6 bg-red-600" />
+      {align === "center" && <span aria-hidden="true" className="h-px w-6 bg-red-600" />}
     </p>
+  );
+}
+
+/* Small tag naming the service behind each part of the search result. */
+function ServiceTag({ children }) {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-semibold leading-none text-white shadow-sm shadow-red-600/30">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white" />
+      {children}
+    </span>
+  );
+}
+
+/* Illustration: a Google-style result page with the client in position one,
+   each part labelled with the service that earns it. */
+function SerpPreview() {
+  return (
+    <figure className="relative">
+      <div
+        aria-hidden="true"
+        className="absolute -inset-4 -z-10 rounded-[32px] bg-[radial-gradient(70%_60%_at_70%_20%,rgba(220,38,38,0.16),transparent_70%)]"
+      />
+      <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-[0_40px_80px_-40px_rgba(26,29,46,0.45)]">
+        {/* Search bar */}
+        <div className="flex items-center gap-3 border-b border-zinc-100 bg-zinc-50/80 px-5 py-4">
+          <div className="flex flex-1 items-center gap-3 rounded-full bg-white px-4 py-2.5 shadow-sm ring-1 ring-zinc-200">
+            <Search size={16} className="text-zinc-400" aria-hidden="true" />
+            <span className="text-sm text-zinc-800">seo company in dubai</span>
+            <span aria-hidden="true" className={`${styles.caret} ml-[-6px] h-4 w-px bg-zinc-800`} />
+          </div>
+        </div>
+
+        <div className="space-y-5 p-5 sm:p-6">
+          {/* Result in position one */}
+          <div className="relative rounded-2xl bg-red-50/60 p-4 ring-1 ring-red-200 sm:p-5">
+            <span className="absolute -left-2.5 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 text-[11px] font-bold text-white ring-4 ring-white">
+              1
+            </span>
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-red-600 ring-1 ring-zinc-200">
+                  Y
+                </span>
+                <div className="leading-tight">
+                  <p className="text-[13px] text-zinc-800">Your Business</p>
+                  <p className="text-[11px] text-zinc-500">yourbusiness.ae › services</p>
+                </div>
+              </div>
+              <ServiceTag>On-page SEO</ServiceTag>
+            </div>
+            <p className="mt-2 text-[17px] font-semibold leading-snug text-[#1a0dab]">
+              Trusted Services in Dubai | Your Business
+            </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-2">
+              <span className="text-[12px] text-zinc-600">Rating 4.9</span>
+              <span aria-hidden="true" className="text-[13px] tracking-[1px] text-amber-500">
+                ★★★★★
+              </span>
+              <span className="text-[12px] text-zinc-500">(128)</span>
+              <ServiceTag>Schema</ServiceTag>
+            </div>
+            <p className="mt-1.5 max-w-md text-[13px] leading-5 text-zinc-600">
+              Serving customers across Dubai, Abu Dhabi &amp; Sharjah. Get a
+              free quote today.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {["Pricing", "Services", "Contact"].map((link) => (
+                <span
+                  key={link}
+                  className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[12px] text-[#1a0dab]"
+                >
+                  {link}
+                </span>
+              ))}
+              <ServiceTag>Technical SEO</ServiceTag>
+            </div>
+          </div>
+
+          {/* Map listing */}
+          <div className="flex items-center gap-4 rounded-2xl border border-zinc-100 p-3 pr-4">
+            <div
+              aria-hidden="true"
+              className={`${styles.mapTile} relative h-16 w-20 shrink-0 overflow-hidden rounded-xl`}
+            >
+              <MapPin
+                size={22}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 fill-red-600 text-white"
+              />
+            </div>
+            <div className="min-w-0 flex-1 leading-tight">
+              <p className="text-[13px] font-semibold text-zinc-900">Your Business</p>
+              <p className="mt-1 text-[12px] text-zinc-500">
+                4.9 <span className="text-amber-500">★</span> · Business Bay, Dubai
+              </p>
+              <p className="mt-1 text-[12px] font-medium text-green-700">Open now</p>
+            </div>
+            <ServiceTag>Local SEO</ServiceTag>
+          </div>
+
+          {/* Competitors, pushed down */}
+          <div aria-hidden="true" className="space-y-2 px-1 opacity-60">
+            <div className="h-2.5 w-28 rounded-full bg-zinc-200" />
+            <div className="h-3.5 w-3/4 rounded-full bg-zinc-300" />
+            <div className="h-2.5 w-full rounded-full bg-zinc-100" />
+            <div className="h-2.5 w-2/3 rounded-full bg-zinc-100" />
+          </div>
+        </div>
+      </div>
+      <figcaption className="mt-4 text-center text-xs text-zinc-500">
+        What our SEO work looks like on Google: your business above competitors.
+      </figcaption>
+    </figure>
   );
 }
 
@@ -250,7 +371,7 @@ function FeatureList({ items }) {
 function DubaiPackagesPage() {
   return (
     <div
-      className={`${poppins.variable} ${styles.page} overflow-hidden bg-white text-zinc-800`}
+      className={`${jakarta.variable} ${styles.page} overflow-hidden bg-white text-zinc-800`}
     >
       <StructuredData id="dubai-seo-faq-schema" schema={faqSchema} />
       <NavBar />
@@ -394,36 +515,42 @@ function DubaiPackagesPage() {
         </section>
 
         {/* ───────────── Services ───────────── */}
-        <section className="relative px-5 py-16 sm:px-8 lg:py-20">
+        <section className="relative px-5 py-16 sm:px-8 lg:py-24">
           <div
             aria-hidden="true"
             className={`${styles.dots} absolute left-6 top-8 hidden h-24 w-28 opacity-70 lg:block`}
           />
-          <div className="mx-auto max-w-5xl">
-            <Eyebrow>Our SEO Services</Eyebrow>
-            <h2 className="mx-auto mt-4 max-w-xl text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[38px]">
-              Comprehensive <span className="text-red-600">SEO</span> Solutions for Your Business
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-6 text-zinc-600 sm:text-base">
-              From on-page optimization to local SEO, we provide end-to-end SEO
-              services to help you dominate search results.
-            </p>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(({ title, description, icon: Icon }) => (
-                <article
-                  key={title}
-                  className={`${styles.cardShadow} group rounded-2xl border border-zinc-100 bg-white p-7 transition hover:-translate-y-1`}
-                >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100 transition group-hover:bg-red-600 group-hover:text-white">
-                    <Icon size={26} strokeWidth={2.2} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold !text-zinc-900">{title}</h3>
-                  <p className="mt-1.5 max-w-[200px] text-sm leading-6 text-zinc-600">
-                    {description}
-                  </p>
-                </article>
-              ))}
+          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div>
+              <Eyebrow align="left">Our SEO Services</Eyebrow>
+              <h2 className="mt-4 max-w-xl text-3xl font-bold leading-tight !text-zinc-900 sm:text-[40px]">
+                Everything it takes to rank first in Dubai
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
+                From on-page optimization to local SEO, we handle every part of
+                your Google listing, so customers find you before your
+                competitors.
+              </p>
+              <ul className="mt-9 grid overflow-hidden rounded-3xl border border-zinc-200 bg-white sm:grid-cols-2">
+                {services.map(({ title, description, icon: Icon }, i) => (
+                  <li
+                    key={title}
+                    className={`group flex gap-4 border-zinc-200 p-5 transition-colors hover:bg-red-50/50 sm:p-6 ${
+                      i > 0 ? "border-t" : ""
+                    } ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""}`}
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600 ring-1 ring-red-100 transition-colors group-hover:bg-red-600 group-hover:text-white">
+                      <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-bold !text-zinc-900">{title}</h3>
+                      <p className="mt-1 text-sm leading-6 text-zinc-600">{description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
+            <SerpPreview />
           </div>
         </section>
 
@@ -435,7 +562,7 @@ function DubaiPackagesPage() {
           <div className="mx-auto max-w-5xl">
             <Eyebrow>SEO Packages &amp; Pricing</Eyebrow>
             <h2 className="mt-4 text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[38px]">
-              Choose the Right <span className="text-red-600">SEO</span> Package
+              Choose the right SEO package
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-zinc-600 sm:text-base">
               Simple, transparent pricing for startups, local businesses and
@@ -557,33 +684,39 @@ function DubaiPackagesPage() {
         </section>
 
         {/* ───────────── Process ───────────── */}
-        <section id="process" className="scroll-mt-20 px-5 pb-16 sm:px-8 lg:pb-20">
+        <section id="process" className="scroll-mt-20 px-5 pb-16 sm:px-8 lg:pb-24">
           <div className="mx-auto max-w-6xl">
             <Eyebrow>Our Process</Eyebrow>
             <h2 className="mt-4 text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[38px]">
-              Our Simple 3-Step <span className="text-red-600">SEO</span> Process
+              How we get you ranking
             </h2>
             <p className="mt-3 text-center text-sm text-zinc-600 sm:text-base">
-              A hassle-free process to get you on top of search results.
+              Three steps, with a clear report every month.
             </p>
-            <ol className="mt-12 grid items-center gap-10 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4 lg:gap-8">
-              {steps.map(({ title, description, icon: Icon }, i) => (
-                <li key={title} className="contents">
-                  <article
-                    className={`${styles.cardShadow} relative rounded-2xl border border-zinc-100 bg-white px-6 pb-7 pt-10 text-center`}
-                  >
-                    <span className="absolute -top-4 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white ring-4 ring-white">
-                      {i + 1}
+            <ol className={`${styles.timeline} relative mt-14 grid gap-12 md:grid-cols-3 md:gap-8`}>
+              {steps.map(({ when, title, description, icon: Icon, deliverables }, i) => (
+                <li key={title} className="relative pl-16 md:pl-0">
+                  <div className="absolute left-0 top-0 md:static md:flex md:items-center md:gap-3">
+                    <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-red-600/30 ring-8 ring-white">
+                      <Icon size={22} strokeWidth={2} aria-hidden="true" />
                     </span>
-                    <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-600">
-                      <Icon size={30} strokeWidth={1.8} className={i === 1 ? "text-zinc-900" : ""} aria-hidden="true" />
+                    <span className="relative z-10 hidden rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 md:inline-block">
+                      {when}
                     </span>
-                    <h3 className="mt-4 text-lg font-bold !text-zinc-900">{title}</h3>
-                    <p className="mx-auto mt-1 max-w-[210px] text-sm leading-6 text-zinc-600">{description}</p>
-                  </article>
-                  {i < steps.length - 1 && (
-                    <ArrowRight size={22} className="mx-auto hidden text-red-600 md:block" aria-hidden="true" />
-                  )}
+                  </div>
+                  <p className="text-xs font-semibold text-zinc-500 md:hidden">{when}</p>
+                  <h3 className="mt-1 text-xl font-bold !text-zinc-900 md:mt-6">
+                    <span className="text-red-600">{i + 1}.</span> {title}
+                  </h3>
+                  <p className="mt-2 max-w-xs text-sm leading-6 text-zinc-600">{description}</p>
+                  <ul className="mt-5 space-y-2.5 border-t border-zinc-100 pt-5">
+                    {deliverables.map((item) => (
+                      <li key={item} className="flex items-center gap-2.5 text-sm text-zinc-800">
+                        <Check size={15} strokeWidth={3} className="shrink-0 text-red-600" aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ol>

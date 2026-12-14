@@ -81,6 +81,7 @@ const Footer = () => {
             </li>
             <li><Link href="/blog" onClick={scrollToTop} className="hover:text-red-600">Blog</Link></li>
             <li><Link href="/faqs" onClick={scrollToTop} className="hover:text-red-600">FAQs</Link></li>
+            <li><Link href="/about-team" onClick={scrollToTop} className="hover:text-red-600">About Team</Link></li>
           </ul>
 
         </div>

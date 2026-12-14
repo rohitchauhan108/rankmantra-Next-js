@@ -100,7 +100,9 @@ export default function LeadForm({ whatsappUrl }) {
       <div>
         <label htmlFor="lead-package" className="sr-only">Package</label>
         <select id="lead-package" name="package" defaultValue="AI SEO Starter – AED 599/month" className={inputClass}>
-          <option>AI SEO Starter – AED 599/month</option>
+          <option value="AI SEO Starter – AED 599/month">
+            AI SEO Starter – AED 599/month
+          </option>
           <option>AI SEO Growth – Custom quote</option>
           <option>Not sure yet – advise me</option>
         </select>

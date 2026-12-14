@@ -37,7 +37,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata = {
   title: "SEO Packages Dubai & UAE from AED 599 | RankMantra",
   description:
-    "Grow your business with affordable, AI-powered SEO services in Dubai and across the UAE. Explore RankMantra SEO packages starting at AED 599/month.",
+    "Get the AI SEO Starter package from AED 599/month. Explore affordable, AI-powered SEO services across Dubai and the UAE.",
   alternates: {
     canonical: "https://rankmantra.com/seo/dubai-packages/",
   },
@@ -59,7 +59,7 @@ const whatsappUrl =
 
 const stats = [
   { value: "10+", label: "Years in SEO", icon: Trophy },
-  { value: "AED 599", label: "Starting / month", icon: Wallet },
+  { value: "AED 599", regularValue: "AED 799", label: "Offer / month", icon: Wallet },
   { value: "EN + AR", label: "Bilingual SEO", icon: Languages },
 ];
 
@@ -104,7 +104,7 @@ const services = [
 ];
 
 const starterFeatures = [
-  "15 target keywords (English or Arabic)",
+  "10 target keywords (English or Arabic)",
   "AI keyword gap & search intent research",
   "On-page optimization of key pages",
   "Technical health fixes & speed checks",
@@ -160,9 +160,9 @@ const ctaPoints = [
 
 const faqs = [
   {
-    question: "What does the AED 599 SEO package include?",
+    question: "What does the AED 599/month SEO package include?",
     answer:
-      "The AI SEO Starter plan covers 15 target keywords in English or Arabic: keyword research, on-page optimization, technical fixes, Google Business Profile optimization and a monthly ranking report.",
+      "The AI SEO Starter plan covers 10 target keywords in English or Arabic: keyword research, on-page optimization, technical fixes, Google Business Profile optimization and a monthly ranking report.",
   },
   {
     question: "How long does SEO take to show results?",
@@ -457,8 +457,11 @@ function DubaiPackagesPage() {
               </h1>
               <p className="mt-7 max-w-md text-base leading-7 text-zinc-600 sm:text-lg">
                 Rank higher on Google, attract high-quality leads and grow your
-                sales with affordable, AI-powered SEO, starting at{" "}
-                <strong className="font-semibold text-zinc-900">AED 599/month</strong>.
+                sales with affordable, AI-powered SEO. The Starter package is{" "}
+                <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                  <span className="text-sm text-zinc-400 line-through">AED 799/month</span>
+                  <strong className="font-semibold text-zinc-900">AED 599/month</strong>
+                </span>.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <PrimaryButton href="#packages">View SEO Packages</PrimaryButton>
@@ -468,11 +471,16 @@ function DubaiPackagesPage() {
                 />
               </div>
               <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-5">
-                {stats.map(({ value, label, icon: Icon }) => (
+                {stats.map(({ value, regularValue, label, icon: Icon }) => (
                   <div key={label} className="flex items-center gap-3">
                     <Icon size={30} className="text-red-600" strokeWidth={2} aria-hidden="true" />
                     <div>
                       <dt className="sr-only">{label}</dt>
+                      {regularValue && (
+                        <dd className="text-xs leading-none text-zinc-500 line-through">
+                          {regularValue}
+                        </dd>
+                      )}
                       <dd className="text-2xl font-bold leading-none text-red-600">{value}</dd>
                       <dd className="mt-1 text-xs text-zinc-500">{label}</dd>
                     </div>
@@ -484,8 +492,25 @@ function DubaiPackagesPage() {
             {/* Lead form card */}
             <div
               id="quote"
-              className="w-full scroll-mt-24 rounded-3xl border border-white/60 bg-white/20 p-6 shadow-[0_30px_80px_-30px_rgba(24,24,27,0.55)] backdrop-blur-md sm:p-8 lg:ml-auto lg:max-w-[430px]"
+              className="relative w-full scroll-mt-24 rounded-3xl border border-white/60 bg-white/20 p-6 shadow-[0_30px_80px_-30px_rgba(24,24,27,0.55)] backdrop-blur-md sm:p-8 lg:ml-auto lg:max-w-[430px]"
             >
+              <div className={styles.offerSticker}>
+                <span className={styles.offerStickerMain}>Special Offer</span>
+                <span className={styles.offerStickerSub}>Limited Time Only!</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 38 40"
+                  className={styles.offerStickerBurst}
+                >
+                  <path
+                    d="M7 10 2 7M20 5V1M31 11l5-5M31 23l6-1M8 28l-4 4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
               <p className="inline-flex rounded-full bg-red-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                 Free · No obligation
               </p>
@@ -581,7 +606,7 @@ function DubaiPackagesPage() {
                   Google presence.
                 </p>
                 <div className="mt-6 flex items-end gap-3">
-                  <span className="pb-1 text-base text-zinc-400 line-through">AED 799</span>
+                  <span className="pb-1 text-base text-zinc-400 line-through">AED 799/month</span>
                   <span className="text-5xl font-bold tracking-tight text-zinc-950">AED 599</span>
                   <span className="pb-1.5 text-sm text-zinc-500">/month</span>
                 </div>
@@ -855,8 +880,12 @@ function DubaiPackagesPage() {
             Get Expert SEO Services in Dubai Today!
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-white/80">
-            Start with our AED 599/month package and take the first step
-            towards better rankings and more quality leads.
+            Get the Starter package for{" "}
+            <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+              <span className="text-xs text-white/60 line-through">AED 799/month</span>
+              <strong className="font-semibold text-white">AED 599/month</strong>
+            </span>{" "}
+            and take the first step towards better rankings and more quality leads.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <PrimaryButton>Get Free SEO Audit</PrimaryButton>

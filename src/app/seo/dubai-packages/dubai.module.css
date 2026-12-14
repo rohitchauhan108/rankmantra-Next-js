@@ -32,6 +32,60 @@
   background-size: 16px 16px;
 }
 
+.offerSticker {
+  position: absolute;
+  top: -19px;
+  right: 16px;
+  z-index: 20;
+  width: max-content;
+  transform: rotate(-8deg);
+  text-align: center;
+  filter: drop-shadow(0 7px 8px rgba(127, 29, 29, 0.3));
+  pointer-events: none;
+}
+
+.offerStickerMain {
+  display: block;
+  padding: 9px 24px;
+  background: repeating-linear-gradient(
+    135deg,
+    #b91c1c 0,
+    #b91c1c 9px,
+    #ef4444 9px,
+    #ef4444 18px
+  );
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+}
+
+.offerStickerSub {
+  display: block;
+  width: max-content;
+  margin-left: auto;
+  padding: 5px 11px;
+  background: #fff7ed;
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.offerStickerBurst {
+  position: absolute;
+  top: -11px;
+  right: -27px;
+  width: 31px;
+  color: #ef4444;
+}
+
 .cardShadow {
   box-shadow: 0 14px 40px -18px rgba(220, 38, 38, 0.28), 0 2px 8px -2px rgba(24, 24, 27, 0.06);
 }

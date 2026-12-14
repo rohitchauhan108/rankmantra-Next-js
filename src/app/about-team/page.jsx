@@ -184,9 +184,9 @@ const DEPARTMENT_ORDER = [
   "Human Resource",
   "Business Development",
   "Development",
-  "SEO",
   "Creative",
   "Video",
+  "SEO",
 ];
 
 const ORDERED_TEAM_MEMBERS = [...TEAM_MEMBERS].sort(

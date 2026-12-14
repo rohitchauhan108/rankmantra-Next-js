@@ -16,7 +16,7 @@ const Team = () => {
       name: "Abhishek Anand",
       role: "Co-Founder",
       linkedin: "https://www.linkedin.com/in/abhishek-anand-47265815/",
-      img: "/team/founder.jpeg"
+      img: "/our-team/1.webp"
     },
     {
       name: "Paras Arora",

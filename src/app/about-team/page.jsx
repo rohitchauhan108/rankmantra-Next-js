@@ -1,33 +1,21 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState } from "react";
+import Image from "next/image";
+import NavBar from "@/components/ui/NavBar";
+import Footer from "@/components/ui/Footer";
 import {
   ArrowDownRight,
-  ArrowUpRight,
-  Code2,
-  Palette,
-  Video,
-  Briefcase,
-  Search,
-  Sparkles,
-  LayoutGrid,
-  List,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Layers,
-  Compass,
-  Zap,
-  Globe,
-  CheckCircle2,
-  Users,
+  Linkedin,
 } from "lucide-react";
 
 /**
  * RankMantra — Editorial & Interactive Team Page
  * Single-file React implementation with bespoke SVG avatars,
- * department filtering, grid/index switcher, workflow pipeline,
- * and interactive talent spotlight modal.
+ * department filtering, grid/index switcher, and leadership profiles.
+ *
+ * Visual direction: "print proof" — hard ink outlines, offset block shadows,
+ * a cool paper ground, and RankMantra red used as the single loud colour.
  */
 
 // --- DATA DEFINITIONS ---
@@ -39,14 +27,10 @@ const LEADERSHIP = [
     name: "Priyanka Anand",
     role: "CEO",
     department: "Executive Leadership",
-    image: "/team/ceo.jpeg",
+    image: "/our-team/2.webp",
     initials: "PA",
     accentFrom: "#dc2626",
     accentTo: "#ea580c",
-    tagline: "Charting long-term vision, brand integrity, and meaningful client partnerships.",
-    focusAreas: ["Strategic Vision", "Brand Governance", "Enterprise Growth"],
-    quote:
-      "Great digital work happens when disciplined strategy meets genuine human empathy.",
   },
   {
     id: "abhishek-anand",
@@ -54,14 +38,10 @@ const LEADERSHIP = [
     name: "Abhishek Anand",
     role: "Co-Founder",
     department: "Executive Leadership",
-    image: "/team/founder.jpeg",
+    image: "/our-team/1.webp",
     initials: "AA",
     accentFrom: "#ea580c",
     accentTo: "#f59e0b",
-    tagline: "Architecting scalable digital growth engines and fostering a culture of experimentation.",
-    focusAreas: ["Growth Architecture", "Digital Innovation", "Product Thinking"],
-    quote:
-      "Every algorithm shifts, so we build foundations rooted in real value and measurable momentum.",
   },
   {
     id: "paras-arora",
@@ -73,35 +53,31 @@ const LEADERSHIP = [
     initials: "PA",
     accentFrom: "#b91c1c",
     accentTo: "#9a3412",
-    tagline: "Aligning cross-functional execution so every deliverable ships with precision and clarity.",
-    focusAreas: ["Operational Excellence", "Client Success", "Team Synergy"],
-    quote:
-      "Different specialists shine brightest when their workflows connect seamlessly behind one goal.",
   },
 ];
 
 const TEAM_MEMBERS = [
   {
-    id: "rohit-chauchan",
-    name: "Rohit Chauchan",
-    role: "Jr. Developer",
+    id: "rohit-chauhan",
+    name: "Rohit Chauhan",
+    role: "Sr. Developer",
     department: "Development",
     gender: "male",
     initials: "RC",
     palette: { bg: "#FEF2F2", ink: "#991B1B", accent: "#DC2626", secondary: "#FDBA74" },
-    summary: "Crafts responsive interfaces, clean component architectures, and snappy web interactions.",
-    craftTags: ["Frontend UI", "Performance", "Clean Code"],
+    summary: "Builds backend features, WordPress websites, and technical SEO improvements.",
+    craftTags: ["Backend Development", "Technical SEO", "WordPress"],
   },
   {
     id: "anuj-kaundal",
     name: "Anuj Kaundal",
-    role: "Sr. Developer",
+    role: "Jr. Developer",
     department: "Development",
     gender: "male",
     initials: "AK",
     palette: { bg: "#FFF7ED", ink: "#9A3412", accent: "#EA580C", secondary: "#DC2626" },
-    summary: "Leads full-stack architecture, technical scalability, and complex web platform engineering.",
-    craftTags: ["System Architecture", "Full-Stack", "Technical Leadership"],
+    summary: "Builds frontend experiences, user interfaces, and WordPress websites.",
+    craftTags: ["Frontend Development", "UI", "WordPress"],
   },
   {
     id: "salamat-khan",
@@ -111,30 +87,30 @@ const TEAM_MEMBERS = [
     gender: "male",
     initials: "SK",
     palette: { bg: "#FDF2F8", ink: "#831843", accent: "#DB2777", secondary: "#FB923C" },
-    summary: "Translates brand positioning into memorable visual identities, campaigns, and design systems.",
-    craftTags: ["Visual Identity", "Typography", "Campaign Art"],
+    summary: "Creates social media posts, flyers, banners, logos, and social account setups.",
+    craftTags: ["Social Media Posts", "Flyers & Banners", "Logo Design", "Account Creation"],
   },
   {
     id: "pankaj-rathore",
-    name: "Pankaj Rathore",
+    name: "Mahiman Siingh Rathore",
     role: "Sr. Video Editor",
     department: "Video",
     gender: "male",
     initials: "PR",
     palette: { bg: "#FEFCE8", ink: "#854D0E", accent: "#D97706", secondary: "#DC2626" },
-    summary: "Shapes high-retention brand stories through pacing, sound design, color grading, and motion.",
-    craftTags: ["Storytelling", "Color & Sound", "Motion Cuts"],
+    summary: "Edits reels and YouTube videos and supports on-site video shoots.",
+    craftTags: ["Reels", "YouTube Videos", "On-Site Shoots"],
   },
   {
     id: "piyush",
-    name: "Piyush",
+    name: "Piyush Khanna",
     role: "Jr. Video Editor",
     department: "Video",
     gender: "male",
     initials: "PI",
     palette: { bg: "#FFF7ED", ink: "#7C2D12", accent: "#F97316", secondary: "#FACC15" },
-    summary: "Produces dynamic short-form reels, social cuts, and crisp visual transitions for modern feeds.",
-    craftTags: ["Short-Form Reels", "Social Edits", "Visual Rhythm"],
+    summary: "Edits short-form reels and YouTube videos for social and digital channels.",
+    craftTags: ["Reels", "YouTube Videos", "Social Video Editing"],
   },
   {
     id: "kavita-arora",
@@ -144,8 +120,8 @@ const TEAM_MEMBERS = [
     gender: "female",
     initials: "KA",
     palette: { bg: "#FEF2F2", ink: "#7F1D1D", accent: "#B91C1C", secondary: "#F59E0B" },
-    summary: "Connects ambitious businesses with tailored RankMantra growth roadmaps and lasting partnerships.",
-    craftTags: ["Client Strategy", "Partnerships", "Growth Consulting"],
+    summary: "Supports client onboarding, business development, and ongoing client communication.",
+    craftTags: ["Client Onboarding", "Business Development", "Client Communication"],
   },
   {
     id: "arpita-rawat",
@@ -155,8 +131,8 @@ const TEAM_MEMBERS = [
     gender: "female",
     initials: "AR",
     palette: { bg: "#ECFDF5", ink: "#065F46", accent: "#059669", secondary: "#EA580C" },
-    summary: "Directs organic search authority, technical audits, and high-intent content ecosystems.",
-    craftTags: ["Search Strategy", "Technical SEO", "Organic Growth"],
+    summary: "Improves Google Business Profiles, website rankings, keyword visibility, and technical SEO.",
+    craftTags: ["Google Business Profile (GMB)", "Website Rankings", "Keyword Research", "Technical SEO"],
   },
   {
     id: "abhay-sigh-rana",
@@ -166,8 +142,8 @@ const TEAM_MEMBERS = [
     gender: "male",
     initials: "AS",
     palette: { bg: "#F0FDF4", ink: "#14532D", accent: "#16A34A", secondary: "#F97316" },
-    summary: "Executes on-page optimization, keyword intelligence, and search visibility tracking.",
-    craftTags: ["On-Page SEO", "Keyword Research", "SERP Tracking"],
+    summary: "Works on Google Business Profiles, keyword rankings, on-page SEO, and technical SEO.",
+    craftTags: ["Google Business Profile (GMB)", "Keyword Rankings", "On-Page SEO", "Technical SEO"],
   },
   {
     id: "ayan-siddiqui",
@@ -177,54 +153,47 @@ const TEAM_MEMBERS = [
     gender: "male",
     initials: "AY",
     palette: { bg: "#FFFBEB", ink: "#78350F", accent: "#D97706", secondary: "#10B981" },
-    summary: "Builds domain authority, off-page signals, and structured content optimizations for steady ranking gains.",
-    craftTags: ["Authority Building", "Content SEO", "Analytics"],
-  },
-];
-
-const DEPARTMENT_META = {
-  All: { icon: Sparkles, label: "All Crew", description: "Every specialist across RankMantra" },
-  SEO: { icon: Search, label: "SEO", description: "Search visibility, authority & organic demand" },
-  Development: { icon: Code2, label: "Development", description: "Fast, resilient web engineering" },
-  Video: { icon: Video, label: "Video", description: "Motion storytelling & high-retention edits" },
-  Creative: { icon: Palette, label: "Creative", description: "Brand craft, layout & visual systems" },
-  "Business Development": {
-    icon: Briefcase,
-    label: "Business Development",
-    description: "Client discovery & growth partnerships",
-  },
-};
-
-const WORKFLOW_STEPS = [
-  {
-    step: "01",
-    title: "Discovery & Alignment",
-    department: "Business Development",
-    summary: "Understanding business goals, market gaps, and growth KPIs before a single pixel or line of code is touched.",
-    members: ["Kavita Arora"],
+    summary: "Supports website rankings with keyword research, content SEO, and link building.",
+    craftTags: ["Keyword Research", "Website Rankings", "Content SEO", "Link Building"],
   },
   {
-    step: "02",
-    title: "Visual & Motion Craft",
-    department: "Creative & Video",
-    summary: "Designing unmistakable brand visuals and thumb-stopping video narratives that capture immediate attention.",
-    members: ["Salamat Khan", "Pankaj Rathore", "Piyush"],
-  },
-  {
-    step: "03",
-    title: "Web Engineering",
-    department: "Development",
-    summary: "Building lightning-fast, accessible, conversion-ready web experiences engineered for reliability.",
-    members: ["Anuj Kaundal", "Rohit Chauchan"],
-  },
-  {
-    step: "04",
-    title: "Organic Compounding",
+    id: "hemant-kumar",
+    name: "Hemant Kumar",
+    role: "SEO Executive",
     department: "SEO",
-    summary: "Capturing high-intent search demand and continuously optimizing rankings for sustainable traffic.",
-    members: ["Arpita Rawat", "Abhay Sigh Rana", "Ayan Siddiqui"],
+    gender: "male",
+    initials: "HK",
+    palette: { bg: "#EFF6FF", ink: "#1E3A8A", accent: "#2563EB", secondary: "#38BDF8" },
+    summary: "Runs Google Ads campaigns and manages Google Business Profile listings.",
+    craftTags: ["Google Ads", "Google Business Profile (GMB)"],
+  },
+  {
+    id: "uzma-parveen",
+    name: "Uzma Parveen",
+    role: "Human Resource",
+    department: "Human Resource",
+    gender: "female",
+    initials: "UP",
+    palette: { bg: "#FDF2F8", ink: "#831843", accent: "#DB2777", secondary: "#F9A8D4" },
+    summary: "Supports recruitment, employee coordination, and day-to-day HR operations.",
+    craftTags: ["Recruitment", "Employee Coordination", "HR Operations"],
   },
 ];
+
+const DEPARTMENT_ORDER = [
+  "Human Resource",
+  "Business Development",
+  "Development",
+  "SEO",
+  "Creative",
+  "Video",
+];
+
+const ORDERED_TEAM_MEMBERS = [...TEAM_MEMBERS].sort(
+  (first, second) =>
+    DEPARTMENT_ORDER.indexOf(first.department) -
+    DEPARTMENT_ORDER.indexOf(second.department)
+);
 
 // --- BESPOKE EDITORIAL AVATAR COMPONENT ---
 // Replaces generic stock thumbnails with custom geometric studio portraits
@@ -243,14 +212,14 @@ function EditorialPortrait({ person, size = "md", isLeader = false }) {
           onError={() => setImgError(true)}
           className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211b19]/75 via-[#211b19]/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#5C4E47]/75 via-[#5C4E47]/10 to-transparent" />
       </div>
     );
   }
 
   // Bespoke stylized SVG studio portrait for team members & graceful fallback for leaders
   const bg = isLeader ? "#2c221e" : person.palette?.bg || "#FFF7ED";
-  const ink = isLeader ? "#FFF7ED" : person.palette?.ink || "#282321";
+  const ink = isLeader ? "#FFF7ED" : person.palette?.ink || "#7A6960";
   const accent = isLeader ? person.accentFrom : person.palette?.accent || "#DC2626";
   const secondary = isLeader ? person.accentTo : person.palette?.secondary || "#FDBA74";
 
@@ -314,13 +283,13 @@ function EditorialPortrait({ person, size = "md", isLeader = false }) {
           width="52"
           height="52"
           rx="16"
-          fill={isLeader ? "#fffaf7" : accent}
+          fill={isLeader ? "#FEFAF8" : accent}
         />
         <text
           x="156"
           y="162"
           textAnchor="middle"
-          fill={isLeader ? "#211b19" : "#ffffff"}
+          fill={isLeader ? "#5C4E47" : "#ffffff"}
           fontSize="18"
           fontWeight="800"
           fontFamily="Plus Jakarta Sans, sans-serif"
@@ -331,7 +300,7 @@ function EditorialPortrait({ person, size = "md", isLeader = false }) {
       </svg>
 
       {isLeader && (
-        <div className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-medium tracking-wider text-orange-200 backdrop-blur-md">
+        <div className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-medium tracking-wider text-red-200 backdrop-blur-md">
           RankMantra Leadership
         </div>
       )}
@@ -339,305 +308,196 @@ function EditorialPortrait({ person, size = "md", isLeader = false }) {
   );
 }
 
-// --- NAVBAR & FOOTER (SELF-CONTAINED BRAND CHROME) ---
+// --- CREW CARD HELPERS (avatars loaded from DiceBear, free online avatar API) ---
+// Each person gets a tuned avatar. Swap any entry for your own 3D image URL by
+// adding `src: "https://..."` or a local path such as "/team/rohit.png".
 
-function BrandNavBar({ onOpenSpotlight }) {
+const AVATAR_STYLES = {
+  "rohit-chauhan": { top: "shortHairShortFlat", facialHair: "beardMedium", clothing: "hoodie", clothesColor: "1f2937", skinColor: "light", hairColor: "2c1b18" },
+  "anuj-kaundal": { top: "shortHairShortWaved", facialHair: "beardLight", clothing: "hoodie", clothesColor: "374151", skinColor: "light", hairColor: "2c1b18" },
+  "salamat-khan": { top: "shortHairShortFlat", glasses: "prescription02", clothing: "shirtCrewNeck", clothesColor: "dc2626", skinColor: "light", hairColor: "2c1b18" },
+  "pankaj-rathore": { top: "shortHairShortFlat", facialHair: "beardLight", glasses: "round", clothing: "collarAndSweater", clothesColor: "92400e", skinColor: "light", hairColor: "2c1b18" },
+  piyush: { top: "shortHairShortRound", clothing: "shirtCrewNeck", clothesColor: "f59e0b", skinColor: "light", hairColor: "2c1b18" },
+  "kavita-arora": { top: "longHairStraight", clothing: "blazerAndShirt", clothesColor: "f9a8d4", skinColor: "light", hairColor: "2c1b18" },
+  "arpita-rawat": { top: "longHairBob", clothing: "shirtCrewNeck", clothesColor: "166534", skinColor: "light", hairColor: "2c1b18" },
+  "abhay-sigh-rana": { top: "shortHairShortFlat", facialHair: "beardLight", clothing: "shirtCrewNeck", clothesColor: "8b5cf6", skinColor: "light", hairColor: "2c1b18" },
+  "ayan-siddiqui": { top: "shortHairShortCurly", facialHair: "beardLight", clothing: "graphicShirt", clothesColor: "f59e0b", skinColor: "light", hairColor: "2c1b18" },
+  "hemant-kumar": { top: "shortHairShortFlat", clothing: "collarAndSweater", clothesColor: "2563eb", skinColor: "light", hairColor: "2c1b18" },
+  "uzma-parveen": { top: "longHairStraight2", glasses: "round", clothing: "hoodie", clothesColor: "ec4899", skinColor: "light", hairColor: "2c1b18" },
+};
+
+function getAvatarSrc(person) {
+  const cfg = AVATAR_STYLES[person.id] || {};
+  if (cfg.src) return cfg.src;
+  const params = new URLSearchParams({
+    seed: person.id,
+    top: cfg.top || "shortHairShortFlat",
+    clothing: cfg.clothing || "shirtCrewNeck",
+    clothesColor: cfg.clothesColor || "dc2626",
+    skinColor: cfg.skinColor || "light",
+    hairColor: cfg.hairColor || "2c1b18",
+    facialHair: cfg.facialHair || "beardLight",
+    facialHairProbability: cfg.facialHair ? "100" : "0",
+    accessories: cfg.glasses || "round",
+    accessoriesProbability: cfg.glasses ? "100" : "0",
+    eyebrows: "default",
+    mouth: "smile",
+    eyes: "happy",
+  });
+  return `https://api.dicebear.com/9.x/avataaars/svg?${params.toString()}`;
+}
+
+const SOCIAL_LINKS = {};
+
+function AvatarTile({ person, className = "" }) {
+  const [failed, setFailed] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-[#282321]/10 bg-[#fffaf7]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#top" className="group flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#211b19] text-sm font-extrabold text-orange-300 shadow-sm transition-transform duration-300 group-hover:rotate-3">
-            RM
-          </span>
-          <div className="flex flex-col">
-            <span className="text-base font-extrabold tracking-tight text-[#211b19]">
-              Rank<span className="text-red-600">Mantra</span>
-            </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">
-              Digital Growth Studio
-            </span>
-          </div>
-        </a>
-
-        <nav aria-label="Primary" className="hidden items-center gap-7 text-sm font-medium text-stone-700 md:flex">
-          <a href="#leadership" className="transition hover:text-red-600">
-            Leadership
-          </a>
-          <a href="#workflow" className="transition hover:text-red-600">
-            How We Ship
-          </a>
-          <a href="#team" className="transition hover:text-red-600">
-            The Crew
-          </a>
-        </nav>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenSpotlight}
-            className="inline-flex items-center gap-1.5 rounded-full border border-stone-300/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#282321] shadow-xs transition hover:border-red-300 hover:bg-red-50/60 hover:text-red-700"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-red-600" />
-            <span>Random Spotlight</span>
-          </button>
-          <a
-            href="#team"
-            className="hidden rounded-full bg-[#211b19] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-red-600 sm:inline-flex"
-          >
-            Explore 12 Minds
-          </a>
-        </div>
-      </div>
-    </header>
+    <div
+      className={`relative shrink-0 overflow-hidden ${className}`}
+      style={{
+        backgroundImage: `linear-gradient(150deg, ${person.palette.secondary}99 0%, ${person.palette.bg} 85%)`,
+      }}
+    >
+      {failed ? (
+        <EditorialPortrait person={person} isLeader={false} />
+      ) : (
+        <img
+          src={getAvatarSrc(person)}
+          alt={`${person.name} avatar`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="absolute inset-x-0 bottom-0 h-[112%] w-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      )}
+    </div>
   );
 }
 
-function BrandFooter() {
+function SocialRow({ person }) {
+  const linkedinUrl =
+    SOCIAL_LINKS[person.id]?.linkedin ||
+    `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(person.name)}`;
+
   return (
-    <footer className="border-t border-[#282321]/10 bg-[#211b19] text-white">
-      <div className="mx-auto max-w-6xl px-6 py-14">
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-orange-300">
-              RankMantra Collective
-            </p>
-            <h3 className="mt-3 max-w-md font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl">
-              Built by strategists, makers, and search obsessive minds.
-            </h3>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#leadership"
-              className="rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white/90 transition hover:border-orange-300 hover:text-orange-300"
-            >
-              Leadership
-            </a>
-            <a
-              href="#team"
-              className="rounded-full bg-orange-300 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#211b19] transition hover:bg-white"
-            >
-              Full Directory
-            </a>
-          </div>
-        </div>
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} RankMantra. Different talents. One team.</p>
-          <p>Crafted with precision across Strategy, Creative, Video, Code & SEO.</p>
-        </div>
-      </div>
-    </footer>
+    <div className="mt-3 flex items-center gap-3 text-[#1B1A19]/70">
+      <a
+        href={linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Search ${person.name} on LinkedIn`}
+        className="transition-colors hover:text-red-600"
+      >
+        <Linkedin className="h-4 w-4" />
+      </a>
+    </div>
   );
 }
 
 // --- MAIN COMPONENT ---
 
+// Design tokens (print-proof direction)
+// paper #E9ECE6 · ink #1B1A19 · red #DC2626 · bone #F7F8F4
+const INK = "#1B1A19";
+
 export default function AboutTeamPage() {
-  const [selectedDepartment, setSelectedDepartment] = useState("All");
-  const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'index'
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
-  const [spotlightPerson, setSpotlightPerson] = useState(null);
-
-  // Combined roster for seamless modal prev/next navigation
-  const allPeople = useMemo(() => {
-    const leadersFormatted = LEADERSHIP.map((l) => ({
-      ...l,
-      isLeader: true,
-      summary: l.tagline,
-      craftTags: l.focusAreas,
-    }));
-    const crewFormatted = TEAM_MEMBERS.map((m) => ({
-      ...m,
-      isLeader: false,
-    }));
-    return [...leadersFormatted, ...crewFormatted];
-  }, []);
-
-  // Department counts
-  const departmentCounts = useMemo(() => {
-    const counts = { All: TEAM_MEMBERS.length };
-    TEAM_MEMBERS.forEach((member) => {
-      counts[member.department] = (counts[member.department] || 0) + 1;
-    });
-    return counts;
-  }, []);
-
-  // Filtered team members
-  const filteredMembers = useMemo(() => {
-    return TEAM_MEMBERS.filter((member) => {
-      const matchesDept =
-        selectedDepartment === "All" || member.department === selectedDepartment;
-      const q = searchQuery.trim().toLowerCase();
-      const matchesQuery =
-        !q ||
-        member.name.toLowerCase().includes(q) ||
-        member.role.toLowerCase().includes(q) ||
-        member.department.toLowerCase().includes(q);
-      return matchesDept && matchesQuery;
-    });
-  }, [selectedDepartment, searchQuery]);
-
-  const navigateSpotlight = useCallback((direction) => {
-    if (!spotlightPerson) return;
-    const currentIndex = allPeople.findIndex((p) => p.id === spotlightPerson.id);
-    if (currentIndex === -1) return;
-    const nextIndex = (currentIndex + direction + allPeople.length) % allPeople.length;
-    setSpotlightPerson(allPeople[nextIndex]);
-  }, [allPeople, spotlightPerson]);
-
-  // Keyboard navigation for Spotlight Modal
-  useEffect(() => {
-    if (!spotlightPerson) return;
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") setSpotlightPerson(null);
-      if (e.key === "ArrowRight") navigateSpotlight(1);
-      if (e.key === "ArrowLeft") navigateSpotlight(-1);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [spotlightPerson, navigateSpotlight]);
-
-  const openRandomSpotlight = () => {
-    const randomIndex = Math.floor(Math.random() * allPeople.length);
-    setSpotlightPerson(allPeople[randomIndex]);
-  };
-
   return (
-    <div id="top" className="min-h-screen bg-[#fffaf7] text-[#282321] selection:bg-orange-300 selection:text-[#211b19]">
-      {/* Google Fonts for Editorial Serif + Geometric Sans */}
+    <div
+      id="top"
+      className="min-h-screen bg-[#E9ECE6] text-[#1B1A19] selection:bg-red-600 selection:text-white"
+    >
+      {/* Local styles: one orchestrated motion (department ticker), reduced-motion safe */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        .font-editorial {
-          font-family: 'Fraunces', Georgia, serif;
-        }
-        .font-sans-modern {
-          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-        .paper-grid {
-          background-image: linear-gradient(to right, rgba(40, 35, 33, 0.04) 1px, transparent 1px),
-                            linear-gradient(to bottom, rgba(40, 35, 33, 0.04) 1px, transparent 1px);
-          background-size: 48px 48px;
-        }
+        @keyframes rm-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .rm-ticker { animation: rm-ticker 32s linear infinite; }
+        .rm-outline { -webkit-text-stroke: 2px ${INK}; color: transparent; }
+        @media (prefers-reduced-motion: reduce) { .rm-ticker { animation: none; } }
       `}</style>
 
-      <div className="font-sans-modern">
-        <BrandNavBar onOpenSpotlight={openRandomSpotlight} />
+      <NavBar />
 
+      <div className="pt-16">
         <main>
           {/* =========================================================
-              1. ASYMMETRIC EDITORIAL HERO
+              1. HERO — oversized type + proof-print photo block
           ========================================================= */}
-          <section className="relative isolate overflow-hidden bg-[#211b19] px-6 pb-20 pt-16 text-white sm:pb-28 sm:pt-24">
-            {/* Ambient Warm Glows */}
-            <div className="pointer-events-none absolute -right-28 -top-36 -z-10 h-[28rem] w-[28rem] rounded-full bg-red-600/30 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-44 left-1/4 -z-10 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl" />
-
-            {/* Subtle Architectural Grid Lines */}
-            <div
-              className="pointer-events-none absolute inset-0 -z-10 opacity-15"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
-                backgroundSize: "64px 64px",
-              }}
-            />
-
+          <section className="relative isolate overflow-hidden border-b-2 border-[#1B1A19] px-6 pb-20 pt-14 sm:pb-28 sm:pt-20">
             <div className="mx-auto max-w-6xl">
-              <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-                {/* Left Column: Kinetic Headline */}
-                <div className="lg:col-span-8">
-                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-300/25 bg-white/5 px-4 py-1.5 backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-orange-300 animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-[0.26em] text-orange-300">
-                      The people behind RankMantra
-                    </span>
-                  </div>
+              <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
+                {/* Left: headline */}
+                <div className="lg:col-span-6">
+                  <p className="mb-7 inline-flex items-center gap-2.5 border-2 border-[#1B1A19] bg-[#F7F8F4] px-3.5 py-1.5 text-sm font-semibold">
+                    <span className="h-2.5 w-2.5 bg-red-600 animate-pulse" />
+                    The people behind RankMantra
+                  </p>
 
-                  <h1 className="text-5xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-7xl lg:text-[5.25rem]">
-                    Different talents.
-                    <span className="font-editorial mt-1 block font-medium italic text-orange-300">
+                  <h1 className="text-[3.4rem] font-black leading-[0.92] tracking-[-0.04em] sm:text-[5.6rem] lg:text-[6.6rem]">
+                    <span className="block">Different talents.</span>
+                    <span className="secondary-font block font-medium italic text-red-600">
                       One shared rhythm.
                     </span>
                   </h1>
 
-                  <p className="mt-7 max-w-xl text-base leading-7 text-white/75 sm:text-lg">
+                  <p className="mt-8 max-w-lg text-base leading-7 text-[#1B1A19]/75 sm:text-lg">
                     Meet the strategists, developers, designers, video storytellers, and
                     SEO specialists bringing ideas to life and making every project measurably stronger.
                   </p>
 
-                  <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <div className="mt-10 flex flex-wrap items-center gap-5">
                     <a
                       href="#team"
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-orange-300 px-7 py-3.5 text-sm font-bold text-[#211b19] shadow-lg shadow-orange-500/10 transition hover:bg-white"
+                      className="group inline-flex items-center gap-2.5 border-2 border-[#1B1A19] bg-red-600 px-7 py-3.5 text-sm font-bold text-white shadow-[5px_5px_0_0_#1B1A19] transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_#1B1A19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B1A19]"
                     >
                       <span>Meet the crew</span>
-                      <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                      <ArrowDownRight className="h-4 w-4" />
                     </a>
                     <a
                       href="#leadership"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white/90 transition hover:border-orange-300 hover:text-orange-300"
+                      className="inline-flex items-center gap-2 border-2 border-[#1B1A19] bg-[#F7F8F4] px-6 py-3.5 text-sm font-bold shadow-[5px_5px_0_0_#1B1A19] transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_#1B1A19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B1A19]"
                     >
                       <span>Leadership vision</span>
                     </a>
                   </div>
                 </div>
 
-                {/* Right Column: Editorial Agency Snapshot Card */}
-                <div className="lg:col-span-4">
-                  <div className="rounded-3xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-md">
-                    <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                      <span className="text-xs font-bold uppercase tracking-[0.22em] text-orange-300">
-                        Studio Roster
-                      </span>
-                      <span className="rounded-full bg-red-600/30 px-2.5 py-0.5 text-[11px] font-semibold text-red-200">
-                        Active Collective
-                      </span>
+                {/* Right: team photo as a registered proof */}
+                <div className="lg:col-span-6">
+                  <div className="relative">
+                    <div className="absolute inset-0 translate-x-4 translate-y-4 bg-red-600" aria-hidden="true" />
+                    <div className="relative aspect-[4/3] overflow-hidden border-2 border-[#1B1A19] bg-[#F7F8F4] lg:aspect-[16/10]">
+                      <Image
+                        src="/images/g14.webp"
+                        alt="The RankMantra team"
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="object-cover object-center"
+                      />
                     </div>
-
-                    <div className="mt-5 grid grid-cols-3 gap-3 text-center">
-                      <div className="rounded-2xl bg-white/[0.04] p-3">
-                        <p className="font-editorial text-3xl font-bold text-white">12</p>
-                        <p className="mt-1 text-[11px] font-medium uppercase tracking-wider text-white/60">
-                          Minds
-                        </p>
-                      </div>
-                      <div className="rounded-2xl bg-white/[0.04] p-3">
-                        <p className="font-editorial text-3xl font-bold text-orange-300">03</p>
-                        <p className="mt-1 text-[11px] font-medium uppercase tracking-wider text-white/60">
-                          Leaders
-                        </p>
-                      </div>
-                      <div className="rounded-2xl bg-white/[0.04] p-3">
-                        <p className="font-editorial text-3xl font-bold text-white">05</p>
-                        <p className="mt-1 text-[11px] font-medium uppercase tracking-wider text-white/60">
-                          Crafts
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 space-y-2 pt-1">
-                      <p className="text-xs font-medium text-white/60">Core Disciplines:</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {["Executive Strategy", "SEO", "Development", "Video", "Creative", "BDM"].map(
-                          (pill) => (
-                            <span
-                              key={pill}
-                              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/85"
-                            >
-                              {pill}
-                            </span>
-                          )
-                        )}
-                      </div>
-                    </div>
+                    {/* Corner crop marks */}
+                    <span className="absolute -left-3 -top-3 h-6 w-6 border-l-2 border-t-2 border-[#1B1A19]" aria-hidden="true" />
+                    <span className="absolute -bottom-3 -right-3 hidden h-6 w-6 border-b-2 border-r-2 border-[#1B1A19]" aria-hidden="true" />
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
+          {/* Department ticker */}
+          <div className="overflow-hidden border-b-2 border-[#1B1A19] bg-[#1B1A19] py-3.5 text-[#E9ECE6]" aria-hidden="true">
+            <div className="rm-ticker flex w-max items-center whitespace-nowrap">
+              {[...DEPARTMENT_ORDER, ...DEPARTMENT_ORDER, ...DEPARTMENT_ORDER, ...DEPARTMENT_ORDER].map(
+                (dept, i) => (
+                  <span key={`${dept}-${i}`} className="flex items-center text-lg font-bold sm:text-xl">
+                    <span className="px-7">{dept}</span>
+                    <span className="h-2 w-2 bg-red-600" />
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+
           {/* =========================================================
-              2. ARCHITECTURAL LEADERSHIP SHOWCASE
+              2. LEADERSHIP — descending staircase of colour panels
           ========================================================= */}
           <section
             id="leadership"
@@ -645,80 +505,47 @@ export default function AboutTeamPage() {
             aria-labelledby="leadership-heading"
           >
             <div className="mx-auto max-w-6xl">
-              <div className="mb-12 flex flex-col justify-between gap-6 border-b border-[#282321]/10 pb-8 md:flex-row md:items-end">
-                <div>
-                  <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.26em] text-red-600">
-                    01 / Leading the way
-                  </p>
+              <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
+                <div className="md:col-span-7">
+                  <p className="mb-3 text-sm font-semibold text-red-600">01 / Leading the way</p>
                   <h2
                     id="leadership-heading"
-                    className="text-3xl font-extrabold tracking-tight text-[#211b19] sm:text-5xl"
+                    className="text-5xl font-black leading-[0.95] tracking-[-0.04em] sm:text-7xl"
                   >
-                    Our{" "}
-                    <span className="font-editorial font-medium italic text-red-700">
-                      leadership
-                    </span>
+                    Our <span className="rm-outline">leadership</span>
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-6 text-stone-600 sm:text-base">
+                <p className="max-w-md text-sm leading-6 text-[#1B1A19]/70 sm:text-base md:col-span-5 md:justify-self-end">
                   The leaders guiding RankMantra’s vision, client relationships, and
-                  cross-disciplinary craft. Click any card for their spotlight note.
+                  cross-disciplinary craft.
                 </p>
               </div>
 
-              <div className="grid gap-7 md:grid-cols-3">
-                {LEADERSHIP.map((person, idx) => (
+              <div className="grid gap-10 md:grid-cols-3 md:gap-7">
+                {LEADERSHIP.map((person) => (
                   <article
                     key={person.id}
-                    onClick={() =>
-                      setSpotlightPerson({
-                        ...person,
-                        isLeader: true,
-                        summary: person.tagline,
-                        craftTags: person.focusAreas,
-                      })
-                    }
-                    className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-red-300 hover:shadow-xl ${
-                      idx === 1 ? "md:translate-y-4" : ""
-                    }`}
+                    className="group relative flex flex-col"
                   >
-                    {/* Top Index & Role Strip */}
-                    <div className="flex items-center justify-between border-b border-stone-100 px-5 py-3.5">
-                      <span className="font-editorial text-sm font-bold text-stone-400">
-                        /{person.index}
-                      </span>
-                      <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold tracking-wide text-red-700">
-                        {person.role}
-                      </span>
-                    </div>
-
-                    {/* Portrait Container */}
-                    <div className="relative h-72 w-full overflow-hidden">
-                      <EditorialPortrait person={person} isLeader={true} />
-                      <div className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#211b19] opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
-                        <ArrowUpRight className="h-4 w-4" />
+                    {/* Uniform red border and panel for every leadership card */}
+                    <div
+                      className="relative border-2 border-red-300 bg-red-300 p-3 shadow-[6px_6px_0_0_#1B1A19]"
+                    >
+                      <div className="mb-3 flex items-center justify-between">
+                        <span className="border-2 border-[#1B1A19] bg-[#F7F8F4] px-2.5 py-0.5 text-sm font-extrabold">
+                          {person.role}
+                        </span>
+                        <span className="text-3xl font-black text-white/90">{person.index}</span>
+                      </div>
+                      <div className="relative h-80 w-full overflow-hidden border-2 border-[#1B1A19]">
+                        <EditorialPortrait person={person} isLeader={true} />
                       </div>
                     </div>
 
-                    {/* Details Body */}
-                    <div className="p-6">
-                      <h3 className="text-2xl font-extrabold tracking-tight text-[#211b19] group-hover:text-red-700 transition-colors">
+                    <div className="px-1 pt-7 text-center">
+                      <h3 className="text-3xl font-black leading-none tracking-[-0.03em]">
                         {person.name}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
-                        {person.tagline}
-                      </p>
-
-                      <div className="mt-5 flex flex-wrap gap-1.5 border-t border-stone-100 pt-4">
-                        {person.focusAreas.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-lg bg-[#fffaf7] px-2.5 py-1 text-[11px] font-semibold text-stone-700 border border-stone-200/70"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </article>
                 ))}
@@ -727,490 +554,74 @@ export default function AboutTeamPage() {
           </section>
 
           {/* =========================================================
-              3. INTERACTIVE CROSS-DISCIPLINE WORKFLOW ("HOW WE SHIP")
+              3. THE CREW — interactive filterable roster & index
           ========================================================= */}
           <section
-            id="workflow"
-            className="border-y border-[#282321]/10 bg-[#211b19] px-6 py-16 text-white sm:py-20"
+            id="team"
+            className="relative isolate overflow-hidden border-t-2 border-[#1B1A19] bg-gradient-to-br from-[#FFE4EA] via-[#FFF0F3] to-[#FBD5DF] px-6 py-20 sm:py-28 md:mt-16"
           >
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.26em] text-orange-300">
-                    02 / Connected Craft
-                  </p>
-                  <h2 className="mt-2 text-2xl font-extrabold sm:text-4xl">
-                    How our departments{" "}
-                    <span className="font-editorial font-medium italic text-orange-300">
-                      build momentum
-                    </span>
-                  </h2>
-                </div>
-                <p className="max-w-md text-xs leading-6 text-white/65 sm:text-sm">
-                  Select a phase to see how RankMantra’s specialists collaborate from initial brief to search dominance.
-                </p>
-              </div>
+            {/* Soft colour blooms */}
+            <div className="pointer-events-none absolute -left-32 top-24 -z-10 h-96 w-96 rounded-full bg-rose-300/40 blur-3xl" />
+            <div className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-[26rem] w-[26rem] rounded-full bg-red-300/30 blur-3xl" />
 
-              <div className="grid gap-4 md:grid-cols-4">
-                {WORKFLOW_STEPS.map((item, idx) => {
-                  const isActive = activeWorkflowStep === idx;
-                  return (
-                    <button
-                      key={item.step}
-                      type="button"
-                      onClick={() => setActiveWorkflowStep(idx)}
-                      className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ${
-                        isActive
-                          ? "border-orange-300 bg-white/[0.09] shadow-lg"
-                          : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span
-                            className={`font-editorial text-lg font-bold ${
-                              isActive ? "text-orange-300" : "text-white/40"
-                            }`}
-                          >
-                            {item.step}
-                          </span>
-                          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-orange-200">
-                            {item.department}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
-                        <p className="mt-2 text-xs leading-relaxed text-white/70">
-                          {item.summary}
-                        </p>
-                      </div>
-
-                      <div className="mt-5 border-t border-white/10 pt-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-white/45">
-                          Key Contributors
-                        </p>
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {item.members.map((memberName) => (
-                            <span
-                              key={memberName}
-                              className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${
-                                isActive
-                                  ? "bg-orange-300 text-[#211b19] font-semibold"
-                                  : "bg-white/10 text-white/85"
-                              }`}
-                            >
-                              {memberName}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* =========================================================
-              4. THE CREW — INTERACTIVE FILTERABLE ROSTER & INDEX
-          ========================================================= */}
-          <section id="team" className="bg-[#f4eee9] px-6 py-20 sm:py-28">
             <div className="mx-auto max-w-6xl">
               {/* Section Header */}
-              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                <div>
-                  <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.26em] text-red-600">
-                    03 / The Crew
-                  </p>
-                  <h2 className="text-3xl font-extrabold tracking-tight text-[#211b19] sm:text-5xl">
-                    Meet our{" "}
-                    <span className="font-editorial font-medium italic text-red-700">
-                      team
-                    </span>
+              <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-7">
+                  <p className="mb-3 text-sm font-semibold text-red-600">03 / The Crew</p>
+                  <h2 className="text-5xl font-black leading-[0.95] tracking-[-0.04em] sm:text-7xl">
+                    Meet our team
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-6 text-stone-600 sm:text-base">
-                  Developers, designers, video creators, business builders, and SEO
-                  specialists—all working together under one roof.
+                <p className="max-w-md text-sm leading-6 text-[#1B1A19]/70 sm:text-base lg:col-span-5 lg:justify-self-end">
+                  SEO specialists, developers, designers, video creators, business
+                  builders, and HR professionals—all working together under one roof.
                 </p>
               </div>
 
-              {/* Filter & View Controls Bar */}
-              <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-stone-200/90 bg-white/80 p-4 shadow-xs backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
-                {/* Department Filter Pills */}
-                <div
-                  className="flex flex-wrap items-center gap-2"
-                  role="tablist"
-                  aria-label="Filter team by department"
-                >
-                  {Object.keys(DEPARTMENT_META).map((dept) => {
-                    const IconComponent = DEPARTMENT_META[dept].icon;
-                    const active = selectedDepartment === dept;
-                    const count = departmentCounts[dept] || 0;
-                    return (
-                      <button
-                        key={dept}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setSelectedDepartment(dept)}
-                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all ${
-                          active
-                            ? "bg-[#211b19] text-white shadow-sm"
-                            : "bg-[#fffaf7] text-stone-700 hover:bg-orange-100/70 hover:text-[#211b19]"
-                        }`}
-                      >
-                        <IconComponent
-                          className={`h-3.5 w-3.5 ${
-                            active ? "text-orange-300" : "text-red-600"
-                          }`}
-                        />
-                        <span>{DEPARTMENT_META[dept].label}</span>
-                        <span
-                          className={`rounded-full px-1.5 py-0.2 text-[10px] ${
-                            active
-                              ? "bg-white/15 text-orange-200"
-                              : "bg-stone-200/80 text-stone-600"
-                          }`}
-                        >
-                          {count}
+              {/* Team Cards */}
+              <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {ORDERED_TEAM_MEMBERS.map((person) => (
+                    <article
+                      key={person.id}
+                      className="group relative flex items-center gap-4 rounded-[1.75rem] border border-white/80 bg-white/55 p-4 shadow-[0_14px_36px_-18px_rgba(225,29,72,0.4)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-[0_22px_44px_-18px_rgba(225,29,72,0.5)]"
+                    >
+                      <AvatarTile person={person} className="h-28 w-28 rounded-[1.4rem]" />
+
+                      <div className="min-w-0 flex-1">
+                        <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-[#1B1A19]/80">
+                          <span
+                            className="h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: person.palette.accent }}
+                          />
+                          <span className="truncate">{person.department}</span>
                         </span>
-                      </button>
-                    );
-                  })}
-                </div>
 
-                {/* Search + Grid/Index View Switcher */}
-                <div className="flex items-center gap-2.5">
-                  <div className="relative flex-1 sm:w-56">
-                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search name or role..."
-                      aria-label="Search team member"
-                      className="w-full rounded-full border border-stone-200 bg-[#fffaf7] py-2 pl-9 pr-4 text-xs font-medium text-[#282321] placeholder:text-stone-400 focus:border-red-500 focus:outline-none"
-                    />
-                  </div>
+                        <h3 className="mt-2 text-lg font-extrabold leading-tight tracking-tight">
+                          {person.name}
+                        </h3>
+                        <p className="text-sm text-[#1B1A19]/65">{person.role}</p>
 
-                  <div
-                    className="inline-flex rounded-full border border-stone-200 bg-[#fffaf7] p-1"
-                    role="group"
-                    aria-label="Switch layout view"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("grid")}
-                      title="Editorial Card Grid"
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                        viewMode === "grid"
-                          ? "bg-[#211b19] text-white"
-                          : "text-stone-600 hover:text-[#211b19]"
-                      }`}
-                    >
-                      <LayoutGrid className="h-3.5 w-3.5" />
-                      <span className="hidden sm:inline">Cards</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setViewMode("index")}
-                      title="Directory Index Table"
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                        viewMode === "index"
-                          ? "bg-[#211b19] text-white"
-                          : "text-stone-600 hover:text-[#211b19]"
-                      }`}
-                    >
-                      <List className="h-3.5 w-3.5" />
-                      <span className="hidden sm:inline">Index</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Active Department Description Banner */}
-              <div className="mt-5 flex items-center justify-between px-1 text-xs text-stone-600">
-                <p>
-                  Showing{" "}
-                  <strong className="font-bold text-[#211b19]">
-                    {filteredMembers.length}
-                  </strong>{" "}
-                  {filteredMembers.length === 1 ? "specialist" : "specialists"} —{" "}
-                  <span className="italic">
-                    {DEPARTMENT_META[selectedDepartment]?.description}
-                  </span>
-                </p>
-                {(selectedDepartment !== "All" || searchQuery) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedDepartment("All");
-                      setSearchQuery("");
-                    }}
-                    className="font-semibold text-red-600 hover:underline"
-                  >
-                    Reset filters
-                  </button>
-                )}
-              </div>
-
-              {/* Empty State */}
-              {filteredMembers.length === 0 ? (
-                <div className="mt-8 rounded-3xl border border-dashed border-stone-300 bg-white/70 p-12 text-center">
-                  <p className="font-editorial text-xl font-semibold text-[#211b19]">
-                    No matching team members found
-                  </p>
-                  <p className="mt-2 text-sm text-stone-600">
-                    Try clearing your search term or switching back to all departments.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedDepartment("All");
-                      setSearchQuery("");
-                    }}
-                    className="mt-5 rounded-full bg-[#211b19] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-red-600"
-                  >
-                    Show entire crew
-                  </button>
-                </div>
-              ) : viewMode === "grid" ? (
-                /* VIEW MODE A: EDITORIAL BENTO CARDS */
-                <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredMembers.map((person) => {
-                    const DeptIcon = DEPARTMENT_META[person.department]?.icon || Sparkles;
-                    return (
-                      <article
-                        key={person.id}
-                        onClick={() => setSpotlightPerson({ ...person, isLeader: false })}
-                        className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-red-300 hover:shadow-lg"
-                      >
-                        <div>
-                          <div className="flex items-start gap-4">
-                            {/* Bespoke Studio Monogram Portrait */}
-                            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-stone-200/70 shadow-2xs">
-                              <EditorialPortrait person={person} isLeader={false} />
-                            </div>
-
-                            <div className="min-w-0 flex-1 pt-0.5">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="inline-flex items-center gap-1 rounded-full bg-[#fffaf7] px-2.5 py-0.5 text-[11px] font-semibold text-stone-600 border border-stone-200/80">
-                                  <DeptIcon className="h-3 w-3 text-red-600" />
-                                  {person.department}
-                                </span>
-                                <span className="flex h-7 w-7 items-center justify-center rounded-full text-stone-400 transition group-hover:bg-red-50 group-hover:text-red-600">
-                                  <ArrowUpRight className="h-4 w-4" />
-                                </span>
-                              </div>
-
-                              <h3 className="mt-2 truncate text-lg font-extrabold tracking-tight text-[#211b19] group-hover:text-red-700 transition-colors">
-                                {person.name}
-                              </h3>
-                              <p className="text-sm font-semibold text-red-700">
-                                {person.role}
-                              </p>
-                            </div>
-                          </div>
-
-                          <p className="mt-4 text-xs leading-relaxed text-stone-600">
-                            {person.summary}
-                          </p>
-                        </div>
-
-                        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-stone-100 pt-3.5">
-                          {person.craftTags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-md bg-stone-100/90 px-2 py-0.5 text-[11px] font-medium text-stone-700"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              ) : (
-                /* VIEW MODE B: AGENCY INDEX TABLE */
-                <div className="mt-7 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
-                  <div className="hidden grid-cols-12 border-b border-stone-200 bg-[#fffaf7] px-6 py-3.5 text-[11px] font-bold uppercase tracking-wider text-stone-500 md:grid">
-                    <div className="col-span-4">Team Member</div>
-                    <div className="col-span-3">Role</div>
-                    <div className="col-span-2">Department</div>
-                    <div className="col-span-3 text-right">Core Focus</div>
-                  </div>
-                  <div className="divide-y divide-stone-100">
-                    {filteredMembers.map((person) => (
-                      <div
-                        key={person.id}
-                        onClick={() => setSpotlightPerson({ ...person, isLeader: false })}
-                        className="group grid cursor-pointer grid-cols-1 items-center gap-3 px-6 py-4 transition hover:bg-[#fffaf7] md:grid-cols-12"
-                      >
-                        <div className="col-span-4 flex items-center gap-3.5">
-                          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-stone-200">
-                            <EditorialPortrait person={person} isLeader={false} />
-                          </div>
-                          <div>
-                            <h3 className="text-sm font-bold text-[#211b19] group-hover:text-red-700">
-                              {person.name}
-                            </h3>
-                            <p className="text-xs text-stone-500 md:hidden">{person.role}</p>
-                          </div>
-                        </div>
-
-                        <div className="col-span-3 hidden text-sm font-semibold text-red-700 md:block">
-                          {person.role}
-                        </div>
-
-                        <div className="col-span-2">
-                          <span className="inline-block rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700">
-                            {person.department}
-                          </span>
-                        </div>
-
-                        <div className="col-span-3 flex items-center justify-between gap-2 md:justify-end">
-                          <span className="truncate text-xs text-stone-500">
-                            {person.craftTags.slice(0, 2).join(" • ")}
-                          </span>
-                          <ArrowUpRight className="h-4 w-4 shrink-0 text-stone-400 transition group-hover:text-red-600" />
-                        </div>
+                        <SocialRow person={person} />
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+
+                    </article>
+                  ))}
+              </div>
 
               {/* Editorial Colophon Note */}
-              <div className="mt-8 flex flex-col items-start justify-between gap-3 rounded-2xl border border-stone-200/80 bg-white/60 px-5 py-4 text-xs text-stone-600 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/80 bg-white/45 px-5 py-4 text-xs backdrop-blur-xl sm:flex-row sm:items-center">
                 <p>
-                  <strong className="font-semibold text-[#211b19]">Studio Note:</strong> Custom
+                  <strong className="font-bold">Studio Note:</strong> Custom
                   geometric studio monograms represent our crew until individual studio portraits
                   are published.
                 </p>
-                <button
-                  type="button"
-                  onClick={openRandomSpotlight}
-                  className="inline-flex shrink-0 items-center gap-1.5 font-bold text-red-700 hover:underline"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Inspect a random profile</span>
-                </button>
               </div>
             </div>
           </section>
         </main>
 
-        <BrandFooter />
-
-        {/* =========================================================
-            5. TALENT SPOTLIGHT MODAL (INTERACTIVE DETAIL DRAWER)
-        ========================================================= */}
-        {spotlightPerson && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#211b19]/70 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="spotlight-title"
-            onClick={() => setSpotlightPerson(null)}
-          >
-            <div
-              className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-stone-200 bg-[#fffaf7] shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Top Controls Bar */}
-              <div className="flex items-center justify-between border-b border-stone-200/80 bg-white px-6 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
-                    {spotlightPerson.department}
-                  </span>
-                  {spotlightPerson.isLeader && (
-                    <span className="rounded-full bg-[#211b19] px-2.5 py-1 text-[11px] font-semibold text-orange-300">
-                      Leadership
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => navigateSpotlight(-1)}
-                    aria-label="Previous team member"
-                    className="rounded-full border border-stone-200 p-2 text-stone-600 transition hover:bg-stone-100 hover:text-[#211b19]"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateSpotlight(1)}
-                    aria-label="Next team member"
-                    className="rounded-full border border-stone-200 p-2 text-stone-600 transition hover:bg-stone-100 hover:text-[#211b19]"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSpotlightPerson(null)}
-                    aria-label="Close spotlight"
-                    className="ml-1 rounded-full bg-stone-100 p-2 text-stone-700 transition hover:bg-red-600 hover:text-white"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Main Spotlight Content */}
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-                  <div className="h-28 w-28 shrink-0 overflow-hidden rounded-3xl border border-stone-200 shadow-sm">
-                    <EditorialPortrait
-                      person={spotlightPerson}
-                      isLeader={spotlightPerson.isLeader}
-                    />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-600">
-                      {spotlightPerson.role}
-                    </p>
-                    <h3
-                      id="spotlight-title"
-                      className="mt-1 text-3xl font-extrabold tracking-tight text-[#211b19]"
-                    >
-                      {spotlightPerson.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                      {spotlightPerson.summary}
-                    </p>
-                  </div>
-                </div>
-
-                {spotlightPerson.quote && (
-                  <blockquote className="mt-6 rounded-2xl border-l-4 border-red-600 bg-white p-4 font-editorial text-base italic text-[#211b19] shadow-2xs">
-                    “{spotlightPerson.quote}”
-                  </blockquote>
-                )}
-
-                <div className="mt-6">
-                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                    Key Craft & Contributions
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {spotlightPerson.craftTags?.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#282321]"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-red-600" />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        <Footer />
       </div>
     </div>
   );

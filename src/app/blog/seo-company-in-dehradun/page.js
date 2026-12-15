@@ -7,7 +7,8 @@ import { StructuredData } from '@/components/ui/StructuredData'
 
 export const metadata = {
   title: 'SEO Company in Dehradun: How to Choose | RankMantra',
-  description: 'Looking for an SEO company in Dehradun? See what local SEO should include, what to ask, red flags to avoid and how to judge real results.',
+  description:
+    'Looking for an SEO company in Dehradun? See what local SEO should include, what to ask, red flags to avoid and how to judge real results.',
   alternates: { canonical: 'https://rankmantra.com/blog/seo-company-in-dehradun/' },
 }
 
@@ -17,35 +18,43 @@ const articleTitle = 'SEO Company in Dehradun: How to Pick One That Brings Real 
 const faqs = [
   {
     question: 'How much does an SEO company in Dehradun charge?',
-    answer: 'It depends on competition, website condition and the amount of work. Ask for a written scope and compare what is included, not only the price.',
+    answer:
+      'It depends on competition, website condition and the amount of work. Ask for a written scope and compare what is included, not only the price.',
   },
   {
     question: 'How long does local SEO take?',
-    answer: 'Profile corrections can help sooner, but steady results usually take three to six months.',
+    answer:
+      'Profile corrections can help sooner, but steady results usually take three to six months.',
   },
   {
     question: 'Can I rank in areas where I have no office?',
-    answer: 'Service pages can attract searches, but map visibility depends heavily on distance. Do not create fake addresses.',
+    answer:
+      'Service pages can attract searches, but map visibility depends heavily on distance. Do not create fake addresses.',
   },
   {
     question: 'Do I need a website if I have a Google Business Profile?',
-    answer: 'A website gives you more room to explain services, answer questions and collect enquiries. The two work well together.',
+    answer:
+      'A website gives you more room to explain services, answer questions and collect enquiries. The two work well together.',
   },
   {
     question: 'Is SEO useful for a small business?',
-    answer: 'Usually yes, if people search for what you sell. Start with your profile and your most important service pages.',
+    answer:
+      'Usually yes, if people search for what you sell. Start with your profile and most important service pages.',
   },
   {
     question: 'Can I do local SEO myself?',
-    answer: 'You can handle many basics, such as your profile, photos and review replies. Get help when technical problems, competition or lack of time hold you back.',
+    answer:
+      'You can handle many basics, such as your profile, photos and review replies. Get help when technical problems, competition or lack of time hold you back.',
   },
   {
     question: 'How often should I post new content?',
-    answer: 'There is no fixed number. Publish when you have something useful to say, and keep existing pages accurate.',
+    answer:
+      'There is no fixed number. Publish when you have something useful to say, and keep existing pages accurate.',
   },
   {
     question: 'Why did my ranking change?',
-    answer: 'Results vary with the searcher location and the words used. Competitor activity, Google updates and changes to your own site can also play a part.',
+    answer:
+      "Results vary with the searcher's location and the words used. Competitor activity, Google updates and changes to your own site can also play a part.",
   },
 ]
 
@@ -108,9 +117,10 @@ export default function SeoCompanyDehradunPage() {
             >
               ← Back to Blogs
             </Link>
+
             <Image
               src="/blogs/blog4.webp"
-              alt="SEO company in Dehradun helping local businesses get found"
+              alt="SEO company in Dehradun helping local businesses get found by nearby customers"
               width={1600}
               height={840}
               priority
@@ -118,11 +128,26 @@ export default function SeoCompanyDehradunPage() {
             />
             <p className="text-sm font-bold uppercase tracking-widest text-red-600">Local SEO</p>
             <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">{articleTitle}</h1>
-            <p className="mt-6 text-sm text-zinc-500">By RankMantra SEO Team · 15 December 2026 · 9 min read</p>
+            <p className="mt-6 text-sm text-zinc-500">
+              By RankMantra SEO Team · 15 December 2026 · 9 min read
+            </p>
 
             <div className="mt-10 space-y-5 text-xl leading-9 text-zinc-700">
-              <p>Finding the right SEO company in Dehradun starts with a clear business goal. You may want more qualified enquiries, bookings, calls or visits from people searching for your services. A good agency should show how its work connects to that goal and how it will measure progress.</p>
-              <p>Dehradun businesses serve different audiences, from local residents and students to visitors exploring Uttarakhand. A useful local SEO plan reflects the customers a business wants to reach, the areas it serves and the questions people ask before choosing a provider.</p>
+              <p>
+                Finding the right{' '}
+                <Link className="text-red-600 underline" href="/">
+                  SEO company in Dehradun
+                </Link>{' '}
+                starts with a clear business goal. You may want more qualified enquiries, bookings,
+                calls or visits from people searching for your services. A good agency should show
+                how its work connects to that goal and how it will measure progress.
+              </p>
+              <p>
+                Dehradun businesses serve different audiences, from local residents and students to
+                visitors exploring Uttarakhand. A useful local SEO plan reflects the customers a
+                business wants to reach, the areas it serves and the questions people ask before
+                choosing a provider. This guide explains what to look for when comparing agencies.
+              </p>
             </div>
 
             <div className="mt-10 rounded-3xl border border-red-100 bg-red-50 p-7">
@@ -137,81 +162,235 @@ export default function SeoCompanyDehradunPage() {
 
             <Section title="What should an SEO company in Dehradun do?">
               <p>The work depends on your business, but a sensible plan usually covers these areas.</p>
+              <figure className="my-6">
+                <Image
+                  src="/blogs/blog4.1.webp"
+                  alt="Local SEO checklist showing Business Profile, website fixes, local pages, consistent details, real reviews and reporting"
+                  width={1600}
+                  height={840}
+                  className="aspect-[1600/840] w-full rounded-3xl object-cover"
+                />
+                <figcaption className="mt-3 text-center text-sm text-zinc-500">
+                  Local SEO checklist showing Business Profile, website fixes, local pages,
+                  consistent details, real reviews and reporting
+                </figcaption>
+              </figure>
               <ul className="list-disc space-y-3 pl-6">
-                <li><strong>Google Business Profile:</strong> correct category, hours, services, photos and replies to reviews.</li>
-                <li><strong>Website fixes:</strong> a fast, mobile-friendly site that Google can crawl.</li>
-                <li><strong>Local keywords and pages:</strong> useful pages for the services and areas you really cover.</li>
-                <li><strong>Consistent details:</strong> the same business name, address and phone number everywhere.</li>
-                <li><strong>Reviews:</strong> asking real customers for honest feedback, never buying it.</li>
-                <li><strong>Reporting:</strong> showing calls, direction requests, forms and organic visits.</li>
+                <li>
+                  <strong>Google Business Profile:</strong> correct category, hours, services,
+                  photos and replies to reviews.
+                </li>
+                <li>
+                  <strong>Website fixes:</strong> a fast, mobile-friendly site that Google can crawl.
+                </li>
+                <li>
+                  <strong>Local keywords and pages:</strong> useful pages for the services and areas
+                  you really cover.
+                </li>
+                <li>
+                  <strong>Consistent details:</strong> the same business name, address and phone
+                  number everywhere.
+                </li>
+                <li>
+                  <strong>Reviews:</strong> asking real customers for honest feedback, never buying
+                  it.
+                </li>
+                <li>
+                  <strong>Reporting:</strong> showing calls, direction requests, forms and organic
+                  visits.
+                </li>
               </ul>
-              <p>Google says local results mainly depend on relevance, distance and prominence. You cannot move a customer closer to your shop, but you can make your information clearer and build a stronger reputation.</p>
+              <p>
+                Google says local results mainly depend on relevance, distance and prominence. You
+                cannot move a customer closer to your shop, but you can make your information
+                clearer and build a stronger reputation.
+              </p>
             </Section>
 
             <Section title="How to set up your Google Business Profile properly">
               <p>This is usually the quickest place to find gaps. Go through it slowly, one item at a time.</p>
               <ul className="list-disc space-y-3 pl-6">
-                <li><strong>Name:</strong> use your real business name. Adding extra keywords to it breaks Google guidelines and can get the profile suspended.</li>
-                <li><strong>Primary category:</strong> pick the one that describes your main business most closely. Add others only where they are true.</li>
-                <li><strong>Address or service area:</strong> show your address if customers visit you. If you only travel to them, set a service area and hide the address.</li>
-                <li><strong>Hours:</strong> keep them current, including holidays and seasonal changes.</li>
-                <li><strong>Services and products:</strong> describe them in the words a customer would use.</li>
-                <li><strong>Photos:</strong> add clear, recent pictures of your entrance, interior, team and work.</li>
-                <li><strong>Reviews:</strong> reply politely to all reviews, including unhappy ones. Future customers read your replies.</li>
+                <li>
+                  <strong>Name:</strong> use your real business name. Adding extra keywords to it
+                  breaks Google&apos;s guidelines and can get the profile suspended.
+                </li>
+                <li>
+                  <strong>Primary category:</strong> pick the one that describes your main business
+                  most closely. Add others only where they are true.
+                </li>
+                <li>
+                  <strong>Address or service area:</strong> show your address if customers visit you.
+                  If you only travel to them, set a service area and hide the address.
+                </li>
+                <li>
+                  <strong>Hours:</strong> keep them current, including holidays and seasonal changes.
+                </li>
+                <li>
+                  <strong>Services and products:</strong> describe them in the words a customer would
+                  use.
+                </li>
+                <li>
+                  <strong>Photos:</strong> add clear, recent pictures of your entrance, interior,
+                  team and work. Stock photos tell people very little.
+                </li>
+                <li>
+                  <strong>Reviews:</strong> reply to them politely, including the unhappy ones.
+                  Future customers read your replies.
+                </li>
               </ul>
-              <p>Do not treat the profile as a one-time task. Check it every month because hours, services and public suggested edits can change.</p>
+              <p>
+                Do not treat the profile as a one-time task. Check it every month, because hours
+                change, services change and the public can suggest edits.
+              </p>
             </Section>
 
             <Section title="How to choose local keywords">
-              <p>Start with your customers, not a keyword tool. Write down the questions people ask on the phone, at the counter and on WhatsApp. Those are often the words they type into Google.</p>
-              <p>Then group searches by what the person wants. Someone searching for a price or an appointment is closer to buying than someone looking for general information. Both matter, but they need different pages.</p>
-              <p>Location words should be natural. Area names such as Rajpur Road, Ballupur, Prem Nagar, Clement Town or the Shimla Bypass belong on your site only if you really serve them. Twenty near-identical pages with only the area name changed help nobody.</p>
-              <p>Some people search in English, some in Hindi and many in a mix of both. Listen to how your own customers speak before deciding what to write.</p>
+              <p>
+                Start with your customers, not a keyword tool. Write down the questions people ask on
+                the phone, at the counter and on WhatsApp. Those are often the words they type into
+                Google.
+              </p>
+              <p>
+                Then group the searches by what the person wants. Someone searching for a price or an
+                appointment is closer to buying than someone looking for general information. Both
+                matter, but they need different pages.
+              </p>
+              <p>
+                Location words should be natural. Areas such as Rajpur Road, Ballupur, Prem Nagar,
+                Clement Town or the Shimla Bypass belong on your site only if you really serve them.
+                Twenty near-identical pages with only the area name changed help nobody.
+              </p>
+              <p>
+                Some people search in English, some in Hindi and many in a mix of both. Listen to how
+                your own customers speak before deciding what to write.
+              </p>
             </Section>
 
             <Section title="What your website needs">
-              <p>Even a strong profile can lose an enquiry if the website disappoints. Check these basics on your own phone:</p>
+              <p>
+                Even a strong profile can lose an enquiry if the website disappoints. Check these
+                basics on your own phone.
+              </p>
               <ul className="list-disc space-y-3 pl-6">
                 <li>Can a visitor tell what you do and where you are within a few seconds?</li>
                 <li>Is the phone number easy to tap?</li>
                 <li>Does every main service have its own useful page?</li>
                 <li>Do pages load without a long wait on mobile data?</li>
-                <li>Is the enquiry form short, and does it reach your inbox?</li>
+                <li>Is the enquiry form short, and does it actually reach your inbox?</li>
                 <li>Do you show real people, real work and clear contact details?</li>
               </ul>
-              <p>Each service page should explain what is offered, who it is for, how the process works, what affects the price and what to do next.</p>
+              <p>
+                Each service page should answer what is offered, who it is for, how the process works,
+                what affects the price and what to do next.
+              </p>
             </Section>
 
             <Section title="Reviews, listings and local links">
-              <p>Reviews build trust. Ask soon after the work is done, while the experience is fresh, and ask every customer rather than only people you expect to be pleased. Never offer gifts or discounts for reviews.</p>
-              <p>Directory listings should carry the same name, address and phone number as your website. If you have moved or changed a number, update the old entries too.</p>
-              <p>Good local links usually come from real relationships: trade associations, suppliers, local news, college events or community programmes you support. A few relevant mentions are worth more than a bundle of random links.</p>
+              <p>
+                Reviews build trust. Ask soon after the work is done, while the experience is fresh,
+                and ask everyone rather than only the customers you expect to be pleased. Do not
+                offer gifts or discounts for reviews.
+              </p>
+              <p>
+                Directory listings should carry the same name, address and phone number as your
+                website. If you have moved or changed a number, update the old entries.
+              </p>
+              <p>
+                Good local links usually come from real relationships: trade associations, suppliers,
+                local news, college events or a community programme you support. A few relevant
+                mentions are worth more than a bundle of random links.
+              </p>
             </Section>
 
-            <Section title="How to measure whether SEO is working">
-              <div className="overflow-x-auto">
+            <Section title="Local examples worth thinking about">
+              <p>These are illustrations of how search needs differ, not client case studies.</p>
+              <div className="overflow-x-auto rounded-2xl border border-zinc-200">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b">
-                      <th className="p-3">Measure</th>
-                      <th className="p-3">Where to check</th>
-                      <th className="p-3">What it tells you</th>
+                    <tr className="bg-red-600 text-white">
+                      <th className="p-3 font-semibold">Business</th>
+                      <th className="p-3 font-semibold">What customers may search</th>
+                      <th className="p-3 font-semibold">What to focus on</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b"><td className="p-3 font-bold">Calls and direction requests</td><td className="p-3">Business Profile performance</td><td className="p-3">Whether local searchers take action</td></tr>
-                    <tr className="border-b"><td className="p-3 font-bold">Search clicks and queries</td><td className="p-3">Google Search Console</td><td className="p-3">Which searches bring people to your site</td></tr>
-                    <tr className="border-b"><td className="p-3 font-bold">Forms and messages</td><td className="p-3">Analytics and inbox</td><td className="p-3">How many enquiries the website produces</td></tr>
-                    <tr className="border-b"><td className="p-3 font-bold">Lead quality</td><td className="p-3">Sales notes</td><td className="p-3">Whether enquiries are worth following up</td></tr>
-                    <tr><td className="p-3 font-bold">New customers</td><td className="p-3">Billing or CRM</td><td className="p-3">Whether the work pays for itself</td></tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Hotel or homestay</td>
+                      <td className="p-3">stay near a landmark, parking, family rooms</td>
+                      <td className="p-3">Photos, reviews and seasonal pages</td>
+                    </tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">School or institute</td>
+                      <td className="p-3">courses, fees, admissions near me</td>
+                      <td className="p-3">Clear course pages and enquiry forms</td>
+                    </tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Clinic</td>
+                      <td className="p-3">treatment plus area name, timings</td>
+                      <td className="p-3">Accurate profile and trustworthy information</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-bold">Retail or service shop</td>
+                      <td className="p-3">product or repair near me</td>
+                      <td className="p-3">Map visibility, hours and phone calls</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
-              <p>Write down your starting numbers before any work begins. Without a baseline, nobody can honestly say what has improved. Compare similar periods too, since tourism, admissions and wedding seasons can change demand.</p>
+            </Section>
+
+            <Section title="How to measure whether SEO is working">
+              <div className="overflow-x-auto rounded-2xl border border-zinc-200">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="bg-red-600 text-white">
+                      <th className="p-3 font-semibold">Measure</th>
+                      <th className="p-3 font-semibold">Where to check</th>
+                      <th className="p-3 font-semibold">What it tells you</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Calls and direction requests</td>
+                      <td className="p-3">Business Profile performance</td>
+                      <td className="p-3">Whether local searchers take action</td>
+                    </tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Search clicks and queries</td>
+                      <td className="p-3">Google Search Console</td>
+                      <td className="p-3">Which searches bring people to your site</td>
+                    </tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Forms and messages</td>
+                      <td className="p-3">Analytics and your inbox</td>
+                      <td className="p-3">How many enquiries the website produces</td>
+                    </tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Lead quality</td>
+                      <td className="p-3">Your sales notes</td>
+                      <td className="p-3">Whether enquiries are worth following up</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-bold">New customers</td>
+                      <td className="p-3">Billing or CRM records</td>
+                      <td className="p-3">Whether the work pays for itself</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Write down your starting numbers before any work begins. Without a baseline, nobody
+                can honestly say what has improved. Compare similar periods too, since tourism,
+                admissions and wedding seasons can change demand a lot.
+              </p>
             </Section>
 
             <Section title="Local agency or remote agency?">
-              <p>Either can do good work. A local team can meet you, visit your premises and understand the areas your customers come from. Still, a nearby office is not proof of quality. Ask to see the plan and the reporting.</p>
+              <p>
+                Either can do good work. A local team can meet you, visit your premises and
+                understand the areas your customers come from. Still, an office nearby is not proof
+                of quality. Ask to see the plan and the reporting.
+              </p>
               <h3 className="mt-6 text-2xl font-bold">Questions to ask before hiring</h3>
               <ul className="mt-3 list-disc space-y-3 pl-6">
                 <li>What will you do in the first 90 days?</li>
@@ -221,43 +400,148 @@ export default function SeoCompanyDehradunPage() {
                 <li>Who owns the website, content and accounts?</li>
                 <li>Is there a lock-in period?</li>
               </ul>
-              <p>Walk away from guaranteed rankings, bulk backlinks, fake reviews and reports you cannot understand.</p>
+              <p>
+                Walk away from guaranteed rankings, bulk backlinks, fake reviews and reports you
+                cannot understand.
+              </p>
             </Section>
 
             <Section title="Common mistakes that hold local businesses back">
               <ul className="list-disc space-y-3 pl-6">
-                <li><strong>Chasing one keyword.</strong> Customers search in many ways, so a single ranking says little about total enquiries.</li>
-                <li><strong>Stopping after the first fixes.</strong> Competitors keep collecting reviews and adding useful pages.</li>
-                <li><strong>Ignoring missed calls.</strong> Better visibility cannot help if nobody answers.</li>
-                <li><strong>Copying competitor content.</strong> It gives readers no reason to choose you.</li>
-                <li><strong>Changing the website without a plan.</strong> Removing or renaming pages without redirects can lose traffic.</li>
+                <li>
+                  <strong>Chasing one keyword.</strong> Customers search in many ways, so a single
+                  ranking says little about total enquiries.
+                </li>
+                <li>
+                  <strong>Stopping after the first fixes.</strong> Competitors keep collecting reviews
+                  and adding pages.
+                </li>
+                <li>
+                  <strong>Ignoring missed calls.</strong> Better visibility cannot help if nobody
+                  answers.
+                </li>
+                <li>
+                  <strong>Copying competitor content.</strong> It gives readers no reason to choose
+                  you.
+                </li>
+                <li>
+                  <strong>Changing the website without a plan.</strong> Removing or renaming pages
+                  without redirects can lose traffic.
+                </li>
               </ul>
             </Section>
 
             <Section title="What a realistic first 90 days looks like">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto rounded-2xl border border-zinc-200">
                 <table className="w-full border-collapse text-left">
-                  <thead><tr className="border-b"><th className="p-3">Stage</th><th className="p-3">Main work</th><th className="p-3">What you should see</th></tr></thead>
+                  <thead>
+                    <tr className="bg-red-600 text-white">
+                      <th className="p-3 font-semibold">Stage</th>
+                      <th className="p-3 font-semibold">Main work</th>
+                      <th className="p-3 font-semibold">What you should see</th>
+                    </tr>
+                  </thead>
                   <tbody>
-                    <tr className="border-b"><td className="p-3 font-bold">Days 1 to 30</td><td className="p-3">Audit, tracking, profile corrections and urgent fixes</td><td className="p-3">A baseline and priority list</td></tr>
-                    <tr className="border-b"><td className="p-3 font-bold">Days 31 to 60</td><td className="p-3">Service pages, listings and a review routine</td><td className="p-3">Updated pages and consistent details</td></tr>
-                    <tr><td className="p-3 font-bold">Days 61 to 90</td><td className="p-3">Local content, outreach and enquiry review</td><td className="p-3">A progress report and next plan</td></tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Days 1 to 30</td>
+                      <td className="p-3">Audit, tracking, profile corrections and urgent fixes</td>
+                      <td className="p-3">A baseline and a priority list</td>
+                    </tr>
+                    <tr className="border-b border-zinc-200">
+                      <td className="p-3 font-bold">Days 31 to 60</td>
+                      <td className="p-3">Service pages, listings and a review request routine</td>
+                      <td className="p-3">Updated pages and consistent details</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-bold">Days 61 to 90</td>
+                      <td className="p-3">Local content, outreach and enquiry review</td>
+                      <td className="p-3">A progress report and next plan</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
-              <p>This is a typical outline, not a promise. A website with serious technical problems may need more time at the start.</p>
+              <p>
+                This is a typical outline, not a promise. A website with serious technical problems
+                may need more time at the start.
+              </p>
             </Section>
 
             <Section title="How RankMantra works">
-              <p>RankMantra is a digital marketing agency on Shimla Bypass Road, Dehradun, working since 2015. We begin with a free audit, map searches to pages, fix technical problems, publish useful content and review progress every month.</p>
-              <p>Most campaigns need three to six months to build steady results. See our <Link className="text-red-600 underline" href="/seo/">SEO services</Link>, <Link className="text-red-600 underline" href="/seo-package/">SEO packages</Link>, <Link className="text-red-600 underline" href="/our-clients/">clients</Link> and <Link className="text-red-600 underline" href="/about-us/">about us</Link>. If your site needs work first, we also offer <Link className="text-red-600 underline" href="/web-develop/">web development</Link> and <Link className="text-red-600 underline" href="/website-redesign/">website redesign</Link>. For quicker enquiries, ask about <Link className="text-red-600 underline" href="/pay-per-click/">PPC</Link>.</p>
+              <p>
+                RankMantra is a digital marketing agency on Shimla Bypass Road, Dehradun, working
+                since 2015. We begin with a free audit, map searches to pages, fix technical
+                problems, publish useful content and review progress every month.
+              </p>
+
+              <figure className="my-6">
+                <Image
+                  src="/blogs/blog4.2.webp"
+                  alt="RankMantra's five-step local SEO process: free audit, keyword map, quick fixes, content and monthly review"
+                  width={1600}
+                  height={840}
+                  className="aspect-[1600/840] w-full rounded-3xl object-cover"
+                />
+                <figcaption className="mt-3 text-center text-sm text-zinc-500">
+                  RankMantra&apos;s five-step local SEO process: free audit, keyword map, quick
+                  fixes, content and monthly review
+                </figcaption>
+              </figure>
+
+              <p>
+                Most campaigns need three to six months to build steady results. See our{' '}
+                <Link className="text-red-600 underline" href="/seo/">
+                  SEO services
+                </Link>
+                ,{' '}
+                <Link className="text-red-600 underline" href="/seo-package/">
+                  SEO packages
+                </Link>
+                ,{' '}
+                <Link className="text-red-600 underline" href="/our-clients/">
+                  clients
+                </Link>{' '}
+                and{' '}
+                <Link className="text-red-600 underline" href="/about-us/">
+                  about us
+                </Link>
+                . If your site needs work first, we also offer{' '}
+                <Link className="text-red-600 underline" href="/web-develop/">
+                  web development
+                </Link>{' '}
+                and{' '}
+                <Link className="text-red-600 underline" href="/website-redesign/">
+                  website redesign
+                </Link>
+                . For quicker enquiries, ask about{' '}
+                <Link className="text-red-600 underline" href="/pay-per-click/">
+                  PPC
+                </Link>
+                .
+              </p>
             </Section>
 
             <BlogFaqs title="Frequently asked questions" faqs={faqs} />
 
             <Section title="Conclusion">
-              <p>Choose the company that explains things clearly, measures what matters to your business and is honest about what it cannot promise.</p>
-              <p>Want to know where your business stands? <Link className="text-red-600 underline" href="/contact-us/">Get a free SEO audit</Link> from RankMantra, call <a className="text-red-600 underline" href="tel:+918979249912">+91 8979249912</a>, or email <a className="text-red-600 underline" href="mailto:info@rankmantra.com">info@rankmantra.com</a>.</p>
+              <p>
+                Choose the company that explains things clearly, measures what matters to your
+                business and is honest about what it cannot promise.
+              </p>
+              <p>
+                Want to know where your business stands?{' '}
+                <Link className="text-red-600 underline" href="/contact-us/">
+                  Get a free SEO audit
+                </Link>{' '}
+                from RankMantra, call{' '}
+                <a className="text-red-600 underline" href="tel:+918979249912">
+                  +91 8979249912
+                </a>
+                , or email{' '}
+                <a className="text-red-600 underline" href="mailto:info@rankmantra.com">
+                  info@rankmantra.com
+                </a>
+                .
+              </p>
             </Section>
           </article>
         </main>

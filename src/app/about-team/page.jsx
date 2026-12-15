@@ -397,8 +397,6 @@ function SocialRow({ person }) {
 
 // Design tokens (print-proof direction)
 // paper #E9ECE6 · ink #1B1A19 · red #DC2626 · bone #F7F8F4
-const INK = "#1B1A19";
-
 export default function AboutTeamPage() {
   return (
     <div
@@ -409,7 +407,7 @@ export default function AboutTeamPage() {
       <style>{`
         @keyframes rm-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .rm-ticker { animation: rm-ticker 32s linear infinite; }
-        .rm-outline { -webkit-text-stroke: 2px ${INK}; color: transparent; }
+        .rm-outline { color: #dc2626; -webkit-text-stroke: 0; }
         @media (prefers-reduced-motion: reduce) { .rm-ticker { animation: none; } }
       `}</style>
 
@@ -474,8 +472,8 @@ export default function AboutTeamPage() {
                       />
                     </div>
                     {/* Corner crop marks */}
-                    <span className="absolute -left-3 -top-3 h-6 w-6 border-l-2 border-t-2 border-[#1B1A19]" aria-hidden="true" />
-                    <span className="absolute -bottom-3 -right-3 hidden h-6 w-6 border-b-2 border-r-2 border-[#1B1A19]" aria-hidden="true" />
+                    <span className="absolute -left-3 -top-3 h-6 w-6 border-l-2 border-t-2 border-red-600" aria-hidden="true" />
+                    <span className="absolute -bottom-3 -right-3 h-6 w-6 border-b-2 border-r-2 border-red-600" aria-hidden="true" />
                   </div>
                 </div>
               </div>
@@ -515,7 +513,7 @@ export default function AboutTeamPage() {
                     Our <span className="rm-outline">leadership</span>
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-6 text-[#1B1A19]/70 sm:text-base md:col-span-5 md:justify-self-end">
+                <p className="max-w-md text-sm leading-6 sm:text-base md:col-span-5 md:justify-self-end">
                   The leaders guiding RankMantra’s vision, client relationships, and
                   cross-disciplinary craft.
                 </p>

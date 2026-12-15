@@ -59,6 +59,23 @@ export function BlogPage() {
               <h2 className="text-3xl font-bold text-center">Latest article</h2>
               <div className="mt-8 grid gap-6 md:grid-cols-2">
                 <Link
+                  href="/blog/seo-company-in-dehradun/"
+                  className="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-red-600 hover:shadow-lg"
+                >
+                  <Image
+                    src="/blogs/blog4.webp"
+                    alt="SEO company in Dehradun"
+                    width={1600}
+                    height={840}
+                    className="mb-6 aspect-[1600/840] w-full rounded-xl object-cover"
+                  />
+                  <p className="text-sm font-bold uppercase tracking-widest text-red-600">Local SEO</p>
+                  <h3 className="mt-3 text-xl font-bold group-hover:text-red-600">SEO Company in Dehradun: How to Pick One That Brings Real Enquiries</h3>
+                  <p className="mt-3 text-sm leading-6 text-zinc-600">By RankMantra SEO Team · 15 December 2026</p>
+                  <p className="mt-3 leading-7 text-zinc-600">Learn what a Dehradun SEO agency should cover, what to ask before hiring and how to measure real business results.</p>
+                  <p className="mt-5 font-bold text-red-600">Read the guide →</p>
+                </Link>
+                <Link
                   href="/blog/seo-partner-india-dubai-businesses/"
                   className="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-red-600 hover:shadow-lg"
                 >

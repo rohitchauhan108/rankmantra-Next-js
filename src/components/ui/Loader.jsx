@@ -135,6 +135,7 @@ export default function RankMantraLoader({ onComplete }) {
       );
 
       const reveal = Math.min(elapsed / 1600, 1);
+      const rotation = elapsed * 0.0005;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -152,7 +153,7 @@ export default function RankMantraLoader({ onComplete }) {
             Math.cos(time * 0.0005 + p.phase) * 15;
         } else {
           const angle =
-            p.angle + Math.sin(time * 0.0005) * 0.015;
+            p.angle + rotation + Math.sin(time * 0.0005) * 0.015;
 
           const targetX =
             width / 2 + Math.cos(angle) * p.radius;

@@ -101,7 +101,7 @@ export default function SeoCompanyDehradunPage() {
       <div className="bg-white text-zinc-800">
         <NavBar />
         <main className="pt-16">
-          <article className="mx-auto max-w-4xl px-6 py-20">
+          <article className="blog-article mx-auto max-w-4xl px-6 py-20">
             <Link
               href="/blog/"
               className="mb-8 flex w-fit items-center rounded-full border border-red-600 px-5 py-2 font-semibold text-red-600 transition-colors hover:bg-red-600 hover:text-white"

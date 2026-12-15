@@ -87,9 +87,8 @@ h2:is(
   [class*="text-[38px]"],
   [class*="text-[40px]"]
 )::before {
-  left: 50%;
+  left: 0;
   width: 9rem;
-  transform: translateX(-50%);
   background-color: #fecaca;
 }
 
@@ -106,10 +105,21 @@ h2:is(
   [class*="text-[38px]"],
   [class*="text-[40px]"]
 )::after {
-  left: calc(50% - 4.5rem);
+  left: 0;
   width: 3rem;
   background-color: #dc2626;
   animation: slide 3s ease-in-out infinite alternate;
+}
+
+.text-center h2:not(.text-left):not(.text-right)::before,
+h2.text-center::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.text-center h2:not(.text-left):not(.text-right)::after,
+h2.text-center::after {
+  left: calc(50% - 4.5rem);
 }
 
 :root {
@@ -199,6 +209,43 @@ body::-webkit-scrollbar-thumb {
   100% {
     transform: translateX(200%);
   }
+}
+
+.blog-article h2 {
+  position: static;
+  padding-bottom: 0;
+}
+
+.blog-article h2::before,
+.blog-article h2::after {
+  display: none;
+}
+
+.blog-article h1 {
+  position: relative;
+  padding-bottom: 1.125rem;
+}
+
+.blog-article h1::before,
+.blog-article h1::after {
+  position: absolute;
+  bottom: 0.125rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  content: "";
+}
+
+.blog-article h1::before {
+  left: 0;
+  width: 9rem;
+  background-color: #fecaca;
+}
+
+.blog-article h1::after {
+  left: 0;
+  width: 3rem;
+  background-color: #dc2626;
+  animation: slide 3s ease-in-out infinite alternate;
 }
 
 .animate-slide {

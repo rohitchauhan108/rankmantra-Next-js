@@ -57,6 +57,35 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-YRL5W2H3KK');
           `}
         </Script>
+        <Script id="ai-chat-widget" strategy="lazyOnload">
+          {`
+            (function () {
+              var base = "https://vdk-viber-runtime-prod.bot.botpress.host";
+              var botId = "d90cb5b1-9056-4a4e-aa92-797269bbf010";
+              var css = document.createElement("link");
+              css.rel = "stylesheet";
+              css.href = base + "/edge/webchat.css";
+              document.head.appendChild(css);
+              var js = document.createElement("script");
+              js.src = base + "/edge/webchat.js";
+              js.async = true;
+              js.onload = function () {
+                fetch(base + "/edge/bots/" + botId + "/config")
+                  .then(function (res) { return res.json(); })
+                  .then(function (data) {
+                    VdkEdgeWebchat.mount(Object.assign({}, data.webchat, {
+                      mode: "bubble",
+                      color: "#dc2626",
+                      baseUrl: base,
+                      botId: botId
+                    }));
+                  })
+                  .catch(function (err) { console.error("AI chat failed to load", err); });
+              };
+              document.body.appendChild(js);
+            })();
+          `}
+        </Script>
       </body>
     </html>
   )

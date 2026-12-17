@@ -1,21 +1,14 @@
 import './globals.css'
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import Script from 'next/script'
 import { StructuredData, sitewideSchema } from '@/components/ui/StructuredData'
 import CallButton from '@/components/ui/CallButton'
 import FlotingIcons from '@/components/ui/FlotingIcons'
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-bricolage-grotesque',
-})
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  display: 'swap',
-  variable: '--font-dm-sans',
+  variable: '--font-jakarta',
 })
 
 export const metadata = {
@@ -39,7 +32,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${bricolageGrotesque.variable}`}>
+    <html lang="en" className={jakarta.variable}>
       <body>
         <StructuredData id="sitewide-structured-data" schema={sitewideSchema} />
         {children}

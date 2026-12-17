@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import {
   ArrowRight,
   BadgeCheck,
@@ -26,13 +25,6 @@ import { StructuredData } from "@/components/ui/StructuredData";
 import FaqAccordion from "./FaqAccordion";
 import LeadForm, { TrackedLink } from "./LeadForm";
 import styles from "./dubai.module.css";
-
-// Variable font: one file covers every weight used on the page (400-800).
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jakarta",
-});
 
 export const metadata = {
   title: "SEO Packages Dubai & UAE from AED 599 | RankMantra",
@@ -371,7 +363,7 @@ function FeatureList({ items }) {
 function DubaiPackagesPage() {
   return (
     <div
-      className={`${jakarta.variable} ${styles.page} overflow-hidden bg-white text-zinc-800`}
+      className={`${styles.page} overflow-hidden bg-white text-zinc-800`}
     >
       <StructuredData id="dubai-seo-faq-schema" schema={faqSchema} />
       <NavBar />

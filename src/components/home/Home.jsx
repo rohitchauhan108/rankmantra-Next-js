@@ -16,9 +16,9 @@ import WhyChooseUs from "./WhyChooseUs";
 const Home = () => {
   return (
     <div className="container min-w-full min-h-lvh secondary-font">
-      <NavBar />
+      <NavBar variant="home" />
       
-      <section className="w-full min-h-screen lg:px-0 overflow-hidden bg-black relative flex items-center">
+      <section className="relative w-full overflow-hidden">
         <Hero />
       </section>
 

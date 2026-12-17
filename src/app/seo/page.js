@@ -33,7 +33,7 @@ const SearchPage = () => {
   return (
     <>
       <StructuredData id="seo-structured-data" schema={seoSchema} />
-      <div className="secondary-font overflow-x-hidden bg-white selection:bg-red-50 selection:text-red-600">
+      <div className="seo-page secondary-font overflow-x-hidden bg-white selection:bg-red-50 selection:text-red-600">
       <NavBar />
 
       {/* Hero Section */}

@@ -75,7 +75,7 @@ const SEOPage = () => {
   ];
 
   return (
-    <div className="font-sans overflow-x-hidden bg-[#FEFAF8] selection:bg-red-50 selection:text-red-600 relative">
+    <div className="seo-page font-sans overflow-x-hidden bg-[#FEFAF8] selection:bg-red-50 selection:text-red-600 relative">
       <NavBar />
 
       {/* Decorative Blobs */}

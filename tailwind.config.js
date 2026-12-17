@@ -8,8 +8,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-dm-sans)', 'sans-serif'],
-        heading: ['var(--font-bricolage-grotesque)', 'Poppins', 'sans-serif'],
+        sans: ['var(--font-jakarta)', 'sans-serif'],
+        heading: ['var(--font-jakarta)', 'sans-serif'],
       },
     },
   },

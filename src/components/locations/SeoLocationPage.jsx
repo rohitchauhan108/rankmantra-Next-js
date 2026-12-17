@@ -141,7 +141,7 @@ export function SeoLocationPage({ market }) {
   return (
     <>
       <StructuredData id={`${market}-seo-structured-data`} schema={locationSchema(data)} />
-      <div className="bg-white text-zinc-800">
+      <div className="seo-page bg-white text-zinc-800">
         <NavBar />
         <main className="pt-16">
           <section className="relative flex min-h-[85vh] w-full items-center justify-center overflow-hidden">

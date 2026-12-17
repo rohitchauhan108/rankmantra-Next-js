@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { CgWebsite } from "react-icons/cg";
 import { MdContentPasteSearch, MdCampaign } from "react-icons/md";
@@ -55,13 +55,11 @@ const servicesData = [
   },
 ];
 
-const ServiceCard = ({ service, onMouseEnter, onMouseLeave }) => (
+const ServiceCard = ({ service }) => (
   <Link
     href={service.href}
     aria-label={`Learn more about ${service.title}`}
-    onMouseEnter={onMouseEnter}
-    onMouseLeave={onMouseLeave}
-    className="group relative bg-white rounded-2xl p-6 border border-gray-400 shadow-sm hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden md:cursor-none"
+    className="group relative bg-white rounded-2xl p-6 border border-gray-400 shadow-sm hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
   >
     {/* Top accent glow effect */}
     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 to-red-600 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out"></div>
@@ -91,32 +89,8 @@ const ServiceCard = ({ service, onMouseEnter, onMouseLeave }) => (
 );
 
 const Services = () => {
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e) => {
-    setCursorPos({ x: e.clientX, y: e.clientY });
-  };
-
   return (
-    <section
-      onMouseMove={handleMouseMove}
-      className="py-12 px-4 max-w-7xl mx-auto text-[#7A6960] relative"
-    >
-      {/* Custom Floating "EXPLORE" Cursor (Desktop Only) */}
-      <div
-        aria-hidden="true"
-        style={{
-          left: `${cursorPos.x}px`,
-          top: `${cursorPos.y}px`,
-        }}
-        className={`hidden md:flex fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-red-600 text-white font-bold text-xs tracking-wider uppercase items-center justify-center shadow-2xl transition-transform duration-200 ease-out ${
-          isHovered ? "scale-100 opacity-100" : "scale-0 opacity-0"
-        }`}
-      >
-        EXPLORE
-      </div>
-
+    <section className="py-12 px-4 max-w-7xl mx-auto text-[#7A6960] relative">
       {/* Header Section */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <span className="text-xs font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-100 inline-block mb-3">
@@ -142,8 +116,6 @@ const Services = () => {
           <ServiceCard
             key={service.href + service.title}
             service={service}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
           />
         ))}
       </div>
@@ -154,8 +126,6 @@ const Services = () => {
           <ServiceCard
             key={service.href + service.title}
             service={service}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
           />
         ))}
       </div>

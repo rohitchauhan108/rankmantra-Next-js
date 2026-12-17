@@ -3,6 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow } from '@/components/blog/BlogUi'
 import { StructuredData } from '@/components/ui/StructuredData'
 
 export const metadata = {
@@ -94,29 +95,15 @@ function blogSchema() {
   }
 }
 
-function Section({ title, children }) {
-  return (
-    <section className="mt-14">
-      <h2 className="text-3xl font-bold">{title}</h2>
-      <div className="mt-5 space-y-5 text-lg leading-8">{children}</div>
-    </section>
-  )
-}
-
 export default function SeoCompanyDehradunPage() {
   return (
     <>
       <StructuredData id="seo-company-dehradun-schema" schema={blogSchema()} />
-      <div className="bg-white text-zinc-800">
+      <div className="bg-[linear-gradient(180deg,#eef2fb_0px,#fbf7f7_520px,#fff_1000px)] text-zinc-800">
         <NavBar />
         <main className="pt-16">
-          <article className="blog-article mx-auto max-w-4xl px-6 py-20">
-            <Link
-              href="/blog/"
-              className="mb-8 flex w-fit items-center rounded-full border border-red-600 px-5 py-2 font-semibold text-red-600 transition-colors hover:bg-red-600 hover:text-white"
-            >
-              ← Back to Blogs
-            </Link>
+          <article className="blog-article mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-16">
+            <BackLink />
 
             <Image
               src="/blogs/blog4.webp"
@@ -124,18 +111,18 @@ export default function SeoCompanyDehradunPage() {
               width={1600}
               height={840}
               priority
-              className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover"
+              className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
             />
-            <p className="text-sm font-bold uppercase tracking-widest text-red-600">Local SEO</p>
-            <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">{articleTitle}</h1>
+            <Eyebrow>Local SEO</Eyebrow>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">{articleTitle}</h1>
             <p className="mt-6 text-sm text-zinc-500">
               By RankMantra SEO Team · 15 December 2026 · 9 min read
             </p>
 
-            <div className="mt-10 space-y-5 text-xl leading-9 text-zinc-700">
+            <div className="mt-10 space-y-5 text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
               <p>
                 Finding the right{' '}
-                <Link className="text-red-600 underline" href="/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/">
                   SEO company in Dehradun
                 </Link>{' '}
                 starts with a clear business goal. You may want more qualified enquiries, bookings,
@@ -150,9 +137,9 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </div>
 
-            <div className="mt-10 rounded-3xl border border-red-100 bg-red-50 p-7">
-              <h2 className="text-2xl font-bold">Key takeaways</h2>
-              <ul className="mt-4 list-disc space-y-3 pl-6 text-lg leading-8">
+            <div className="mt-10 rounded-3xl bg-red-50/60 p-7 ring-1 ring-red-100 sm:p-8">
+              <h2 className="text-xl font-bold !text-zinc-900 sm:text-2xl">Key takeaways</h2>
+              <ul className="mt-4 list-disc space-y-3 pl-6 text-base leading-7 text-zinc-700 marker:text-red-600 sm:text-lg sm:leading-8">
                 <li>For many local businesses, Google Business Profile is the first thing customers see.</li>
                 <li>Judge results by calls and enquiries, not only rankings.</li>
                 <li>Nobody can guarantee the top position on Google.</li>
@@ -175,7 +162,7 @@ export default function SeoCompanyDehradunPage() {
                   consistent details, real reviews and reporting
                 </figcaption>
               </figure>
-              <ul className="list-disc space-y-3 pl-6">
+              <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>
                   <strong>Google Business Profile:</strong> correct category, hours, services,
                   photos and replies to reviews.
@@ -209,7 +196,7 @@ export default function SeoCompanyDehradunPage() {
 
             <Section title="How to set up your Google Business Profile properly">
               <p>This is usually the quickest place to find gaps. Go through it slowly, one item at a time.</p>
-              <ul className="list-disc space-y-3 pl-6">
+              <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>
                   <strong>Name:</strong> use your real business name. Adding extra keywords to it
                   breaks Google&apos;s guidelines and can get the profile suspended.
@@ -271,7 +258,7 @@ export default function SeoCompanyDehradunPage() {
                 Even a strong profile can lose an enquiry if the website disappoints. Check these
                 basics on your own phone.
               </p>
-              <ul className="list-disc space-y-3 pl-6">
+              <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>Can a visitor tell what you do and where you are within a few seconds?</li>
                 <li>Is the phone number easy to tap?</li>
                 <li>Does every main service have its own useful page?</li>
@@ -304,35 +291,35 @@ export default function SeoCompanyDehradunPage() {
 
             <Section title="Local examples worth thinking about">
               <p>These are illustrations of how search needs differ, not client case studies.</p>
-              <div className="overflow-x-auto rounded-2xl border border-zinc-200">
-                <table className="w-full border-collapse text-left">
+              <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
+                <table className="w-full border-collapse text-left text-sm sm:text-base">
                   <thead>
                     <tr className="bg-red-600 text-white">
-                      <th className="p-3 font-semibold">Business</th>
-                      <th className="p-3 font-semibold">What customers may search</th>
-                      <th className="p-3 font-semibold">What to focus on</th>
+                      <th className="px-5 py-4 font-semibold">Business</th>
+                      <th className="px-5 py-4 font-semibold">What customers may search</th>
+                      <th className="px-5 py-4 font-semibold">What to focus on</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Hotel or homestay</td>
-                      <td className="p-3">stay near a landmark, parking, family rooms</td>
-                      <td className="p-3">Photos, reviews and seasonal pages</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Hotel or homestay</td>
+                      <td className="px-5 py-4 text-zinc-600">stay near a landmark, parking, family rooms</td>
+                      <td className="px-5 py-4 text-zinc-600">Photos, reviews and seasonal pages</td>
                     </tr>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">School or institute</td>
-                      <td className="p-3">courses, fees, admissions near me</td>
-                      <td className="p-3">Clear course pages and enquiry forms</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">School or institute</td>
+                      <td className="px-5 py-4 text-zinc-600">courses, fees, admissions near me</td>
+                      <td className="px-5 py-4 text-zinc-600">Clear course pages and enquiry forms</td>
                     </tr>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Clinic</td>
-                      <td className="p-3">treatment plus area name, timings</td>
-                      <td className="p-3">Accurate profile and trustworthy information</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Clinic</td>
+                      <td className="px-5 py-4 text-zinc-600">treatment plus area name, timings</td>
+                      <td className="px-5 py-4 text-zinc-600">Accurate profile and trustworthy information</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold">Retail or service shop</td>
-                      <td className="p-3">product or repair near me</td>
-                      <td className="p-3">Map visibility, hours and phone calls</td>
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Retail or service shop</td>
+                      <td className="px-5 py-4 text-zinc-600">product or repair near me</td>
+                      <td className="px-5 py-4 text-zinc-600">Map visibility, hours and phone calls</td>
                     </tr>
                   </tbody>
                 </table>
@@ -340,40 +327,40 @@ export default function SeoCompanyDehradunPage() {
             </Section>
 
             <Section title="How to measure whether SEO is working">
-              <div className="overflow-x-auto rounded-2xl border border-zinc-200">
-                <table className="w-full border-collapse text-left">
+              <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
+                <table className="w-full border-collapse text-left text-sm sm:text-base">
                   <thead>
                     <tr className="bg-red-600 text-white">
-                      <th className="p-3 font-semibold">Measure</th>
-                      <th className="p-3 font-semibold">Where to check</th>
-                      <th className="p-3 font-semibold">What it tells you</th>
+                      <th className="px-5 py-4 font-semibold">Measure</th>
+                      <th className="px-5 py-4 font-semibold">Where to check</th>
+                      <th className="px-5 py-4 font-semibold">What it tells you</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Calls and direction requests</td>
-                      <td className="p-3">Business Profile performance</td>
-                      <td className="p-3">Whether local searchers take action</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Calls and direction requests</td>
+                      <td className="px-5 py-4 text-zinc-600">Business Profile performance</td>
+                      <td className="px-5 py-4 text-zinc-600">Whether local searchers take action</td>
                     </tr>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Search clicks and queries</td>
-                      <td className="p-3">Google Search Console</td>
-                      <td className="p-3">Which searches bring people to your site</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Search clicks and queries</td>
+                      <td className="px-5 py-4 text-zinc-600">Google Search Console</td>
+                      <td className="px-5 py-4 text-zinc-600">Which searches bring people to your site</td>
                     </tr>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Forms and messages</td>
-                      <td className="p-3">Analytics and your inbox</td>
-                      <td className="p-3">How many enquiries the website produces</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Forms and messages</td>
+                      <td className="px-5 py-4 text-zinc-600">Analytics and your inbox</td>
+                      <td className="px-5 py-4 text-zinc-600">How many enquiries the website produces</td>
                     </tr>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Lead quality</td>
-                      <td className="p-3">Your sales notes</td>
-                      <td className="p-3">Whether enquiries are worth following up</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Lead quality</td>
+                      <td className="px-5 py-4 text-zinc-600">Your sales notes</td>
+                      <td className="px-5 py-4 text-zinc-600">Whether enquiries are worth following up</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold">New customers</td>
-                      <td className="p-3">Billing or CRM records</td>
-                      <td className="p-3">Whether the work pays for itself</td>
+                      <td className="px-5 py-4 font-semibold text-zinc-900">New customers</td>
+                      <td className="px-5 py-4 text-zinc-600">Billing or CRM records</td>
+                      <td className="px-5 py-4 text-zinc-600">Whether the work pays for itself</td>
                     </tr>
                   </tbody>
                 </table>
@@ -391,8 +378,8 @@ export default function SeoCompanyDehradunPage() {
                 understand the areas your customers come from. Still, an office nearby is not proof
                 of quality. Ask to see the plan and the reporting.
               </p>
-              <h3 className="mt-6 text-2xl font-bold">Questions to ask before hiring</h3>
-              <ul className="mt-3 list-disc space-y-3 pl-6">
+              <h3 className="mt-6 text-xl font-bold !text-zinc-900 sm:text-2xl">Questions to ask before hiring</h3>
+              <ul className="mt-3 list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>What will you do in the first 90 days?</li>
                 <li>Which searches matter for my business, and why?</li>
                 <li>What will the monthly report show?</li>
@@ -407,7 +394,7 @@ export default function SeoCompanyDehradunPage() {
             </Section>
 
             <Section title="Common mistakes that hold local businesses back">
-              <ul className="list-disc space-y-3 pl-6">
+              <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>
                   <strong>Chasing one keyword.</strong> Customers search in many ways, so a single
                   ranking says little about total enquiries.
@@ -432,30 +419,30 @@ export default function SeoCompanyDehradunPage() {
             </Section>
 
             <Section title="What a realistic first 90 days looks like">
-              <div className="overflow-x-auto rounded-2xl border border-zinc-200">
-                <table className="w-full border-collapse text-left">
+              <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
+                <table className="w-full border-collapse text-left text-sm sm:text-base">
                   <thead>
                     <tr className="bg-red-600 text-white">
-                      <th className="p-3 font-semibold">Stage</th>
-                      <th className="p-3 font-semibold">Main work</th>
-                      <th className="p-3 font-semibold">What you should see</th>
+                      <th className="px-5 py-4 font-semibold">Stage</th>
+                      <th className="px-5 py-4 font-semibold">Main work</th>
+                      <th className="px-5 py-4 font-semibold">What you should see</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Days 1 to 30</td>
-                      <td className="p-3">Audit, tracking, profile corrections and urgent fixes</td>
-                      <td className="p-3">A baseline and a priority list</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Days 1 to 30</td>
+                      <td className="px-5 py-4 text-zinc-600">Audit, tracking, profile corrections and urgent fixes</td>
+                      <td className="px-5 py-4 text-zinc-600">A baseline and a priority list</td>
                     </tr>
-                    <tr className="border-b border-zinc-200">
-                      <td className="p-3 font-bold">Days 31 to 60</td>
-                      <td className="p-3">Service pages, listings and a review request routine</td>
-                      <td className="p-3">Updated pages and consistent details</td>
+                    <tr className="border-b border-zinc-100">
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Days 31 to 60</td>
+                      <td className="px-5 py-4 text-zinc-600">Service pages, listings and a review request routine</td>
+                      <td className="px-5 py-4 text-zinc-600">Updated pages and consistent details</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-bold">Days 61 to 90</td>
-                      <td className="p-3">Local content, outreach and enquiry review</td>
-                      <td className="p-3">A progress report and next plan</td>
+                      <td className="px-5 py-4 font-semibold text-zinc-900">Days 61 to 90</td>
+                      <td className="px-5 py-4 text-zinc-600">Local content, outreach and enquiry review</td>
+                      <td className="px-5 py-4 text-zinc-600">A progress report and next plan</td>
                     </tr>
                   </tbody>
                 </table>
@@ -489,31 +476,31 @@ export default function SeoCompanyDehradunPage() {
 
               <p>
                 Most campaigns need three to six months to build steady results. See our{' '}
-                <Link className="text-red-600 underline" href="/seo/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/seo/">
                   SEO services
                 </Link>
                 ,{' '}
-                <Link className="text-red-600 underline" href="/seo-package/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/seo-package/">
                   SEO packages
                 </Link>
                 ,{' '}
-                <Link className="text-red-600 underline" href="/our-clients/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/our-clients/">
                   clients
                 </Link>{' '}
                 and{' '}
-                <Link className="text-red-600 underline" href="/about-us/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/about-us/">
                   about us
                 </Link>
                 . If your site needs work first, we also offer{' '}
-                <Link className="text-red-600 underline" href="/web-develop/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/web-develop/">
                   web development
                 </Link>{' '}
                 and{' '}
-                <Link className="text-red-600 underline" href="/website-redesign/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/website-redesign/">
                   website redesign
                 </Link>
                 . For quicker enquiries, ask about{' '}
-                <Link className="text-red-600 underline" href="/pay-per-click/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/pay-per-click/">
                   PPC
                 </Link>
                 .
@@ -529,21 +516,22 @@ export default function SeoCompanyDehradunPage() {
               </p>
               <p>
                 Want to know where your business stands?{' '}
-                <Link className="text-red-600 underline" href="/contact-us/">
+                <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/contact-us/">
                   Get a free SEO audit
                 </Link>{' '}
                 from RankMantra, call{' '}
-                <a className="text-red-600 underline" href="tel:+918979249912">
+                <a className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="tel:+918979249912">
                   +91 8979249912
                 </a>
                 , or email{' '}
-                <a className="text-red-600 underline" href="mailto:info@rankmantra.com">
+                <a className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="mailto:info@rankmantra.com">
                   info@rankmantra.com
                 </a>
                 .
               </p>
             </Section>
           </article>
+          <BlogCta />
         </main>
         <Footer />
       </div>

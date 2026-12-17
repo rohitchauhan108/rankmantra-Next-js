@@ -1,0 +1,28 @@
+/* Blog typography, matched to /seo/dubai-packages/ (dubai.module.css):
+   Plus Jakarta Sans everywhere, headings included. */
+.page,
+.page :is(h1, h2, h3, h4) {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Jakarta's bold headings read best slightly tightened. */
+.page :is(h1, h2) {
+  letter-spacing: -0.02em;
+}
+
+/* The site-wide heading gradient and the animated underline under large
+   h2s (globals.css) are not part of this design. Colour is set per heading
+   with !text-zinc-900, as on the Dubai page. */
+.page :is(h1, h2, h3, h4) {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.page :is(h2, h3, h4) {
+  padding-bottom: 0 !important;
+}
+
+.page h2::before,
+.page h2::after {
+  content: none !important;
+}

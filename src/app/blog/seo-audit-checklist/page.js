@@ -3,6 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow } from '@/components/blog/BlogUi'
 
 export const metadata = {
   title: 'SEO Audit Checklist: 15 Checks for Your Website | RankMantra',
@@ -28,69 +29,55 @@ const checks = [
   ['Tracking, language and international targeting', 'Confirm that Google Analytics and Search Console are installed and that calls, WhatsApp clicks and form submissions are tracked as conversions. If you serve customers who search in another language, such as Arabic, or in other countries, plan separate pages with correct hreflang tags rather than relying on one English site.'],
 ]
 
-function Section({ title, children }) {
-  return (
-    <section className="mt-14">
-      <h2 className="text-3xl font-bold">{title}</h2>
-      <div className="mt-5 space-y-5 text-lg leading-8">{children}</div>
-    </section>
-  )
-}
-
 export default function SeoAuditChecklistPage() {
   return (
-    <div className="bg-white text-zinc-800">
+    <div className="bg-[linear-gradient(180deg,#eef2fb_0px,#fbf7f7_520px,#fff_1000px)] text-zinc-800">
       <NavBar />
       <main className="pt-16">
-        <article className="blog-article mx-auto max-w-4xl px-6 py-20">
-          <Link
-            href="/blog/"
-            className="mb-8 flex w-fit items-center rounded-full border border-red-600 px-5 py-2 font-semibold text-red-600 transition-colors hover:bg-red-600 hover:text-white"
-          >
-            ← Back to Blogs
-          </Link>
+        <article className="blog-article mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-16">
+          <BackLink />
           <Image
             src="/blogs/blog1.jpeg"
             alt="SEO audit checklist"
             width={1600}
             height={840}
             priority
-            className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover"
+            className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
           />
-          <p className="text-sm font-bold uppercase tracking-widest text-red-600">Technical SEO</p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">SEO Audit Checklist: 15 Things to Check on Your Website</h1>
+          <Eyebrow>Technical SEO</Eyebrow>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">SEO Audit Checklist: 15 Things to Check on Your Website</h1>
           <p className="mt-6 text-sm text-zinc-500">By RankMantra SEO Team · 11 November 2026 · 8 min read</p>
 
-          <div className="mt-10 space-y-5 text-xl leading-9 text-zinc-700">
+          <div className="mt-10 space-y-5 text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
             <p>A website can look great and still struggle to bring in customers. Most of the time, the cause is not one big problem. It is a handful of small ones: pages Google can’t index, titles that say nothing, slow mobile pages, broken links, or leftover template content that makes a business look less trustworthy.</p>
             <p>An SEO audit finds those problems and puts them in order of importance. This checklist walks through the 15 areas we review first when we audit a website at RankMantra. You can use it to run a basic check yourself before deciding whether you need expert help.</p>
           </div>
 
           <Section title="How to use this checklist">
             <p>Work through the list in order. The first sections cover whether Google can find and understand your site. The later ones cover quality, trust and growth. For each item, note whether it is fine, needs work, or is broken, then fix the high-impact items first (see the prioritisation section at the end).</p>
-            <p>You will need three free tools: <a className="text-red-600 underline" href="https://search.google.com/search-console">Google Search Console</a>, Google PageSpeed Insights, and a crawler such as Screaming Frog (the free version covers up to 500 URLs).</p>
+            <p>You will need three free tools: <a className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="https://search.google.com/search-console">Google Search Console</a>, Google PageSpeed Insights, and a crawler such as Screaming Frog (the free version covers up to 500 URLs).</p>
           </Section>
 
           <Section title="Part 1: Can Google find and index your pages?">
-            {checks.slice(0, 4).map(([title, text], index) => <div key={title}><h3 className="text-2xl font-bold">{index + 1}. {title}</h3><p className="mt-2">{text}</p></div>)}
+            {checks.slice(0, 4).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 1}. {title}</h3><p className="mt-2">{text}</p></div>)}
           </Section>
 
           <Section title="Part 2: Is each page optimised?">
-            {checks.slice(4, 8).map(([title, text], index) => <div key={title}><h3 className="text-2xl font-bold">{index + 5}. {title}</h3><p className="mt-2">{text}</p></div>)}
+            {checks.slice(4, 8).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 5}. {title}</h3><p className="mt-2">{text}</p></div>)}
           </Section>
 
           <Section title="Part 3: Is the technical experience strong?">
-            {checks.slice(8, 12).map(([title, text], index) => <div key={title}><h3 className="text-2xl font-bold">{index + 9}. {title}</h3><p className="mt-2">{text}</p></div>)}
+            {checks.slice(8, 12).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 9}. {title}</h3><p className="mt-2">{text}</p></div>)}
           </Section>
 
           <Section title="Part 4: Is the site trusted and ready to grow?">
-            {checks.slice(12).map(([title, text], index) => <div key={title}><h3 className="text-2xl font-bold">{index + 13}. {title}</h3><p className="mt-2">{text}</p></div>)}
-            <p>If you target several markets, see how we approach this in our <Link className="text-red-600 underline" href="/uk/seo-services/">SEO services for the UK</Link>, <Link className="text-red-600 underline" href="/us/seo-services/">US</Link> and <Link className="text-red-600 underline" href="/uae/seo-services/">Dubai &amp; UAE</Link>.</p>
+            {checks.slice(12).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 13}. {title}</h3><p className="mt-2">{text}</p></div>)}
+            <p>If you target several markets, see how we approach this in our <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/uk/seo-services/">SEO services for the UK</Link>, <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/us/seo-services/">US</Link> and <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/uae/seo-services/">Dubai &amp; UAE</Link>.</p>
           </Section>
 
           <Section title="How to prioritise what you find">
             <p>Not every issue deserves the same urgency. Use this order:</p>
-            <ol className="list-decimal space-y-3 pl-6">
+            <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-red-600">
               <li>Anything that stops indexing or sends visitors to errors, such as blocked pages, broken redirects and 404s on important URLs.</li>
               <li>Trust problems on key pages, such as placeholder content, fake team sections and wrong contact details.</li>
               <li>Weak service pages and metadata, because these directly affect rankings and clicks.</li>
@@ -101,8 +88,8 @@ export default function SeoAuditChecklistPage() {
           </Section>
 
           <Section title="When to bring in an expert">
-            <p>You can handle many of these checks yourself. An agency is worth considering when the audit turns up many issues at once, when you need technical changes to your website, or when you want a clear plan with measurable results. If you are comparing quotes, our guide to <Link className="text-red-600 underline" href="/blog/how-much-does-seo-cost/">how much SEO costs</Link> explains what a fair price should include.</p>
-            <p>At RankMantra, we have worked on SEO since 2015, and every audit ends with a prioritised action plan and plain-language reporting so you know what to fix first and why. Learn more about our <Link className="text-red-600 underline" href="/seo/">SEO services</Link>.</p>
+            <p>You can handle many of these checks yourself. An agency is worth considering when the audit turns up many issues at once, when you need technical changes to your website, or when you want a clear plan with measurable results. If you are comparing quotes, our guide to <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/blog/how-much-does-seo-cost/">how much SEO costs</Link> explains what a fair price should include.</p>
+            <p>At RankMantra, we have worked on SEO since 2015, and every audit ends with a prioritised action plan and plain-language reporting so you know what to fix first and why. Learn more about our <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/seo/">SEO services</Link>.</p>
           </Section>
 
           <BlogFaqs title="Frequently asked questions" faqs={[
@@ -112,6 +99,7 @@ export default function SeoAuditChecklistPage() {
             { question: 'Will fixing these issues guarantee higher rankings?', answer: 'No one can guarantee rankings, because results depend on competition and search engine changes. A thorough audit removes the problems that hold a site back and builds a stronger base, and results typically build over several months.' },
           ]} />
         </article>
+        <BlogCta />
       </main>
       <Footer />
     </div>

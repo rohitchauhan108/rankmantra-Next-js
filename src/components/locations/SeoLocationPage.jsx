@@ -3,6 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import { StructuredData } from '@/components/ui/StructuredData'
+import LocationFaqs from './LocationFaqs'
 
 const commonServices = [
   ['Technical SEO', 'Crawl, indexing, site speed, Core Web Vitals and site architecture, delivered as a prioritised fix list your developers can act on.'],
@@ -12,6 +13,25 @@ const commonServices = [
   ['Link building', 'Relevant editorial links earned steadily, with no spam networks or risky shortcuts.'],
   ['Analytics and reporting', 'Google Analytics and Search Console reporting that connects organic traffic to enquiries and revenue.'],
 ]
+
+// Country-specific high-res Unsplash images added strictly for visual design
+const marketImages = {
+  uk: {
+    hero: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1470&auto=format&fit=crop', // London skyline
+    alt: 'London skyline for UK SEO services',
+    cta: 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?q=80&w=1471&auto=format&fit=crop', // Big Ben / Westminster
+  },
+  us: {
+    hero: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1470&auto=format&fit=crop', // New York City
+    alt: 'New York City skyline for US SEO services',
+    cta: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1470&auto=format&fit=crop', // US city street/skyline
+  },
+  uae: {
+    hero: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1470&auto=format&fit=crop', // Dubai skyline
+    alt: 'Dubai skyline for UAE SEO services',
+    cta: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=1470&auto=format&fit=crop', // Burj Al Arab / Dubai
+  },
+}
 
 const marketData = {
   uk: {
@@ -136,52 +156,359 @@ function locationSchema(data) {
   }
 }
 
+function CheckIcon({ className = 'h-4 w-4 text-red-600' }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+    </svg>
+  )
+}
+
 export function SeoLocationPage({ market }) {
   const data = marketData[market]
+  const img = marketImages[market]
+
   return (
     <>
       <StructuredData id={`${market}-seo-structured-data`} schema={locationSchema(data)} />
-      <div className="seo-page bg-white text-zinc-800">
+      <div className="seo-page bg-white text-zinc-900">
         <NavBar />
         <main className="pt-16">
-          <section className="relative flex min-h-[85vh] w-full items-center justify-center overflow-hidden">
-            <div className="absolute inset-0 z-0">
-              <Image
-                src="https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?q=80&w=1332&auto=format&fit=crop"
-                alt="SEO hero background"
-                fill
-                className="object-cover opacity-60 grayscale-[20%]"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-white" />
-            </div>
-            <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-              <p className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-red-600">RankMantra · SEO {data.shortName}</p>
-              <h1 className="max-w-4xl text-4xl font-bold leading-tight text-gray-900 md:text-6xl">{data.heading}</h1>
-              <p className="mx-auto mt-7 max-w-3xl text-lg leading-8 text-gray-600">{data.intro}</p>
-              <div className="mt-9 flex flex-wrap justify-center gap-4">
-                <Link href="/contact-us" className="rounded-full bg-gray-900 px-7 py-3 font-bold text-white hover:bg-red-600">{data.cta}</Link>
-                <Link href="/seo-package" className="rounded-full border border-gray-900/40 px-7 py-3 font-bold text-gray-900 hover:bg-gray-900 hover:text-white">View SEO Packages</Link>
+          {/* 1. HERO SECTION (No form, split layout with country image) */}
+          <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-red-50/40">
+            {/* Subtle red geometric accent on the right */}
+            <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
+
+            <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:py-24">
+              {/* Left Copy */}
+              <div className="lg:col-span-7">
+                <div className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-red-600">
+                  <span>RankMantra · SEO {data.shortName}</span>
+                </div>
+
+                <h1 className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-zinc-900 md:text-5xl lg:text-[52px]">
+                  {data.heading}
+                </h1>
+
+                <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
+                  {data.intro}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/contact-us"
+                    className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700"
+                  >
+                    {data.cta}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    href="/seo-package"
+                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-7 py-3.5 text-sm font-bold text-zinc-800 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white"
+                  >
+                    View SEO Packages
+                  </Link>
+                </div>
+
+                {/* Compact Trust Badges Row */}
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-zinc-200 pt-6 text-sm font-medium text-zinc-600">
+                  <span className="flex items-center gap-2">
+                    <CheckIcon />
+                    Digital marketing since 2015
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <CheckIcon />
+                    150+ brands served
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <CheckIcon />
+                    Clients across India and overseas
+                  </span>
+                </div>
               </div>
-              <p className="mt-8 text-sm text-gray-600">Digital marketing since 2015 · 150+ brands served · Clients across India and overseas</p>
+
+              {/* Right Country Visual (No Form) */}
+              <div className="relative lg:col-span-5">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-zinc-200/80 shadow-2xl shadow-zinc-900/10 lg:aspect-[4/5]">
+                  <Image
+                    src={img.hero}
+                    alt={img.alt}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-4 backdrop-blur-sm">
+                    <p className="text-xs font-bold uppercase tracking-wider text-red-600">
+                      Built for {data.name}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-zinc-800">
+                      {data.audience}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
-          <section className="px-6 py-20">
-            <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
-              <div><h2 className="text-3xl font-bold">Why {data.shortName} businesses choose RankMantra</h2><div className="mt-7 space-y-4">{data.why.map((item) => <p key={item} className="border-l-4 border-red-600 pl-4 leading-7">{item}</p>)}</div></div>
-              <div className="rounded-3xl bg-red-50 p-8"><h2 className="text-3xl font-bold">Built for how {data.shortName} searches</h2><ul className="mt-6 list-disc space-y-4 pl-5 leading-7">{data.market.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          {/* 2. SERVICES SECTION (Left 2-col cards + Right Google SERP visual card) */}
+          <section className="px-6 py-20 lg:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="grid items-center gap-14 lg:grid-cols-12">
+                {/* Left Content */}
+                <div className="lg:col-span-7">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-red-600">
+                    <span className="inline-block h-px w-6 bg-red-600" />
+                    Our SEO Services
+                  </p>
+                  <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
+                    SEO services for the {data.shortName} market
+                  </h2>
+
+                  <div className="mt-10 grid gap-5 sm:grid-cols-2">
+                    {data.services.map(([title, text], idx) => (
+                      <article
+                        key={title}
+                        className="group rounded-2xl border border-zinc-200/80 bg-white p-6 transition hover:border-red-200 hover:shadow-md"
+                      >
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-sm font-bold text-red-600">
+                          0{idx + 1}
+                        </div>
+                        <h3 className="mt-4 text-lg font-bold text-zinc-900">{title}</h3>
+                        <p className="mt-2 text-sm leading-6 text-zinc-600">{text}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right Built-for-Market Card styled like the screenshot showcase */}
+                <div className="lg:col-span-5">
+                  <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm sm:p-8">
+                    <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-500 shadow-sm">
+                      <span className="text-red-600">●</span>
+                      <span>seo services {data.shortName.toLowerCase()}</span>
+                    </div>
+
+                    <div className="mt-6 rounded-2xl border border-red-100 bg-white p-6 shadow-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white">
+                          1
+                        </span>
+                        <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-600">
+                          {data.shortName} Search Focus
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-xl font-bold text-zinc-900">
+                        Built for how {data.shortName} searches
+                      </h3>
+                      <ul className="mt-5 space-y-3.5 text-sm leading-6 text-zinc-600">
+                        {data.market.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span className="mt-1 shrink-0 rounded-full bg-red-50 p-0.5">
+                              <CheckIcon className="h-3.5 w-3.5 text-red-600" />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
-          <section className="bg-zinc-50 px-6 py-20">
-            <div className="mx-auto max-w-6xl"><h2 className="text-3xl font-bold">SEO services for the {data.shortName} market</h2><div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{data.services.map(([title, text]) => <article key={title} className="rounded-2xl bg-white p-6 shadow-sm"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-7 text-zinc-600">{text}</p></article>)}</div></div>
+          {/* 3. PRICING & PACKAGES SECTION */}
+          <section className="bg-zinc-50 px-6 py-20 lg:py-24">
+            <div className="mx-auto max-w-4xl text-center">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-red-600">
+                <span className="inline-block h-px w-6 bg-red-600" />
+                SEO Packages & Pricing
+                <span className="inline-block h-px w-6 bg-red-600" />
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
+                SEO packages and pricing
+              </h2>
+
+              <div className="mt-10 rounded-3xl border border-zinc-200 bg-white p-8 text-left shadow-sm sm:p-10">
+                <div className="grid items-center gap-8 md:grid-cols-12">
+                  <div className="md:col-span-8">
+                    <p className="text-lg leading-8 text-zinc-700">{data.pricing}</p>
+                    <p className="mt-4 text-sm text-zinc-500">{data.audience}</p>
+                  </div>
+                  <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
+                    <Link
+                      href="/seo-package"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-red-700 md:w-auto"
+                    >
+                      Compare SEO packages →
+                    </Link>
+                    <Link
+                      href="/contact-us"
+                      className="inline-flex w-full items-center justify-center rounded-lg border border-zinc-200 px-6 py-3 text-sm font-bold text-zinc-800 transition hover:bg-zinc-100 md:w-auto"
+                    >
+                      {data.cta}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
           </section>
 
-          <section className="px-6 py-20"><div className="mx-auto max-w-4xl"><h2 className="text-3xl font-bold">How our {data.shortName} SEO process works</h2><p className="mt-6 text-lg leading-8 text-zinc-600">{data.process}</p><p className="mt-4 leading-7">Most campaigns need three to six months to build steady results, depending on competition and the starting state of the site. We set honest targets and report progress every month.</p><div className="mt-8 rounded-2xl border border-red-100 bg-red-50 p-7"><h2 className="text-2xl font-bold">SEO packages and pricing</h2><p className="mt-3 leading-7">{data.pricing}</p><Link href="/seo-package" className="mt-5 inline-block font-bold text-red-600 hover:underline">Compare SEO packages →</Link></div></div></section>
+          {/* 4. WHY CHOOSE RANKMANTRA (Dark rounded banner card like screenshot) */}
+          <section className="px-6 py-20 lg:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="relative overflow-hidden rounded-3xl bg-zinc-950 p-8 text-white shadow-2xl sm:p-12 lg:p-16">
+                <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-red-600/25 blur-3xl" />
 
-          <section className="bg-zinc-50 px-6 py-20"><div className="mx-auto max-w-4xl"><h2 className="text-3xl font-bold">{data.shortName} SEO FAQs</h2><div className="mt-8 space-y-7">{data.faq.map(([question, answer]) => <div key={question}><h3 className="text-xl font-bold">{question}</h3><p className="mt-2 leading-7 text-zinc-600">{answer}</p></div>)}</div></div></section>
-          <section className="px-6 py-20 text-center"><h2 className="text-3xl font-bold">Ready to improve your search visibility?</h2><p className="mx-auto mt-4 max-w-2xl leading-7 text-zinc-600">Tell us about your website and goals. We will send a clear report on what to fix first.</p><Link href="/contact-us" className="mt-7 inline-block rounded-full bg-red-600 px-8 py-3 font-bold text-white hover:bg-red-700">Get your free SEO audit</Link></section>
+                <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-red-400">
+                      <span className="inline-block h-px w-6 bg-red-400" />
+                      Why Choose RankMantra?
+                    </p>
+                    <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+                      Why {data.shortName} businesses choose RankMantra
+                    </h2>
+
+                    <div className="mt-8 space-y-4">
+                      {data.why.map((item) => (
+                        <div key={item} className="flex items-start gap-3">
+                          <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-600">
+                            <CheckIcon className="h-3 w-3 text-white" />
+                          </span>
+                          <p className="text-base leading-7 text-zinc-200">{item}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <Link
+                      href="/contact-us"
+                      className="mt-9 inline-flex items-center gap-2 rounded-lg bg-red-600 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-red-700"
+                    >
+                      {data.cta} →
+                    </Link>
+                  </div>
+
+                  <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 lg:col-span-5 lg:block">
+                    <Image
+                      src={img.cta}
+                      alt={img.alt}
+                      fill
+                      className="object-cover opacity-80"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950/70 to-transparent" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 5. PROCESS SECTION */}
+          <section className="px-6 py-12 lg:py-16">
+            <div className="mx-auto max-w-4xl text-center">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-red-600">
+                <span className="inline-block h-px w-6 bg-red-600" />
+                Our Process
+                <span className="inline-block h-px w-6 bg-red-600" />
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
+                How our {data.shortName} SEO process works
+              </h2>
+              <p className="mt-6 text-lg leading-8 text-zinc-600">{data.process}</p>
+              <p className="mt-4 leading-7 text-zinc-500">
+                Most campaigns need three to six months to build steady results, depending on competition and the starting state of the site. We set honest targets and report progress every month.
+              </p>
+            </div>
+          </section>
+
+          {/* 6. MID-PAGE RED BANNER CTA (with country image) */}
+          <section className="px-6 py-12">
+            <div className="mx-auto max-w-6xl">
+              <div className="relative overflow-hidden rounded-3xl bg-red-600 px-8 py-12 text-white shadow-xl sm:px-14">
+                <Image
+                  src={img.cta}
+                  alt={img.alt}
+                  fill
+                  className="object-cover opacity-20 mix-blend-luminosity"
+                />
+                <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                  <div className="max-w-xl">
+                    <h2 className="text-2xl font-extrabold md:text-3xl">
+                      Ready to improve your search visibility?
+                    </h2>
+                    <p className="mt-2 text-red-50">
+                      Tell us about your website and goals. We will send a clear report on what to fix first.
+                    </p>
+                  </div>
+                  <Link
+                    href="/contact-us"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-red-600 shadow-sm transition hover:bg-zinc-100"
+                  >
+                    Get your free SEO audit →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 7. FAQ SECTION (Left image card + Right accordion) */}
+          <section className="bg-zinc-50 px-6 py-20 lg:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="text-center">
+                <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
+                  {data.shortName} SEO FAQs
+                </h2>
+              </div>
+
+              <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
+                {/* Left Image Card */}
+                <div className="relative hidden aspect-[4/3] overflow-hidden rounded-3xl shadow-md lg:col-span-5 lg:block lg:aspect-[4/5]">
+                  <Image
+                    src={img.hero}
+                    alt={img.alt}
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/30 to-transparent" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white">
+                    <h3 className="text-xl font-bold">Ready to improve your search visibility?</h3>
+                    <p className="mt-2 text-sm text-zinc-200">
+                      Tell us about your website and goals. We will send a clear report on what to fix first.
+                    </p>
+                    <Link
+                      href="/contact-us"
+                      className="mt-4 inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-red-700"
+                    >
+                      Get your free SEO audit
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right Accordion */}
+                <LocationFaqs faqs={data.faq} />
+              </div>
+            </div>
+          </section>
+
+          {/* 8. FINAL DARK CTA */}
+          <section className="relative overflow-hidden bg-zinc-950 px-6 py-20 text-center text-white">
+            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-red-600/20 blur-3xl" />
+            <div className="relative z-10 mx-auto max-w-3xl">
+              <h2 className="text-3xl font-extrabold md:text-4xl">
+                Ready to improve your search visibility?
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl leading-7 text-zinc-300">
+                Tell us about your website and goals. We will send a clear report on what to fix first.
+              </p>
+              <Link
+                href="/contact-us"
+                className="mt-8 inline-flex items-center gap-2 rounded-lg bg-red-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition hover:bg-red-700"
+              >
+                Get your free SEO audit →
+              </Link>
+            </div>
+          </section>
         </main>
         <Footer />
       </div>

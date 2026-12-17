@@ -19,7 +19,7 @@ const trustItems = [
 
 export default function Hero() {
   return (
-    <div className="home-hero relative isolate flex min-h-[760px] w-full items-center overflow-hidden bg-[radial-gradient(circle_at_72%_12%,rgba(191,219,254,0.8),transparent_29%),radial-gradient(circle_at_49%_8%,rgba(251,207,232,0.7),transparent_34%),linear-gradient(115deg,#fff8fc_0%,#fff_50%,#edf4ff_100%)] pt-20 sm:min-h-[820px] lg:min-h-screen">
+    <div className="home-hero relative isolate flex min-h-[760px] w-full items-center overflow-hidden bg-[radial-gradient(circle_at_72%_12%,rgba(191,219,254,0.8),transparent_29%),radial-gradient(circle_at_49%_8%,rgba(251,207,232,0.7),transparent_34%),linear-gradient(115deg,#fff8fc_0%,#fff_50%,#edf4ff_100%)] pt-20 sm:min-h-[820px] lg:min-h-[820px]">
       <div aria-hidden="true" className="absolute -left-40 top-[8%] h-[500px] w-[500px] rounded-full border-[40px] border-pink-100/40" />
       <div aria-hidden="true" className="absolute right-[32%] top-[-22%] h-[540px] w-[540px] rounded-full bg-pink-200/20 blur-2xl" />
 

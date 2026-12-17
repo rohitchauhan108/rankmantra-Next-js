@@ -1,0 +1,45 @@
+/* Orbit rings: each ring turns around the globe; every chip turns the other
+   way at the same speed, so its label always stays upright. */
+.ring {
+  position: absolute;
+  inset: 0;
+  animation: spin var(--duration) linear infinite;
+}
+
+.ringReverse {
+  animation-direction: reverse;
+}
+
+.chipSlot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.chipUpright {
+  animation: spin var(--duration) linear infinite reverse;
+}
+
+.ringReverse .chipUpright {
+  animation-direction: normal;
+}
+
+/* Hold still while the visitor points at or tabs to a service. */
+.orbit:hover .ring,
+.orbit:hover .chipUpright,
+.orbit:focus-within .ring,
+.orbit:focus-within .chipUpright {
+  animation-play-state: paused;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .chipUpright {
+    animation: none;
+  }
+}

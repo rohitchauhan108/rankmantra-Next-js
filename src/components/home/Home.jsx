@@ -12,6 +12,7 @@ import Footer from '@/components/ui/Footer'
 import Newsletter from './Newsletter'
 import Review from './Review';
 import WhyChooseUs from "./WhyChooseUs";
+import ServicesGlobe from "./ServicesGlobe";
 
 const Home = () => {
   return (
@@ -25,6 +26,9 @@ const Home = () => {
       <section id="about" className="w-full lg:px-2 py-20 overflow-hidden bg-[#ffffff] border-b border-orange-100">
         <About />
       </section>
+
+      <ServicesGlobe />
+
 
       <section id="services" className="w-full py-20 lg:px-10 overflow-hidden pink-dot-pattern border-b border-orange-100">
         <Services />

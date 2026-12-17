@@ -112,22 +112,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1600 180"
-        preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 z-0 h-[82px] w-full sm:h-[110px] lg:h-[145px]"
-      >
-        <path
-          d="M0 32C190 142 359 156 565 132c260-31 436-107 680-95 139 7 241 44 355 24v119H0Z"
-          fill="#ed1c24"
-        />
-        <path
-          d="M0 53C190 160 359 171 565 147c260-31 436-107 680-95 139 7 241 44 355 24v104H0Z"
-          fill="#510818"
-        />
-      </svg>
     </div>
   );
 }

@@ -16,7 +16,7 @@ import ServicesGlobe from "./ServicesGlobe";
 
 const Home = () => {
   return (
-    <div className="container min-w-full min-h-lvh secondary-font">
+    <div className="w-full min-h-lvh secondary-font">
       <NavBar variant="home" />
       
       <section className="relative w-full overflow-hidden">
@@ -24,7 +24,9 @@ const Home = () => {
       </section>
 
       <section id="about" className="w-full lg:px-2 py-20 overflow-hidden bg-[#ffffff] border-b border-orange-100">
-        <About />
+        <div className="mx-auto w-full max-w-7xl">
+          <About />
+        </div>
       </section>
 
       <ServicesGlobe />
@@ -37,19 +39,27 @@ const Home = () => {
       <WhyChooseUs />
 
       <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden border-b border-orange-100">
-        <Team />
+        <div className="mx-auto w-full max-w-7xl">
+          <Team />
+        </div>
       </section>
 
       <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden border-b border-orange-100">
-        <Review/>
+        <div className="mx-auto w-full max-w-7xl">
+          <Review/>
+        </div>
       </section>
 
       <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden pink-dot-pattern border-b border-orange-100">
-        <Clients />
+        <div className="mx-auto w-full max-w-7xl">
+          <Clients />
+        </div>
       </section>
 
       <section id="contact" className="w-full max-h-fit py-16 lg:px-32 overflow-hidden border-b border-orange-100">
-        <Contact />
+        <div className="mx-auto w-full max-w-7xl">
+          <Contact />
+        </div>
       </section>
 
       <Newsletter />

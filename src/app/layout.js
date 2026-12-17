@@ -63,15 +63,29 @@ export default function RootLayout({ children }) {
               js.src = base + "/edge/webchat.js";
               js.async = true;
               js.onload = function () {
+                function mountChat(data) {
+                  if (!window.VdkEdgeWebchat) return false;
+                  window.__VDK_EDGE_CONFIG = data;
+                  window.VdkEdgeWebchat.mount(Object.assign({}, data.webchat, {
+                    mode: "bubble",
+                    color: "#dc2626",
+                    baseUrl: base,
+                    botId: botId
+                  }));
+                  return true;
+                }
+
                 fetch(base + "/edge/bots/" + botId + "/config")
-                  .then(function (res) { return res.json(); })
+                  .then(function (res) {
+                    if (!res.ok) throw new Error("Chatbot config returned " + res.status);
+                    return res.json();
+                  })
                   .then(function (data) {
-                    VdkEdgeWebchat.mount(Object.assign({}, data.webchat, {
-                      mode: "bubble",
-                      color: "#dc2626",
-                      baseUrl: base,
-                      botId: botId
-                    }));
+                    if (mountChat(data)) {
+                      window.setTimeout(function () {
+                        if (!document.querySelector(".vdk-edge-launcher")) mountChat(data);
+                      }, 1500);
+                    }
                   })
                   .catch(function (err) { console.error("AI chat failed to load", err); });
               };

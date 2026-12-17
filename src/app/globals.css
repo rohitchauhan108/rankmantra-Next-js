@@ -7,6 +7,24 @@ body {
   font-family: var(--font-jakarta), sans-serif;
 }
 
+:where([data-renderer="published"], [data-renderer="published"] *).vdk-edge-mode-bubble {
+  display: flex !important;
+  bottom: 20px !important;
+  right: 20px !important;
+}
+
+:where([data-renderer="published"], [data-renderer="published"] *).vdk-edge-launcher {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 56px !important;
+  height: 56px !important;
+  border: none !important;
+  background: #dc2626 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.16) !important;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-jakarta), sans-serif;
 }

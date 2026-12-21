@@ -3,80 +3,65 @@
 import React from "react";
 import Marquee from "react-fast-marquee";
 import Image from "next/image";
+import { SectionHeading } from "./fx";
 
-const Clients = () => {
-  const clients = [
-    { name: "Client 1", img: "/client-logo/1.webp" },
-    { name: "Client 2", img: "/client-logo/2.webp" },
-    { name: "Client 3", img: "/client-logo/3.webp" },
-    { name: "Client 4", img: "/client-logo/4.webp" },
-    { name: "Client 5", img: "/client-logo/5.webp" },
-    { name: "Client 6", img: "/client-logo/6.webp" },
-    { name: "Client 7", img: "/client-logo/7.webp" },
-    { name: "Client 8", img: "/client-logo/8.webp" },
-    { name: "Client 9", img: "/client-logo/9.webp" },
-    { name: "Client 10", img: "/client-logo/10.webp" },
-    { name: "Client 11", img: "/client-logo/11.webp" },
-    { name: "Client 12", img: "/client-logo/12.webp" },
-    { name: "Client 13", img: "/client-logo/13.webp" },
-    { name: "Client 14", img: "/client-logo/14.webp" },
-    { name: "Client 15", img: "/client-logo/15.webp" },
-    { name: "Client 16", img: "/client-logo/16.webp" },
-    { name: "Client 17", img: "/client-logo/17.webp" },
-    { name: "Client 18", img: "/client-logo/18.webp" },
-    { name: "Client 19", img: "/client-logo/19.webp" },
-  ];
+/* 27 logos in /public/client-logo, three rows of nine. */
+const clients = Array.from({ length: 27 }, (_, i) => ({
+  name: `Client ${i + 1}`,
+  img: `/client-logo/${i + 1}.webp`,
+}));
 
-  return (
-    <div className="text-[#7A6960]">
-      <h1 className="text-3xl font-semibold text-center uppercase">
-        Collaborating with top brands
-      </h1>
-      <p className="text-gray-700 text-center mt-7 mb-10 text-lg">
-        Trusted by over 150+ major companies
-      </p>
+const rows = [
+  { items: clients.slice(0, 9), direction: "left", speed: 35 },
+  { items: clients.slice(9, 18), direction: "right", speed: 30 },
+  { items: clients.slice(18), direction: "left", speed: 40 },
+];
 
-      {/* First 10 slides: Right to Left (Default direction) */}
-      <Marquee pauseOnHover={true} className="flex items-center mb-6">
-        {clients.slice(0, 10).map((client, index) => (
-          <div
-            key={index}
-            className="w-28 mr-20 flex items-center justify-center"
-          >
-            <Image
-              src={client.img}
-              alt={client.name}
-              width={200}
-              height={200}
-              className="w-full h-auto object-contain"
-            />
-          </div>
-        ))}
-      </Marquee>
-
-      {/* Rest of the slides: Left to Right (direction="right") */}
-      <Marquee
-        pauseOnHover={true}
-        direction="right"
-        className="flex items-center"
-      >
-        {clients.slice(10).map((client, index) => (
-          <div
-            key={index}
-            className="w-28 mr-20 flex items-center justify-center"
-          >
-            <Image
-              src={client.img}
-              alt={client.name}
-              width={200}
-              height={200}
-              className="w-full h-auto object-contain"
-            />
-          </div>
-        ))}
-      </Marquee>
+const Clients = () => (
+  <div className="secondary-font">
+    <div className="px-6">
+      <SectionHeading
+        eyebrow="Our Trusted Clients"
+        title="Collaborating With"
+        highlight="Top Brands"
+        lead="From local Dehradun businesses to brands across India and abroad, trusted by over 150+ major companies."
+      />
     </div>
-  );
-};
+
+    <div className="mt-12">
+      <div>
+        {rows.map((row, i) => (
+          <Marquee
+            key={i}
+            direction={row.direction}
+            speed={row.speed}
+            pauseOnHover
+            autoFill
+            gradient
+            gradientColor="#F7F3F1"
+            gradientWidth={80}
+          >
+            {row.items.map((client) => (
+              <div
+                key={client.img}
+                className="mx-3 sm:mx-4 my-3 flex h-28 w-48 sm:h-36 sm:w-64 items-center justify-center rounded-[28px] bg-white px-8 py-6 sm:px-11 sm:py-8 shadow-[0_6px_0_#eadfd9,0_18px_30px_-12px_rgba(122,105,96,0.3)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_0_#fecaca,0_24px_40px_-14px_rgba(220,38,38,0.35)]"
+              >
+                <Image
+                  src={client.img}
+                  alt={client.name}
+                  width={400}
+                  height={240}
+                  quality={95}
+                  sizes="(min-width: 640px) 256px, 192px"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            ))}
+          </Marquee>
+        ))}
+      </div>
+    </div>
+  </div>
+);
 
 export default Clients;

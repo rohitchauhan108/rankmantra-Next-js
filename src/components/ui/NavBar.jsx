@@ -20,6 +20,7 @@ function NavBar() {
           <div className="flex-center gap-x-3 z-[999] relative">
             <Link href="/">
               <Image 
+                id="site-logo"
                 src="/images/logo.png" 
                 alt="Rankmantra Logo" 
                 width={192} 

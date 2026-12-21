@@ -29,12 +29,12 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-jakarta), sans-serif;
 }
 
-h1:not(.seo-page h1):not(.text-white):not([class~="group-hover:text-white"]),
-h2:not(.seo-page h2):not(.text-white):not([class~="group-hover:text-white"]),
-h3:not(.seo-page h3):not(.text-white):not([class~="group-hover:text-white"]),
-h4:not(.seo-page h4):not(.text-white):not([class~="group-hover:text-white"]),
-h5:not(.seo-page h5):not(.text-white):not([class~="group-hover:text-white"]),
-h6:not(.seo-page h6):not(.text-white):not([class~="group-hover:text-white"]) {
+h1:not(.seo-page h1):not(.clean-type h1):not(.text-white):not([class~="group-hover:text-white"]),
+h2:not(.seo-page h2):not(.clean-type h2):not(.text-white):not([class~="group-hover:text-white"]),
+h3:not(.seo-page h3):not(.clean-type h3):not(.text-white):not([class~="group-hover:text-white"]),
+h4:not(.seo-page h4):not(.clean-type h4):not(.text-white):not([class~="group-hover:text-white"]),
+h5:not(.seo-page h5):not(.clean-type h5):not(.text-white):not([class~="group-hover:text-white"]),
+h6:not(.seo-page h6):not(.clean-type h6):not(.text-white):not([class~="group-hover:text-white"]) {
   background-image: linear-gradient(100deg, #000 20%, #dc2626 52%, #000 100%);
   background-clip: text;
   -webkit-background-clip: text;
@@ -308,5 +308,66 @@ body::-webkit-scrollbar-thumb {
   )::after,
   .animate-slide {
     animation: none;
+  }
+}
+
+/* Home page: gentle float for icon chips and badges */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[floatY"] {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Clean typography, matching /seo/dubai-packages (Plus Jakarta Sans):
+   solid headings (no gradient, no underline bar), bold rather than
+   extra-bold, slightly tightened. Applied to the home and About pages.
+   ------------------------------------------------------------------ */
+.clean-type,
+.clean-type :is(h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, li, span) {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.clean-type :is(h1, h2, h3, h4, h5, h6) {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.clean-type :is(h1, h2) {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-bottom: 0 !important;
+}
+
+.clean-type :is(h1, h2)::before,
+.clean-type :is(h1, h2)::after {
+  content: none !important;
+}
+
+.clean-type h3 {
+  letter-spacing: -0.01em;
+}
+
+/* Loader finale: logo pops in before flying to the header */
+@keyframes logoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
   }
 }

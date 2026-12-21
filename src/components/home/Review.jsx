@@ -1,9 +1,17 @@
 import React from 'react'
+import { SectionHeading } from './fx'
 
 function Review() {
   return (
     <div>
-        <h2 className="text-3xl font-semibold text-center text-[#7A6960] uppercase pb-5">What Our Clients Says</h2>
+        <div className="mb-10">
+          <SectionHeading
+            eyebrow="Testimonials"
+            title="What Our"
+            highlight="Clients Say"
+            lead="Real Google reviews from businesses in Dehradun, across India and abroad that we've helped grow."
+          />
+        </div>
         <iframe
           src="https://widgets.sociablekit.com/google-reviews/iframe/25725773"
           title="RankMantra Google reviews"

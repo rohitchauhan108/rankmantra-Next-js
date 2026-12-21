@@ -1,13 +1,76 @@
 'use client'
 
 import React, { useRef } from "react";
-import NavBar from '@/components/ui/NavBar'
-import emailjs from "@emailjs/browser"
-import Footer from '@/components/ui/Footer'
+import Link from "next/link";
 import Image from "next/image";
+import emailjs from "@emailjs/browser";
+import NavBar from '@/components/ui/NavBar'
+import Footer from '@/components/ui/Footer'
+import StatsBand from "@/components/home/StatsBand";
+import Team from "@/components/home/Team";
+import Clients from "@/components/home/Clients";
+import { Reveal, SectionHeading, TiltCard } from "@/components/home/fx";
 import { MdDeveloperMode, MdOutlineDesignServices, MdSettingsSuggest } from "react-icons/md";
 import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
 import { TfiEmail } from "react-icons/tfi";
+import { FaWhatsapp } from "react-icons/fa";
+import { ArrowRight, Award, ChevronRight, Globe2, Send, Users } from "lucide-react";
+
+const YEARS = new Date().getFullYear() - 2015;
+
+const capabilities = [
+  {
+    title: "Development",
+    desc: "Our development team creates scalable, secure, and user-friendly applications tailored to your business needs.",
+    Icon: MdDeveloperMode,
+  },
+  {
+    title: "Designing",
+    desc: "Our design team creates visually stunning, intuitive, and user-centered designs to enhance your brand's identity.",
+    Icon: MdOutlineDesignServices,
+  },
+  {
+    title: "CMS Development",
+    desc: "Our CMS development team builds user-friendly, customizable, and scalable systems to manage your content effortlessly.",
+    Icon: MdSettingsSuggest,
+  },
+];
+
+const steps = [
+  { title: "Schedule a Call", desc: "Get in touch with us! You're only a phone call away from improving your company's exposure.", img: "/assets/call.jpg", btn: "Schedule Now" },
+  { title: "Get Your Plan", desc: "Browse through everything we have to offer and choose the option that's right for you!", img: "/assets/plan.jpg", btn: "Get Plan" },
+  { title: "Win Online", desc: "Take charge of all search engines and business listings with our all-in-one marketing solutions!", img: "/assets/win.jpg", btn: "Start Winning" },
+];
+
+const contactCards = [
+  {
+    Icon: IoLocationOutline,
+    title: "Address",
+    body: <p>Shyam Tower, Shimla Bypass Road, Dehradun 248171</p>,
+  },
+  {
+    Icon: IoCallOutline,
+    title: "Call Us",
+    body: (
+      <div className="flex flex-col">
+        <a href="tel:+918979249912" className="hover:text-red-600">+91 8979249912</a>
+        <a href="tel:+917500744458" className="hover:text-red-600">+91 7500744458</a>
+        <a href="tel:+917055596464" className="hover:text-red-600">+91 7055596464</a>
+      </div>
+    ),
+  },
+  {
+    Icon: TfiEmail,
+    title: "Email Us",
+    body: <a href="mailto:info@rankmantra.com" className="hover:text-red-600">info@rankmantra.com</a>,
+  },
+];
+
+const inputClass =
+  "w-full rounded-2xl border border-gray-200 bg-white px-5 py-4 text-gray-900 shadow-[0_3px_0_#f3ece8] outline-none transition-all placeholder:text-gray-400 focus:border-red-500 focus:shadow-[0_3px_0_#fecaca] focus:ring-4 focus:ring-red-100";
+
+const scrollToContact = () =>
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 
 const AboutUsPage = () => {
   // email send part
@@ -23,218 +86,304 @@ const AboutUsPage = () => {
       )
       .then(() => {
         alert("Message Send");
-        e.preventDefault(false);
       })
-      .catch((error) => {
+      .catch(() => {
         alert("message not send");
       });
   };
 
   return (
-    <div className="secondary-font overflow-x-hidden bg-white selection:bg-red-50 selection:text-red-600 relative">
+    <div className="clean-type secondary-font overflow-x-hidden bg-white text-zinc-800 selection:bg-red-50 selection:text-red-600 relative">
       <NavBar />
-      
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[50vh] lg:min-h-[60vh] flex items-center justify-center overflow-hidden pt-16 lg:pt-20">
-        <div className="absolute inset-0 z-0">
-          <Image 
-            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084" 
-            alt="About Us Hero" 
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
-        
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-6 text-center text-white py-12 lg:py-24">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 lg:mb-8 tracking-tight">
-            About <span className="text-red-600">Us</span>
-          </h1>
-          <p className="text-base md:text-lg lg:text-xl leading-relaxed mb-8 lg:mb-10 font-medium max-w-3xl mx-auto opacity-90">
-            Rank Mantra is a team of experts specializing in website design, development, SEO, SMO, SEM, PPC, traffic optimization, and link building, helping clients grow online presence both locally and globally.
-          </p>
-          <button 
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="border-2 border-red-600 text-white hover:bg-red-600 font-bold py-3 px-8 lg:px-10 rounded-full transition-all duration-300 uppercase tracking-widest text-xs lg:text-sm shadow-xl active:scale-95"
-          >
-            Contact Us
-          </button>
+
+      {/* ---------- Hero ---------- */}
+      <section className="relative overflow-hidden bg-[#161110] px-6 pt-32 pb-36 lg:pt-40 lg:pb-44">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div aria-hidden="true" className="absolute -top-40 -left-32 h-96 w-96 rounded-full bg-red-600/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-[#7A6960]/40 blur-3xl" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+          <Reveal className="text-center lg:text-left">
+            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm text-gray-300">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <ChevronRight size={14} />
+              <span className="font-semibold text-white">About Us</span>
+            </nav>
+
+            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
+              About <span className="text-red-500">RankMantra</span>
+            </h1>
+
+            <p className="mx-auto lg:mx-0 mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-gray-300 primary-font">
+              Rank Mantra is a team of experts specializing in website design,
+              development, SEO, SMO, SEM, PPC, traffic optimization, and link
+              building, helping clients grow online presence both locally and
+              globally.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <button
+                type="button"
+                onClick={scrollToContact}
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-700 px-7 py-4 font-bold text-white shadow-[0_6px_0_#7f1d1d] transition-transform hover:-translate-y-1"
+              >
+                Contact Us
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </button>
+              <a
+                href="https://wa.me/918979249912"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-white/25 px-7 py-[14px] font-bold text-white transition-colors hover:bg-white/10"
+              >
+                <FaWhatsapp size={20} /> WhatsApp Us
+              </a>
+            </div>
+          </Reveal>
+
+          {/* Layered 3D photo */}
+          <Reveal delay={0.15} className="relative mx-auto w-full max-w-lg">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-5 translate-y-5 rounded-[36px] bg-gradient-to-br from-red-600 to-red-800" />
+            <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[36px] border-2 border-white/20" />
+            <TiltCard max={8} className="rounded-[36px]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[36px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                <Image
+                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084"
+                  alt="The RankMantra team at work"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 512px, 90vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              </div>
+            </TiltCard>
+
+            <div className="absolute -left-4 sm:-left-10 top-8 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_6px_0_#eadfd9,0_20px_35px_-12px_rgba(0,0,0,0.5)] animate-[floatY_5s_ease-in-out_infinite]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600"><Award size={20} /></span>
+              <div className="leading-tight">
+                <p className="text-sm font-bold text-gray-900">Since 2015</p>
+                <p className="text-xs text-gray-500">{YEARS}+ years of growth</p>
+              </div>
+            </div>
+            <div className="absolute -right-2 sm:-right-8 bottom-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_6px_0_#eadfd9,0_20px_35px_-12px_rgba(0,0,0,0.5)] animate-[floatY_5s_ease-in-out_infinite] [animation-delay:1.2s]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600"><Globe2 size={20} /></span>
+              <div className="leading-tight">
+                <p className="text-sm font-bold text-gray-900">150+ brands</p>
+                <p className="text-xs text-gray-500">India &amp; overseas</p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Cards Section - Better spacing to avoid overlap issues */}
-      <section className="relative -mt-12 lg:-mt-16 z-20 px-4 lg:px-20 mb-16 lg:mb-24">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {[
-            { 
-              title: "Development", 
-              desc: "Our development team creates scalable, secure, and user-friendly applications tailored to your business needs.",
-              icon: <MdDeveloperMode className="text-white text-3xl" /> 
-            },
-            { 
-              title: "Designing", 
-              desc: "Our design team creates visually stunning, intuitive, and user-centered designs to enhance your brand's identity.",
-              icon: <MdOutlineDesignServices className="text-white text-3xl" /> 
-            },
-            { 
-              title: "CMS Development", 
-              desc: "Our CMS development team builds user-friendly, customizable, and scalable systems to manage your content effortlessly.",
-              icon: <MdSettingsSuggest className="text-white text-3xl" /> 
-            }
-          ].map((card, idx) => (
-            <div key={idx} className="bg-white p-8 lg:p-12 rounded-2xl shadow-xl hover:shadow-2xl transition-shadow text-center flex flex-col items-center border border-gray-100">
-              <div className="w-16 h-16 bg-red-600 rounded-2xl rotate-3 flex items-center justify-center mb-8 shadow-lg shadow-red-600/20">
-                <div className="-rotate-3">{card.icon}</div>
-              </div>
-              <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-4 uppercase tracking-tight">{card.title}</h3>
-              <p className="text-gray-500 text-sm lg:text-base leading-relaxed font-medium">
-                {card.desc}
-              </p>
-            </div>
+      {/* ---------- Capability cards (overlap the hero) ---------- */}
+      <section className="relative z-20 -mt-20 px-6 pb-20 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3 lg:gap-8">
+          {capabilities.map(({ title, desc, Icon }, i) => (
+            <Reveal key={title} delay={i * 0.1}>
+              <TiltCard max={8} className="h-full rounded-3xl">
+                <div className="group h-full rounded-3xl border border-gray-100 bg-gradient-to-b from-white to-[#FAF7F5] p-8 lg:p-10 shadow-[0_8px_0_#f3ece8,0_30px_60px_-25px_rgba(122,105,96,0.5)]">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_6px_0_#7f1d1d,0_15px_25px_-10px_rgba(220,38,38,0.6)] transition-transform duration-300 group-hover:-translate-y-1">
+                      <Icon size={30} />
+                    </span>
+                    <span className="text-5xl font-extrabold text-[#7A6960]/15">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="mt-7 text-2xl font-bold text-gray-900">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-gray-600 primary-font">{desc}</p>
+                </div>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Frontline Solutions Section - Fully Responsive */}
-      <section className="py-12 lg:py-24 px-4 lg:px-20 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-20">
-          <div className="w-full lg:w-1/2">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <Image 
-                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070" 
-                alt="Frontline Solutions Team" 
-                width={800}
-                height={600}
-                className="w-full h-auto object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+      {/* ---------- Our story ---------- */}
+      <section className="relative overflow-hidden bg-white px-6 pb-20 lg:pb-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="relative mx-auto w-full max-w-xl">
+            <div aria-hidden="true" className="absolute -left-5 -top-5 h-40 w-40 rounded-[32px] bg-red-100" />
+            <div aria-hidden="true" className="absolute -right-5 -bottom-5 h-40 w-40 rounded-[32px] border-[6px] border-[#7A6960]/20" />
+            <TiltCard max={6} className="rounded-[32px]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] shadow-[0_30px_60px_-25px_rgba(122,105,96,0.7)]">
+                <Image
+                  src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070"
+                  alt="RankMantra web design and development team"
+                  fill
+                  sizes="(min-width: 1024px) 576px, 90vw"
+                  className="object-cover"
+                />
+              </div>
+            </TiltCard>
+            <div className="absolute -bottom-8 left-6 sm:left-10 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-red-600 to-red-700 px-5 py-4 text-white shadow-[0_6px_0_#7f1d1d,0_25px_40px_-15px_rgba(220,38,38,0.6)]">
+              <Users size={26} />
+              <div className="leading-tight">
+                <p className="font-bold">Clients in India &amp; abroad</p>
+                <p className="text-sm text-red-100">Web, SEO, SMO, SEM &amp; PPC</p>
+              </div>
             </div>
-          </div>
-          <div className="w-full lg:w-1/2">
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              The Frontline Web Design And <span className="text-red-600">Development Solutions</span>
-            </h2>
-            <div className="space-y-6 text-gray-600 text-base lg:text-lg leading-relaxed font-medium">
-              <p className="bg-red-50/50 p-6 rounded-2xl border-l-4 border-red-600 italic">
-                We, the Rank Mantra, are a special team of dedicated professionals with frontline competencies in the demanded specializations of Website Design and development.
+          </Reveal>
+
+          <div className="mt-6 lg:mt-0">
+            <SectionHeading
+              align="left"
+              eyebrow="Our Story"
+              title="The Frontline Web Design and"
+              highlight="Development Solutions"
+            />
+            <Reveal delay={0.1}>
+              <blockquote className="mt-8 rounded-r-2xl border-l-4 border-red-600 bg-red-50/60 p-6 text-base lg:text-lg italic leading-relaxed text-gray-700 primary-font">
+                We, the Rank Mantra, are a special team of dedicated professionals
+                with frontline competencies in the demanded specializations of
+                Website Design and development.
+              </blockquote>
+              <p className="mt-6 text-base lg:text-lg leading-relaxed text-gray-600 primary-font">
+                Having worked for a good number of clients in India and abroad, we
+                have developed robust and evident expertise in the segments of SEO,
+                SMO, Search Engine Marketing, Pay Per Click and traffic optimization
+                through dedicated link building and local listing.
               </p>
-              <p>
-                Having worked for a good number of clients in India and abroad, we have developed robust and evident expertise in the segments of SEO, SMO, Search Engine Marketing, Pay Per Click and traffic optimization through dedicated link building and local listing.
-              </p>
-              <p>
-                We, the Rank Mantra, are a special team of dedicated professionals with frontline competencies in the demanded specializations of Website Design and Development.
-              </p>
-            </div>
+              <button
+                type="button"
+                onClick={scrollToContact}
+                className="group mt-8 inline-flex items-center gap-2 font-bold text-red-600 hover:text-red-700"
+              >
+                Work with us
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </button>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 3-Steps Section - Fully Responsive */}
-      <section className="relative py-20 lg:py-32 px-4 lg:px-20 bg-gray-950 overflow-hidden text-center">
-        <div className="absolute inset-0 z-0">
-          <Image 
-            src="https://images.unsplash.com/photo-1454117096348-e4abbeba002c?q=80&w=1170" 
-            alt="Process Background" 
-            fill 
-            className="object-cover opacity-10 grayscale" 
-          />
+      {/* ---------- Stats (shared with the home page) ---------- */}
+      <StatsBand />
+
+      {/* ---------- Leadership (shared with the home page) ---------- */}
+      <section className="w-full py-20 lg:px-32 overflow-hidden border-b border-orange-100">
+        <div className="mx-auto w-full max-w-7xl">
+          <Team />
         </div>
+      </section>
 
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <h2 className="text-2xl md:text-5xl font-bold text-white mb-12 !pb-8 uppercase tracking-tight px-4">
-            3-STEPS TO MAKE YOUR BUSINESS AN <span className="text-red-600">ONLINE POWERHOUSE</span>
-          </h2>
+      {/* ---------- 3 steps ---------- */}
+      <section className="relative overflow-hidden bg-[#FAF7F5] px-6 py-20 lg:py-24 border-b border-orange-100">
+        <SectionHeading
+          eyebrow="Get Started"
+          title="3 Steps to Make Your Business an"
+          highlight="Online Powerhouse"
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 text-left">
-            {[
-              { title: "SCHEDULE A CALL", desc: "Get in touch with us! You're only a phone call away from improving your company's exposure.", img: "/assets/call.jpg", btn: "SCHEDULE NOW" },
-              { title: "GET YOUR PLAN", desc: "Browse through everything we have to offer and choose the option that's right for you!", img: "/assets/plan.jpg", btn: "GET PLAN" },
-              { title: "WIN ONLINE", desc: "Take charge of all search engines and business listings with our all-in-one marketing solutions!", img: "/assets/win.jpg", btn: "START WINNING" }
-            ].map((step, idx) => (
-              <div key={idx} className="group relative bg-white/5 backdrop-blur-md p-8 lg:p-10 rounded-[2.5rem] border border-white/10 flex flex-col items-center text-center transition-all duration-500 hover:bg-white/10 hover:-translate-y-2">
-                <div className="absolute -top-6 bg-red-600 text-white w-12 h-12 flex items-center justify-center rounded-2xl font-black text-lg shadow-xl shadow-red-600/20 rotate-12 group-hover:rotate-0 transition-transform">
-                  {idx + 1}
+        <div className="relative mx-auto mt-16 max-w-6xl">
+          <div aria-hidden="true" className="hidden md:block absolute left-[16%] right-[16%] top-[52px] h-[3px] rounded-full bg-gradient-to-r from-red-200 via-red-500 to-red-200" />
+          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {steps.map((s, i) => (
+              <Reveal key={s.title} delay={i * 0.12}>
+                <div className="flex h-full flex-col items-center text-center">
+                  <div className="relative z-10 flex h-[104px] w-[104px] items-center justify-center rounded-full bg-white shadow-[0_8px_0_#fecaca,0_25px_40px_-15px_rgba(220,38,38,0.45)]">
+                    <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[inset_0_3px_8px_rgba(255,255,255,0.35)]">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-red-100">Step</span>
+                      <span className="text-2xl font-extrabold leading-none">{String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                  </div>
+
+                  <TiltCard max={8} className="mt-8 w-full flex-1 rounded-3xl">
+                    <div className="group flex h-full flex-col items-center rounded-3xl border border-gray-100 bg-white p-7 shadow-[0_20px_45px_-22px_rgba(122,105,96,0.45)]">
+                      <div className="relative h-20 w-20 overflow-hidden rounded-2xl ring-4 ring-red-50">
+                        <Image src={s.img} alt="" fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                      </div>
+                      <h3 className="mt-5 text-xl font-bold text-gray-900">{s.title}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600 primary-font">{s.desc}</p>
+                      <button
+                        type="button"
+                        onClick={scrollToContact}
+                        className="mt-6 w-full rounded-full border-2 border-red-100 py-3 text-sm font-bold text-red-600 transition-colors group-hover:border-red-600 group-hover:bg-red-600 group-hover:text-white"
+                      >
+                        {s.btn}
+                      </button>
+                    </div>
+                  </TiltCard>
                 </div>
-                <div className="w-20 h-20 mb-8 relative rounded-2xl overflow-hidden border-2 border-white/10">
-                  <Image src={step.img} alt={step.title} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-                </div>
-                <h3 className="text-lg lg:text-xl font-bold text-white mb-4 uppercase tracking-tight">{step.title}</h3>
-                <p className="text-gray-400 text-sm mb-10 flex-grow leading-relaxed font-medium italic">{step.desc}</p>
-                <button 
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-transparent border-2 border-white/20 text-white font-bold py-3 px-8 rounded-full transition-all duration-500 w-full uppercase text-[10px] tracking-widest group-hover:bg-red-600 group-hover:border-red-600 shadow-lg"
-                >
-                  {step.btn}
-                </button>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Section - Fully Responsive */}
-      <section className="py-20 lg:py-32 px-4 lg:px-20 bg-white" id="contact">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 lg:mb-24">
-            <h2 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 uppercase tracking-tighter">Contact <span className="text-red-600">Us</span></h2>
-            <p className="mt-8 text-gray-500 max-w-2xl mx-auto italic text-lg lg:text-xl font-medium px-4">
-              Have questions or need assistance? Our team is ready to support you. Reach out to us today.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-20">
-            <div className="lg:col-span-1 space-y-10 lg:space-y-12">
-              <div className="flex items-center gap-6 group">
-                <div className="bg-red-50 p-5 rounded-2xl text-red-600 group-hover:bg-red-600 group-hover:text-white transition-all duration-500 shadow-sm"><IoLocationOutline size={30} /></div>
-                <div>
-                  <h4 className="font-black text-gray-900 uppercase tracking-widest text-xs mb-1">Address</h4>
-                  <p className="text-gray-600 font-bold">Shyam Tower, Dehradun 248171</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-6 group">
-                <div className="bg-red-50 p-5 rounded-2xl text-red-600 group-hover:bg-red-600 group-hover:text-white transition-all duration-500 shadow-sm"><IoCallOutline size={30} /></div>
-                <div>
-                  <h4 className="font-black text-gray-900 uppercase tracking-widest text-xs mb-1">Call Us</h4>
-                  <div className="flex flex-col gap-1">
-                    <a href="tel:+918979249912" className="text-gray-600 font-black hover:text-red-600 transition-colors text-sm lg:text-base">+91 8979249912</a>
-                    <a href="tel:+917500744458" className="text-gray-600 font-black hover:text-red-600 transition-colors text-sm lg:text-base">+91 7500744458</a>
-                    <a href="tel:+917055596464" className="text-gray-600 font-black hover:text-red-600 transition-colors text-sm lg:text-base">+91 7055596464</a>
+      {/* ---------- Client logos (shared with the home page) ---------- */}
+      <section className="w-full py-20 overflow-hidden bg-[#F7F3F1] border-b border-orange-100">
+        <Clients />
+      </section>
+
+      {/* ---------- Contact ---------- */}
+      <section id="contact" className="bg-white px-6 py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Contact Us"
+            title="Let's Talk About"
+            highlight="Your Growth"
+            lead="Have questions or need assistance? Our team is ready to support you. Reach out to us today."
+          />
+
+          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-5 lg:col-span-4">
+              {contactCards.map(({ Icon, title, body }, i) => (
+                <Reveal key={title} delay={i * 0.08}>
+                  <div className="group flex items-start gap-5 rounded-3xl border border-gray-100 bg-gradient-to-br from-white to-[#FAF7F5] p-6 shadow-[0_5px_0_#f3ece8,0_20px_40px_-25px_rgba(122,105,96,0.5)] transition-transform hover:-translate-y-1">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_5px_0_#7f1d1d]">
+                      <Icon size={24} />
+                    </span>
+                    <div className="text-gray-700 font-medium">
+                      <h3 className="mb-1 text-xs font-bold uppercase tracking-widest text-gray-500">{title}</h3>
+                      {body}
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-6 group">
-                <div className="bg-red-50 p-5 rounded-2xl text-red-600 group-hover:bg-red-600 group-hover:text-white transition-all duration-500 shadow-sm"><TfiEmail size={30} /></div>
-                <div>
-                  <h4 className="font-black text-gray-900 uppercase tracking-widest text-xs mb-1">Email Us</h4>
-                  <a href="mailto:info@rankmantra.com" className="text-gray-600 font-black hover:text-red-600 transition-colors">info@rankmantra.com</a>
-                </div>
-              </div>
+                </Reveal>
+              ))}
             </div>
-            
-            <div className="lg:col-span-2">
-              <form className="bg-gray-50/50 p-8 lg:p-12 rounded-[3rem] border border-gray-100 shadow-inner" ref={form} onSubmit={sendEmail}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8">
-                  <div className="space-y-2">
-                    <label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-2">Name</label>
-                    <input type="text" name="name" placeholder="Your Name" className="w-full p-4 lg:p-5 bg-white border border-gray-100 rounded-2xl outline-none focus:border-red-600 transition-all font-bold text-gray-900 shadow-sm" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-2">Email</label>
-                    <input type="email" name="email" placeholder="Your Email" className="w-full p-4 lg:p-5 bg-white border border-gray-100 rounded-2xl outline-none focus:border-red-600 transition-all font-bold text-gray-900 shadow-sm" />
-                  </div>
+
+            <Reveal delay={0.1} className="lg:col-span-8">
+              <form
+                ref={form}
+                onSubmit={sendEmail}
+                className="rounded-[36px] border border-gray-100 bg-[#FAF7F5] p-6 sm:p-10 shadow-[0_8px_0_#f3ece8,0_40px_70px_-35px_rgba(122,105,96,0.6)]"
+              >
+                <div className="grid gap-6 md:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-gray-500">Name</span>
+                    <input type="text" name="name" placeholder="Your Name" className={inputClass} />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-gray-500">Email</span>
+                    <input type="email" name="email" placeholder="Your Email" className={inputClass} />
+                  </label>
                 </div>
-                <div className="space-y-2 mb-6 lg:mb-8">
-                  <label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-2">Subject</label>
-                  <input type="text" name="subject" placeholder="Subject" className="w-full p-4 lg:p-5 bg-white border border-gray-100 rounded-2xl outline-none focus:border-red-600 transition-all font-bold text-gray-900 shadow-sm" />
-                </div>
-                <div className="space-y-2 mb-10 lg:mb-12">
-                  <label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-2">Message</label>
-                  <textarea placeholder="Your Message" name="message" rows="5" className="w-full p-4 lg:p-5 bg-white border border-gray-100 rounded-2xl outline-none focus:border-red-600 transition-all font-bold text-gray-900 shadow-sm resize-none"></textarea>
-                </div>
-                <button type="submit" className="bg-red-600 text-white font-black py-4 lg:py-5 px-12 lg:px-16 rounded-full hover:bg-gray-900 transition-all uppercase tracking-[0.3em] text-xs shadow-xl shadow-red-600/20 w-full md:w-fit">Send Message</button>
+                <label className="mt-6 block">
+                  <span className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-gray-500">Subject</span>
+                  <input type="text" name="subject" placeholder="Subject" className={inputClass} />
+                </label>
+                <label className="mt-6 block">
+                  <span className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-gray-500">Message</span>
+                  <textarea name="message" rows="5" placeholder="Your Message" className={`${inputClass} resize-none`} />
+                </label>
+                <button
+                  type="submit"
+                  className="group mt-8 inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-700 px-10 py-4 font-bold text-white shadow-[0_6px_0_#7f1d1d] transition-transform hover:-translate-y-1"
+                >
+                  Send Message
+                  <Send size={18} className="transition-transform group-hover:translate-x-1" />
+                </button>
               </form>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

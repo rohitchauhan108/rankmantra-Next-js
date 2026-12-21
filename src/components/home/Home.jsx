@@ -7,34 +7,44 @@ import About from './About'
 import Services from '@/components/services/Services'
 import Clients from './Clients'
 import Team from './Team'
-import Contact from '@/components/contact/Contact'
 import Footer from '@/components/ui/Footer'
-import Newsletter from './Newsletter'
 import Review from './Review';
 import WhyChooseUs from "./WhyChooseUs";
 import ServicesGlobe from "./ServicesGlobe";
+import ServicesTicker from "./ServicesTicker";
+import StatsBand from "./StatsBand";
+import Process from "./Process";
+import HomeFaq from "./HomeFaq";
+import CtaBand from "./CtaBand";
 
 const Home = () => {
   return (
-    <div className="w-full min-h-lvh secondary-font">
+    <div className="clean-type w-full min-h-lvh secondary-font text-zinc-800">
       <NavBar variant="home" />
       
       <section className="relative w-full overflow-hidden">
         <Hero />
       </section>
 
-      <section id="about" className="w-full lg:px-2 py-20 overflow-hidden bg-[#ffffff] border-b border-orange-100">
-        <div className="mx-auto w-full max-w-7xl">
-          <About />
-        </div>
-      </section>
+      {/* 3D crossed ribbons listing every service */}
+      <ServicesTicker />
+
+      {/* Count-up stats on 3D tilt tiles */}
+      <StatsBand />
+
+      <About />
 
       <ServicesGlobe />
 
+      <section className="w-full py-20 overflow-hidden bg-[#F7F3F1] border-b border-orange-100">
+        <Clients />
+      </section>
 
-      <section id="services" className="w-full py-20 lg:px-10 overflow-hidden pink-dot-pattern border-b border-orange-100">
+      <section id="services" className="w-full py-20 lg:px-10 overflow-hidden bg-white border-b border-orange-100">
         <Services />
       </section>
+
+      <Process />
 
       <WhyChooseUs />
 
@@ -44,25 +54,16 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden border-b border-orange-100">
+      <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden bg-[#FAF7F5] border-b border-orange-100">
         <div className="mx-auto w-full max-w-7xl">
           <Review/>
         </div>
       </section>
 
-      <section className="w-full max-h-fit py-16 lg:px-32 overflow-hidden pink-dot-pattern border-b border-orange-100">
-        <div className="mx-auto w-full max-w-7xl">
-          <Clients />
-        </div>
-      </section>
+      <HomeFaq />
 
-      <section id="contact" className="w-full max-h-fit py-16 lg:px-32 overflow-hidden border-b border-orange-100">
-        <div className="mx-auto w-full max-w-7xl">
-          <Contact />
-        </div>
-      </section>
+      <CtaBand />
 
-      <Newsletter />
       <Footer />
     </div>
   )

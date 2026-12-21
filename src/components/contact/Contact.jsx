@@ -36,7 +36,7 @@ const Contact = () => {
     <>
       <Toaster />
       <div className="text-[#7A6960]">
-        <h2 className="text-3xl font-semibold text-center uppercase">
+        <h2 className="text-3xl font-semibold text-center uppercase text-zinc-900">
           Contact
         </h2>
         <p className="text-gray-700 text-center mt-7 mb-10 text-lg">

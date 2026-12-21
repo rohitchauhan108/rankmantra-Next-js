@@ -18,7 +18,7 @@ const Newsletter = () => {
   return (
     <section className="w-full py-12 text-[#7A6960]">
       <div className="mx-auto w-full max-w-7xl px-6">
-        <h2 className="text-3xl font-semibold text-center">
+        <h2 className="text-3xl font-semibold text-center text-zinc-900">
           Join Our Newsletter
         </h2>
         <p className="text-gray-700 text-center mt-7 mb-10 p-3 md:p-0">

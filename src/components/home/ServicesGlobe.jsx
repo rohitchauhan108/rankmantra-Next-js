@@ -65,7 +65,7 @@ function makeGrassPattern(ctx) {
   return ctx.createPattern(tile, "repeat");
 }
 
-function Globe() {
+export function Globe() {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -248,7 +248,7 @@ export default function ServicesGlobe() {
             <span aria-hidden="true" className="h-px w-6 bg-red-600" />
             What We Offer
           </p>
-          <h2 className="mt-4 max-w-md text-3xl font-bold leading-tight sm:text-[40px]">
+          <h2 className="mt-4 max-w-md text-3xl font-bold leading-tight text-zinc-900 sm:text-[40px]">
             Digital marketing for businesses worldwide
           </h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">

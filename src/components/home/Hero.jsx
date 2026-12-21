@@ -104,7 +104,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="#contact"
+              href="/contact-us/"
               className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-red-600 px-7 text-sm font-bold text-white shadow-[0_12px_26px_rgba(220,38,38,0.3)] transition hover:-translate-y-0.5 hover:bg-red-700 sm:px-8"
             >
               Get a Free Audit

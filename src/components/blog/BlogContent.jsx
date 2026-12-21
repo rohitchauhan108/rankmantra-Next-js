@@ -73,6 +73,23 @@ export function BlogPage() {
               </h2>
               <div className="mt-12 grid gap-6 md:grid-cols-2">
                 <Link
+                  href="/blog/digital-marketing-agency-in-dubai/"
+                  className="group flex flex-col rounded-3xl border border-zinc-200 bg-white p-5 shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)] transition duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-[0_18px_42px_-18px_rgba(220,38,38,0.34),0_4px_12px_-4px_rgba(24,24,27,0.1)] motion-reduce:transition-none sm:p-6"
+                >
+                  <Image
+                    src="/blogs/blog5.png"
+                    alt="Digital marketing agency in Dubai by RankMantra"
+                    width={875}
+                    height={492}
+                    className="mb-6 aspect-[1600/840] w-full rounded-2xl object-cover"
+                  />
+                  <Eyebrow>Digital Marketing</Eyebrow>
+                  <h3 className="mt-3 text-xl font-bold leading-snug !text-zinc-900 transition-colors group-hover:!text-red-600">Digital Marketing Agency in Dubai: How to Choose the Right One in 2027</h3>
+                  <p className="mt-3 text-xs text-zinc-500">By the RankMantra Team · 21 December 2026</p>
+                  <p className="mt-3 text-sm leading-6 text-zinc-600">See the services that matter, what to ask before hiring and how RankMantra helps UAE businesses grow.</p>
+                  <p className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-red-600">Read the guide <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></p>
+                </Link>
+                <Link
                   href="/blog/seo-company-in-dehradun/"
                   className="group flex flex-col rounded-3xl border border-zinc-200 bg-white p-5 shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)] transition duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-[0_18px_42px_-18px_rgba(220,38,38,0.34),0_4px_12px_-4px_rgba(24,24,27,0.1)] motion-reduce:transition-none sm:p-6"
                 >

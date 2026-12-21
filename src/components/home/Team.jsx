@@ -4,6 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
+import { SectionHeading } from "./fx";
 
 const teamMembers = [
   {
@@ -79,12 +80,14 @@ const Team = () => {
 
   return (
     <div className="text-[#7A6960]">
-      <h2 className="text-3xl font-semibold text-center uppercase">
-       Our Leadership
-      </h2>
-      <p className="text-gray-700 text-center mt-7 mb-10 text-lg">
-        Custom Web Development Services to Elevate Your Digital Presence with RankMantra
-      </p>
+      <div className="mb-12">
+        <SectionHeading
+          eyebrow="Meet the Team"
+          title="Our"
+          highlight="Leadership"
+          lead="The people behind RankMantra, guiding the strategy and growth of every client since 2015."
+        />
+      </div>
 
       <div
         ref={containerRef}
@@ -127,7 +130,7 @@ const Team = () => {
               </a>
             </div>
             <div className="mt-4 text-center">
-              <h3 className="text-lg font-semibold">{member.name}</h3>
+              <h3 className="text-lg font-semibold text-zinc-900">{member.name}</h3>
               <p className="text-sm text-gray-600">{member.role}</p>
             </div>
           </motion.div>

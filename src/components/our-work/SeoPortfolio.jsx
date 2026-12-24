@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -23,8 +23,15 @@ import {
 } from "lucide-react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
-import { Reveal, SectionHeading } from "@/components/home/fx";
-import { PortfolioContact, PortfolioHero, PortfolioSwitcher, ToolsWall } from "./shared";
+import { Reveal } from "@/components/home/fx";
+import {
+  PortfolioContact,
+  PortfolioHeading as SectionHeading,
+  PortfolioHero,
+  PortfolioSwitcher,
+  Scene3D,
+  ToolsWall,
+} from "./shared";
 
 /* Keyword data from the SEO portfolio PDF: [keyword, previous rank, current rank]. */
 const PROJECTS = [
@@ -126,7 +133,6 @@ const PROJECTS = [
 const ALL_ROWS = PROJECTS.flatMap((p) => p.rows);
 const TOTAL_KEYWORDS = ALL_ROWS.length;
 const TOP3 = ALL_ROWS.filter((r) => r[2] <= 3).length;
-const BIGGEST = Math.max(...ALL_ROWS.map((r) => r[1] - r[2]));
 
 const WHY = [
   { Icon: Eye, text: "Increases online visibility and brand awareness" },
@@ -179,52 +185,91 @@ const TOOLS = [
 const MAX_RANK = 110;
 const pos = (rank) => ((MAX_RANK - rank) / (MAX_RANK - 1)) * 100;
 
-/* Hero visual: a mock search results card with Rankmantra clients climbing to the top. */
-function HeroSerp() {
+/* Hero visual: isometric rank towers on the stage floor. Each tower's height is the
+   number of positions a real client keyword climbed, and each one tops out at #1. */
+const TOWERS = [
+  ["best wedding band in Dehradun", 40, 1],
+  ["Knee Pain Specialists Staten Island", 60, 1],
+  ["Hindi counselling toronto", 102, 1],
+  ["best bars south yarra", 56, 1],
+];
+const FLOOR = 340; // px, square floor plane
+const FOOT = 58; // px, tower footprint
+const PX_PER_RANK = 2.3;
+
+function Tower({ kw, from, to, x, y, delay }) {
   const reduce = useReducedMotion();
-  const picks = [
-    ["best wedding band in Dehradun", 40, 1],
-    ["Hindi counselling toronto", 102, 1],
-    ["Knee Pain Specialists Staten Island", 60, 1],
-    ["best bars south yarra", 56, 1],
+  const H = Math.round((from - to) * PX_PER_RANK);
+  const h = useMotionValue(reduce ? H : 0);
+  useEffect(() => {
+    if (reduce) return;
+    const c = animate(h, H, { delay, duration: 1.4, ease: [0.22, 1, 0.36, 1] });
+    return c.stop;
+  }, [H, delay, h, reduce]);
+  const face = { position: "absolute", transformStyle: "preserve-3d" };
+  return (
+    <div className="absolute" style={{ left: x, top: y, width: FOOT, height: FOOT, transformStyle: "preserve-3d" }} title={`${kw}: #${from} to #${to}`}>
+      {/* front face (+y), stands up from the near edge */}
+      <motion.div
+        style={{ ...face, left: 0, top: FOOT, width: FOOT, height: h, transformOrigin: "top", rotateX: 90 }}
+        className="bg-gradient-to-b from-red-900 to-red-600"
+      />
+      {/* side face (+x) */}
+      <motion.div
+        style={{ ...face, left: FOOT, top: 0, width: h, height: FOOT, transformOrigin: "left", rotateY: -90 }}
+        className="bg-gradient-to-r from-[#5b0f14] to-red-800"
+      />
+      {/* top face, with an upright #1 badge */}
+      <motion.div style={{ ...face, inset: 0, z: h }} className="bg-red-400">
+        <div
+          className="absolute left-1/2 top-1/2 flex flex-col items-center"
+          style={{ transform: "translate(-50%, -50%) rotateZ(-45deg) rotateX(-58deg) translateY(-34px)", transformStyle: "preserve-3d" }}
+        >
+          <span className="rounded-lg bg-white px-2 py-1 text-sm font-black leading-none text-red-600 shadow-lg">#{to}</span>
+          <span className="mt-1 whitespace-nowrap text-[10px] font-semibold text-white/80">from #{from}</span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function HeroTowers() {
+  // towers sit on one diagonal of the floor, so on screen they line up left to right
+  const spots = [
+    [24, 250],
+    [98, 176],
+    [172, 102],
+    [246, 28],
   ];
   return (
-    <div className="relative mx-auto w-full max-w-lg">
-      <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl sm:p-7">
-        <div className="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-sm text-gray-700">
-          <Search size={16} className="text-red-600" />
-          <span className="truncate">your business + your city</span>
+    <div className="relative mx-auto w-full max-w-[600px]">
+      <Scene3D className="relative mx-auto h-[420px] w-full sm:h-[480px]" range={5}>
+        <div className="absolute left-1/2 top-[58%] origin-center scale-[0.78] sm:scale-100" style={{ transformStyle: "preserve-3d", transform: "translate(-50%, -50%)" }}>
+          <div
+            className="relative rounded-[28px] border border-red-200/15"
+            style={{
+              width: FLOOR,
+              height: FLOOR,
+              transform: "rotateX(58deg) rotateZ(45deg)",
+              transformStyle: "preserve-3d",
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(220,38,38,0.28), transparent 70%), linear-gradient(rgba(254,202,202,0.12) 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, rgba(254,202,202,0.12) 1px, transparent 1px) 0 0 / 34px 34px",
+            }}
+          >
+            {TOWERS.map(([kw, from, to], i) => (
+              <Tower key={kw} kw={kw} from={from} to={to} x={spots[i][0]} y={spots[i][1]} delay={0.3 + i * 0.15} />
+            ))}
+          </div>
         </div>
-        <ul className="mt-5 space-y-3">
-          {picks.map(([kw, from, to], i) => (
-            <motion.li
-              key={kw}
-              initial={reduce ? false : { opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 + i * 0.15, duration: 0.6 }}
-              className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#1b1818] p-4"
-            >
-              <span className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-red-700 text-white">
-                <span className="text-[9px] font-bold uppercase leading-none opacity-80">Rank</span>
-                <span className="text-lg font-black leading-none">#{to}</span>
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-white">{kw}</span>
-                <span className="mt-0.5 block text-xs text-white/50">was #{from}</span>
-              </span>
-              <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-400">+{from - to}</span>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
-      <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1, type: "spring" }}
-        className="absolute -bottom-6 -left-4 flex items-center gap-2 rounded-2xl bg-red-600 px-4 py-3 text-sm font-bold text-white shadow-[0_20px_40px_-12px_rgba(220,38,38,0.7)] sm:-left-8"
-      >
-        <TrendingUp size={18} /> Up to +{BIGGEST} positions
-      </motion.div>
+      </Scene3D>
+      <ul className="relative -mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
+        {TOWERS.map(([kw, from, to]) => (
+          <li key={kw} className="leading-snug text-white/70">
+            <span className="block font-bold text-white">#{from} to #{to}</span>
+            {kw}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -288,7 +333,7 @@ function RankClimb() {
     <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
       {/* client tabs */}
       <div role="tablist" aria-label="SEO case studies" className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-        {PROJECTS.map((p, i) => {
+        {PROJECTS.map((p) => {
           const on = p.id === active;
           return (
             <button
@@ -300,9 +345,7 @@ function RankClimb() {
                 on ? "border-red-600 bg-white shadow-[0_6px_0_#fecaca]" : "border-[#eadfd9] bg-white/60 hover:bg-white"
               }`}
             >
-              <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${on ? "text-red-600" : "text-gray-400"}`}>
-                Project {String(i + 1).padStart(2, "0")}
-              </span>
+              <span className={`text-xs font-semibold ${on ? "text-red-600" : "text-gray-400"}`}>{p.market}</span>
               <span className="mt-1 block max-w-[14rem] text-sm font-bold leading-snug text-gray-900">{p.client}</span>
               <span className="mt-1 block text-xs text-gray-500">{p.kind}</span>
             </button>
@@ -349,13 +392,13 @@ function RankClimb() {
               ["Biggest jump", `+${stats.best}`],
             ].map(([label, v]) => (
               <div key={label} className="rounded-2xl bg-[#FEFAF8] p-4">
-                <dt className="text-[11px] font-bold uppercase tracking-wider text-gray-400">{label}</dt>
+                <dt className="text-xs font-semibold text-gray-500">{label}</dt>
                 <dd className="mt-1 text-2xl font-black text-gray-900">{v}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-6 hidden grid-cols-[minmax(0,15rem)_1fr_auto] gap-4 text-[11px] font-bold uppercase tracking-wider text-gray-400 sm:grid">
+          <div className="mt-6 hidden grid-cols-[minmax(0,15rem)_1fr_auto] gap-4 text-xs font-semibold text-gray-500 sm:grid">
             <span>Keyword</span>
             <span className="flex justify-between"><span>Rank #{MAX_RANK}</span><span>Rank #1</span></span>
             <span>Gain</span>
@@ -379,25 +422,24 @@ export default function SeoPortfolio() {
   return (
     <>
       <NavBar />
-      <main className="bg-[#FEFAF8] secondary-font">
+      <main className="clean-type bg-[#FEFAF8]">
         <PortfolioHero
           current="seo"
-          eyebrow="Portfolio · SEO & Google My Business"
-          title="Rankings that turn into"
-          highlight="real business growth."
+          title="Rankings that turn"
+          highlight="into real growth."
           lead="We deliver result-driven SEO strategies that help businesses rank higher, attract quality traffic and generate consistent leads. Technical expertise plus data-backed insights, with sustainable practices that drive measurable results."
           stats={[
             { value: TOTAL_KEYWORDS, label: "Keywords tracked" },
             { value: TOP3, label: "Now in top 3" },
             { value: "4", label: "Countries" },
           ]}
-          visual={<HeroSerp />}
+          visual={<HeroTowers />}
         />
 
         <PortfolioSwitcher current="seo" />
 
         {/* Case studies */}
-        <section id="work" className="scroll-mt-32 px-5 pb-24 pt-10 sm:px-8">
+        <section id="work" className="scroll-mt-24 px-5 pb-24 pt-20 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeading
               eyebrow="Case studies"
@@ -412,13 +454,12 @@ export default function SeoPortfolio() {
         </section>
 
         {/* What is SEO + why */}
-        <section className="relative overflow-hidden bg-[#0d0b0b] px-5 py-24 text-white sm:px-8">
+        <section className="relative overflow-hidden bg-[#1A0709] px-5 py-24 text-white sm:px-8">
           <div aria-hidden className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-red-600/25 blur-[120px]" />
           <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-400">What is SEO?</span>
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-                Being found is the <span className="text-red-500">first sale.</span>
+                            <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+                Being found is the first sale.
               </h2>
               <p className="primary-font mt-6 text-lg leading-relaxed text-white/70">
                 Search Engine Optimization is the process of improving a website&apos;s visibility on search engines like Google to attract organic, free traffic.
@@ -429,7 +470,7 @@ export default function SeoPortfolio() {
             </Reveal>
             <div>
               <Reveal>
-                <h3 className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-white/50">Why your website needs SEO</h3>
+                <h3 className="mb-5 text-lg font-bold text-white">Why your website needs SEO</h3>
               </Reveal>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {WHY.map(({ Icon, text }, i) => (
@@ -472,8 +513,7 @@ export default function SeoPortfolio() {
               <Reveal delay={0.1}>
                 <div className="sticky top-36 overflow-hidden rounded-[32px] bg-gradient-to-br from-red-600 to-red-800 p-8 text-white shadow-[0_10px_0_#7f1d1d]">
                   <MapPin size={110} aria-hidden className="absolute -right-6 -top-6 text-white/10" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-200">Local search</span>
-                  <h3 className="mt-2 text-2xl font-extrabold">Google My Business process</h3>
+                                    <h3 className="text-2xl font-extrabold">Google My Business process</h3>
                   <ul className="mt-6 space-y-3">
                     {GMB_STEPS.map((s) => (
                       <li key={s} className="flex items-start gap-3 text-sm font-semibold">
@@ -492,9 +532,8 @@ export default function SeoPortfolio() {
           <div className="mx-auto max-w-7xl rounded-[36px] border border-[#eadfd9] bg-white p-8 shadow-[0_8px_0_#eadfd9] sm:p-12">
             <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
               <Reveal>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-600">Our SEO strategy</span>
-                <h2 className="mt-3 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
-                  Data-driven and <span className="text-red-600">result-oriented.</span>
+                                <h2 className="text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
+                  Our SEO strategy is data-driven and result-oriented.
                 </h2>
                 <p className="primary-font mt-4 text-gray-600">
                   Our goal is not just rankings, but real business growth through organic traffic.

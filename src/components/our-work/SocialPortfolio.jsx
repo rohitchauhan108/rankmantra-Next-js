@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Bookmark,
   Camera,
@@ -22,8 +22,15 @@ import {
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
-import { Reveal, SectionHeading } from "@/components/home/fx";
-import { PortfolioContact, PortfolioHero, PortfolioSwitcher } from "./shared";
+import { Reveal } from "@/components/home/fx";
+import {
+  Layer,
+  PortfolioContact,
+  PortfolioHeading as SectionHeading,
+  PortfolioHero,
+  PortfolioSwitcher,
+  Scene3D,
+} from "./shared";
 
 const POSTS = Array.from({ length: 11 }, (_, i) => `/our-work/social/post-${i + 1}.jpg`);
 const AD = "/our-work/social/ad-1.jpg";
@@ -148,64 +155,79 @@ function Phone({ children, className = "" }) {
   );
 }
 
-/* Hero visual: an Instagram-style profile with the content samples, and a reel phone beside it. */
+/* Hero visual: three phones standing in an arc on the stage: the profile grid,
+   a reel in front, and an ad creative. */
 function HeroPhones() {
-  const reduce = useReducedMotion();
   return (
-    <div className="relative mx-auto flex max-w-lg items-end justify-center">
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 60, rotate: -6 }}
-        animate={{ opacity: 1, y: 0, rotate: -6 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-[62%]"
-      >
-        <Phone>
-          <div className="px-3 pb-2 pt-8">
-            <div className="flex items-center gap-3">
-              <span className="rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] p-[2px]">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-sm font-black text-red-600">rm</span>
-              </span>
-              <span className="grid flex-1 grid-cols-3 text-center text-[10px] text-gray-500">
-                {[["11", "posts"], ["3", "platforms"], ["Daily", "stories"]].map(([n, l]) => (
-                  <span key={l}><b className="block text-xs text-gray-900">{n}</b>{l}</span>
+    <Scene3D className="relative mx-auto h-[440px] w-full max-w-[600px] sm:h-[520px]" tiltX={4} range={7} perspective={1400}>
+      <div className="absolute left-1/2 top-1/2 h-0 w-0 scale-[0.72] sm:scale-100" style={{ transformStyle: "preserve-3d" }}>
+        {/* floor shadow */}
+        <Layer z={-200} className="left-[-260px] top-[150px] h-[90px] w-[520px]">
+          <div className="h-full w-full rounded-[50%] bg-black/60 blur-2xl" />
+        </Layer>
+
+        <Layer z={-40} delay={0.2} className="left-[-330px] top-[-200px] w-[200px]" style={{ rotate: 0 }}>
+          <div style={{ transform: "rotateY(32deg)" }}>
+            <Phone>
+              <div className="px-3 pb-2 pt-8">
+                <div className="flex items-center gap-3">
+                  <span className="rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] p-[2px]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-black text-red-600">rm</span>
+                  </span>
+                  <span className="grid flex-1 grid-cols-3 text-center text-[10px] text-gray-500">
+                    {[["11", "posts"], ["3", "platforms"], ["Daily", "stories"]].map(([n, l]) => (
+                      <span key={l}><b className="block text-xs text-gray-900">{n}</b>{l}</span>
+                    ))}
+                  </span>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-px bg-gray-100">
+                {POSTS.slice(0, 12).map((src) => (
+                  <img key={src} src={src} alt="" className="aspect-square w-full object-cover" />
                 ))}
+              </div>
+            </Phone>
+          </div>
+        </Layer>
+
+        <Layer z={-40} delay={0.35} className="left-[130px] top-[-200px] w-[200px]">
+          <div style={{ transform: "rotateY(-32deg)" }}>
+            <Phone>
+              <div className="flex items-center gap-2 px-3 pb-2 pt-8 text-[11px] font-bold text-gray-900">
+                <span className="h-6 w-6 rounded-full bg-red-600" /> Sponsored
+              </div>
+              <img src={AD} alt="" className="aspect-[4/5] w-full object-cover" />
+              <div className="flex items-center justify-between bg-red-600 px-3 py-2 text-[11px] font-bold text-white">
+                Learn more <Send size={12} aria-hidden />
+              </div>
+              <div className="flex gap-3 px-3 py-3 text-gray-800">
+                <Heart size={16} /><MessageCircle size={16} /><Send size={16} /><Bookmark size={16} className="ml-auto" />
+              </div>
+            </Phone>
+          </div>
+        </Layer>
+
+        <Layer z={120} delay={0.5} className="left-[-115px] top-[-235px] w-[230px]">
+          <Phone className="shadow-[0_50px_90px_-25px_rgba(220,38,38,0.55)]">
+            <div className="relative">
+              <img src={REEL} alt="A reel we made for a client" className="aspect-[9/16] w-full object-cover" />
+              <span className="absolute left-3 top-8 inline-flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-[10px] font-bold text-white">
+                <Clapperboard size={11} aria-hidden /> Reel
+              </span>
+              <span className="absolute bottom-4 right-3 flex flex-col items-center gap-3 text-white">
+                <Heart size={18} fill="white" /><MessageCircle size={18} /><Send size={18} />
               </span>
             </div>
-          </div>
-          <div className="grid grid-cols-3 gap-px bg-gray-100">
-            {POSTS.slice(0, 9).map((src) => (
-              <img key={src} src={src} alt="" className="aspect-square w-full object-cover" />
-            ))}
-          </div>
-        </Phone>
-      </motion.div>
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 80, rotate: 6 }}
-        animate={{ opacity: 1, y: 0, rotate: 6 }}
-        transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="-ml-10 mb-10 w-[46%]"
-      >
-        <Phone>
-          <div className="relative">
-            <img src={REEL} alt="" className="aspect-[9/16] w-full object-cover" />
-            <span className="absolute left-3 top-8 inline-flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-[10px] font-bold text-white backdrop-blur">
-              <Clapperboard size={11} /> Reel
-            </span>
-            <span className="absolute bottom-4 right-3 flex flex-col items-center gap-3 text-white">
-              <Heart size={18} fill="white" /><MessageCircle size={18} /><Send size={18} />
-            </span>
-          </div>
-        </Phone>
-      </motion.div>
-      <motion.span
-        initial={reduce ? false : { scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.9, type: "spring" }}
-        className="absolute -left-2 top-10 z-20 flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-xs font-bold text-gray-900 shadow-xl"
-      >
-        <Heart size={14} className="text-red-600" fill="currentColor" /> Content that converts
-      </motion.span>
-    </div>
+          </Phone>
+        </Layer>
+
+        <Layer z={260} delay={0.9} className="left-[-200px] top-[150px]">
+          <span className="flex items-center gap-1.5 whitespace-nowrap rounded-2xl bg-white px-3.5 py-2.5 text-sm font-bold text-gray-900 shadow-[0_6px_0_#fecaca,0_20px_40px_-10px_rgba(0,0,0,0.5)]">
+            <Heart size={15} className="text-red-600" fill="currentColor" aria-hidden /> Posts, reels and ads
+          </span>
+        </Layer>
+      </div>
+    </Scene3D>
   );
 }
 
@@ -291,10 +313,9 @@ export default function SocialPortfolio() {
   return (
     <>
       <NavBar />
-      <main className="bg-[#FEFAF8] secondary-font">
+      <main className="clean-type bg-[#FEFAF8]">
         <PortfolioHero
           current="social-media-marketing"
-          eyebrow="Portfolio · Social Media Marketing"
           title="Social media that grows,"
           highlight="engages and converts."
           lead="We craft social media strategies that help brands grow. From creative content to data-driven campaigns, we manage Instagram, Facebook and LinkedIn with a focus on consistency, creativity and measurable results that turn followers into loyal customers."
@@ -309,13 +330,12 @@ export default function SocialPortfolio() {
         <PortfolioSwitcher current="social-media-marketing" />
 
         {/* Intro: platforms + formula */}
-        <section className="px-5 pb-20 pt-10 sm:px-8">
+        <section className="px-5 pb-20 pt-20 sm:px-8">
           <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.2fr_1fr]">
             <Reveal>
               <div className="h-full rounded-[32px] border border-[#eadfd9] bg-white p-8 shadow-[0_8px_0_#eadfd9] sm:p-10">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-600">Introduction</span>
-                <h2 className="mt-3 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
-                  We manage and optimise the platforms <span className="text-red-600">your customers use.</span>
+                                <h2 className="text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
+                  We manage and optimise the platforms your customers use.
                 </h2>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {PLATFORMS.map(({ Icon, name, cls }) => (
@@ -327,8 +347,8 @@ export default function SocialPortfolio() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="flex h-full flex-col justify-center rounded-[32px] bg-[#0d0b0b] p-8 text-white sm:p-10">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Our formula</span>
+              <div className="flex h-full flex-col justify-center rounded-[32px] bg-[#1A0709] p-8 text-white sm:p-10">
+                <h3 className="text-lg font-bold text-white">Our formula</h3>
                 <div className="mt-5 flex flex-wrap items-center gap-2 text-lg font-extrabold sm:text-xl">
                   <span className="rounded-xl bg-white/10 px-3 py-2">Creative content</span>
                   <span className="text-red-500">+</span>
@@ -343,7 +363,7 @@ export default function SocialPortfolio() {
         </section>
 
         {/* Content samples */}
-        <section id="work" className="scroll-mt-32 px-5 pb-24 sm:px-8">
+        <section id="work" className="scroll-mt-24 px-5 pb-24 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeading
               eyebrow="Content samples"
@@ -358,7 +378,7 @@ export default function SocialPortfolio() {
         </section>
 
         {/* Weekly plan + reels */}
-        <section className="relative overflow-hidden bg-[#0d0b0b] px-5 py-24 text-white sm:px-8">
+        <section className="relative overflow-hidden bg-[#1A0709] px-5 py-24 text-white sm:px-8">
           <div aria-hidden className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-red-600/25 blur-[120px]" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading dark eyebrow="Content strategy" title="A weekly plan that" highlight="never goes quiet" lead="3–4 feed posts, 2–3 reels and daily stories, every week." />
@@ -367,7 +387,7 @@ export default function SocialPortfolio() {
               {WEEK.map(({ day, items }, i) => (
                 <Reveal key={day} delay={i * 0.05}>
                   <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">{day}</span>
+                    <span className="text-sm font-semibold text-white/60">{day}</span>
                     <ul className="mt-3 space-y-2">
                       {items.map((k) => (
                         <li key={k} className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${KIND[k].cls}`}>{KIND[k].label}</li>
@@ -391,8 +411,7 @@ export default function SocialPortfolio() {
               </Reveal>
               <div>
                 <Reveal>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Reels ideas</span>
-                  <h3 className="mt-3 text-3xl font-extrabold sm:text-4xl">Short videos people <span className="text-red-500">stop scrolling for.</span></h3>
+                                    <h3 className="text-3xl font-extrabold text-white sm:text-4xl">Reel ideas: short videos people stop scrolling for.</h3>
                 </Reveal>
                 <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                   {REEL_IDEAS.map(({ Icon, text }, i) => (
@@ -434,15 +453,15 @@ export default function SocialPortfolio() {
               <Reveal delay={0.1}>
                 <div className="relative h-full overflow-hidden rounded-[32px] bg-gradient-to-br from-red-600 to-red-800 p-8 text-white shadow-[0_10px_0_#7f1d1d] sm:p-10">
                   <Target size={120} aria-hidden className="absolute -right-6 -top-6 text-white/10" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-200">Ad campaign sample</span>
+                  <span className="text-sm font-semibold text-red-100">Ad campaign sample</span>
                   <h3 className="mt-2 text-2xl font-extrabold">Instagram lead generation ad</h3>
                   <dl className="mt-8 space-y-4">
                     <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-red-200">Objective</dt>
+                      <dt className="text-xs font-semibold text-red-100/80">Objective</dt>
                       <dd className="mt-1 font-semibold">Generate leads for services</dd>
                     </div>
                     <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-red-200">Target audience</dt>
+                      <dt className="text-xs font-semibold text-red-100/80">Target audience</dt>
                       <dd className="mt-3 flex flex-wrap gap-2">
                         {["India or a city like Dehradun", "Age 18–35", "Business", "Marketing", "Beauty", "Events"].map((t) => (
                           <span key={t} className="rounded-full bg-white px-3 py-1 text-xs font-bold text-red-700">{t}</span>
@@ -473,7 +492,7 @@ export default function SocialPortfolio() {
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 font-bold text-white">{r.name[0]}</span>
                       <span>
                         <span className="block text-sm font-bold text-gray-900">{r.name}</span>
-                        <span className="block text-xs text-gray-500">{r.role} · {r.when}</span>
+                        <span className="block text-xs text-gray-500">{r.role}, {r.when}</span>
                       </span>
                     </figcaption>
                   </figure>

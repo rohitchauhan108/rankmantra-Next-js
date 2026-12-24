@@ -75,15 +75,7 @@ function OrbitGlobe() {
       </div>
 
       {/* Trust card */}
-      <div className="absolute bottom-[4%] left-0 sm:-left-[4%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_6px_0_rgba(0,0,0,0.12),0_20px_35px_-12px_rgba(0,0,0,0.45)] animate-[floatY_5s_ease-in-out_infinite]">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
-          <ShieldCheck size={20} />
-        </span>
-        <div className="leading-tight">
-          <p className="text-sm font-bold text-gray-900">Trusted by 150+ brands</p>
-          <p className="text-xs text-gray-500">Dehradun · India · Overseas</p>
-        </div>
-      </div>
+   
     </div>
   );
 }

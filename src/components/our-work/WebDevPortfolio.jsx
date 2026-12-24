@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   ClipboardList,
@@ -19,8 +19,16 @@ import {
 } from "lucide-react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
-import { Reveal, SectionHeading } from "@/components/home/fx";
-import { PortfolioContact, PortfolioHero, PortfolioSwitcher, ToolsWall } from "./shared";
+import { Reveal, TiltCard } from "@/components/home/fx";
+import {
+  Layer,
+  PortfolioContact,
+  PortfolioHeading as SectionHeading,
+  PortfolioHero,
+  PortfolioSwitcher,
+  Scene3D,
+  ToolsWall,
+} from "./shared";
 
 const PROJECTS = [
   {
@@ -103,41 +111,42 @@ function Browser({ url, children, className = "", dark = false }) {
   );
 }
 
-/* Hero visual: the four project covers fanned out like a stack of windows. */
+/* Hero visual: the four client sites as browser windows stacked in depth on the stage.
+   The front window is BakeMasters; a phone at the very front shows the mobile build. */
 function HeroStack() {
-  const reduce = useReducedMotion();
-  const layout = [
-    { r: -9, x: "-6%", y: "8%" },
-    { r: -3, x: "4%", y: "2%" },
-    { r: 4, x: "12%", y: "-4%" },
+  const stack = [
+    { p: PROJECTS[3], left: "-6%", top: "0%", z: -60 },
+    { p: PROJECTS[2], left: "6%", top: "12%", z: 60 },
+    { p: PROJECTS[1], left: "18%", top: "24%", z: 180 },
+    { p: PROJECTS[0], left: "30%", top: "36%", z: 300, front: true },
   ];
   return (
-    <div className="relative mx-auto aspect-[4/3] w-full max-w-xl">
-      {PROJECTS.slice(1).map((p, i) => (
-        <motion.div
-          key={p.name}
-          initial={reduce ? false : { opacity: 0, y: 60, rotate: 0 }}
-          animate={{ opacity: 1, y: 0, rotate: layout[i].r }}
-          transition={{ delay: 0.2 + i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-x-0 top-0 w-[88%]"
-          style={{ left: layout[i].x, top: layout[i].y }}
-        >
-          <Browser url={p.url} dark>
-            <img src={p.shots[0]} alt="" className="aspect-[16/9] w-full object-cover object-top" />
+    <Scene3D className="relative mx-auto aspect-[5/4] w-full max-w-[640px]" tiltX={10} tiltY={-28} range={6}>
+      {/* contact shadow on the floor */}
+      <Layer z={-120} className="inset-x-[10%] bottom-[-6%] h-[30%]">
+        <div className="h-full w-full rounded-[50%] bg-black/60 blur-2xl" />
+      </Layer>
+      {stack.map(({ p, left, top, z, front }, i) => (
+        <Layer key={p.name} z={z} delay={0.15 + i * 0.12} className="w-[70%]" style={{ left, top }}>
+          <Browser
+            url={p.url}
+            dark
+            className={front ? "shadow-[0_40px_90px_-20px_rgba(220,38,38,0.6)]" : "shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)]"}
+          >
+            <img
+              src={p.shots[0]}
+              alt={front ? `${p.name} website` : ""}
+              className={`aspect-[16/9] w-full object-cover object-top ${front ? "" : "brightness-[0.8]"}`}
+            />
           </Browser>
-        </motion.div>
+        </Layer>
       ))}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 80 }}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
-        transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute bottom-0 right-0 w-[78%]"
-      >
-        <Browser url={PROJECTS[0].url} dark className="shadow-[0_30px_80px_-20px_rgba(220,38,38,0.55)]">
-          <img src={PROJECTS[0].shots[0]} alt="BakeMasters website" className="aspect-[16/9] w-full object-cover object-top" />
-        </Browser>
-      </motion.div>
-    </div>
+      <Layer z={400} delay={0.75} className="bottom-[-10%] right-[-6%] w-[21%]">
+        <div className="rounded-[22px] border-[5px] border-[#1a1717] bg-[#1a1717] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
+          <img src={PROJECTS[1].shots[1]} alt="" className="aspect-[9/17] w-full rounded-[16px] object-cover object-left-top" />
+        </div>
+      </Layer>
+    </Scene3D>
   );
 }
 
@@ -145,21 +154,13 @@ function HeroStack() {
 function ProjectShowcase({ project, index }) {
   const [shot, setShot] = useState(0);
   const flip = index % 2 === 1;
-  const num = String(index + 1).padStart(2, "0");
 
   return (
     <article className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-      {/* giant index number */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -top-16 select-none text-[160px] font-black leading-none text-[#f1e7e2] sm:text-[200px] ${flip ? "right-0" : "left-0"}`}
-      >
-        {num}
-      </span>
-
       <Reveal className={`relative lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
         <div className="relative">
           <div aria-hidden className="absolute -inset-6 rounded-[40px] opacity-25 blur-3xl" style={{ background: project.accent }} />
+          <TiltCard max={6} className="rounded-2xl">
           <Browser url={project.url} className="relative">
             <div className="relative aspect-[16/9] overflow-hidden bg-[#f4efec]">
               <AnimatePresence mode="wait">
@@ -177,6 +178,7 @@ function ProjectShowcase({ project, index }) {
               </AnimatePresence>
             </div>
           </Browser>
+          </TiltCard>
 
           {/* thumbnail switcher */}
           <div className="relative mt-4 flex gap-3">
@@ -199,11 +201,11 @@ function ProjectShowcase({ project, index }) {
       </Reveal>
 
       <Reveal delay={0.1} className={`relative lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-        <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em]" style={{ color: project.accent }}>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: project.accent }}>
           <span className="h-px w-8" style={{ background: project.accent }} />
-          Project {num} · {project.type}
+          {project.type}
         </span>
-        <h3 className="mt-4 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">{project.name}</h3>
+        <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl">{project.name}</h3>
         <p className="primary-font mt-4 text-base leading-relaxed text-gray-600 md:text-lg">{project.summary}</p>
 
         <ul className="mt-6 grid grid-cols-2 gap-2.5">
@@ -233,25 +235,19 @@ export default function WebDevPortfolio() {
   return (
     <>
       <NavBar />
-      <main className="bg-[#FEFAF8] secondary-font">
+      <main className="clean-type bg-[#FEFAF8]">
         <PortfolioHero
           current="web-development"
-          eyebrow="Portfolio · Website Development"
-          title="Websites that look sharp and"
-          highlight="grow your business."
+          title="Websites that look sharp"
+          highlight="and grow your business."
           lead="At Rankmantra we create modern, responsive, high-performing websites. From business sites to landing pages and e-commerce stores, we focus on clean design, smooth functionality and user-friendly experiences that build credibility and generate leads."
-          stats={[
-            { value: "4", label: "Featured builds" },
-            { value: "5", label: "Step process" },
-            { value: "100%", label: "Responsive" },
-          ]}
           visual={<HeroStack />}
         />
 
         <PortfolioSwitcher current="web-development" />
 
         {/* Projects */}
-        <section id="work" className="scroll-mt-32 px-5 pb-24 pt-10 sm:px-8">
+        <section id="work" className="scroll-mt-24 px-5 pb-24 pt-20 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeading
               eyebrow="Selected work"
@@ -259,7 +255,7 @@ export default function WebDevPortfolio() {
               highlight="proud of"
               lead="Four live websites across food, fashion, education and hospitality. Switch between screens to explore each one."
             />
-            <div className="mt-28 space-y-36">
+            <div className="mt-20 space-y-28 lg:space-y-36">
               {PROJECTS.map((p, i) => (
                 <ProjectShowcase key={p.name} project={p} index={i} />
               ))}
@@ -268,7 +264,7 @@ export default function WebDevPortfolio() {
         </section>
 
         {/* Process */}
-        <section className="relative overflow-hidden bg-[#0d0b0b] px-5 py-24 text-white sm:px-8">
+        <section className="relative overflow-hidden bg-[#1A0709] px-5 py-24 text-white sm:px-8">
           <div aria-hidden className="absolute left-1/2 top-0 h-80 w-[60%] -translate-x-1/2 rounded-full bg-red-600/20 blur-[120px]" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading dark eyebrow="How we work" title="Our development" highlight="process" lead="Five clear steps from first conversation to a live, smooth-running website." />
@@ -277,10 +273,10 @@ export default function WebDevPortfolio() {
               {PROCESS.map(({ Icon, title, text }, i) => (
                 <Reveal key={title} delay={i * 0.08}>
                   <li className="relative">
-                    <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#1b1818] text-red-400 shadow-[0_0_0_6px_#0d0b0b]">
+                    <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#2a0e11] text-red-300 shadow-[0_0_0_6px_#1A0709]">
                       <Icon size={26} />
                     </span>
-                    <span className="mt-6 block text-xs font-bold uppercase tracking-[0.2em] text-red-400">Step {i + 1}</span>
+                    <span className="mt-6 block text-sm font-semibold text-red-300">Step {i + 1}</span>
                     <h3 className="mt-2 text-xl font-bold">{title}</h3>
                     <p className="primary-font mt-2 text-sm leading-relaxed text-white/60">{text}</p>
                   </li>

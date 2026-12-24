@@ -8,7 +8,6 @@ import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import StatsBand from "@/components/home/StatsBand";
 import Team from "@/components/home/Team";
-import Clients from "@/components/home/Clients";
 import { Reveal, SectionHeading, TiltCard } from "@/components/home/fx";
 import { MdDeveloperMode, MdOutlineDesignServices, MdSettingsSuggest } from "react-icons/md";
 import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
@@ -317,11 +316,6 @@ const AboutUsPage = () => {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* ---------- Client logos (shared with the home page) ---------- */}
-      <section className="w-full py-20 overflow-hidden bg-[#F7F3F1] border-b border-orange-100">
-        <Clients />
       </section>
 
       {/* ---------- Contact ---------- */}

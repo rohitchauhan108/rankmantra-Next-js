@@ -24,6 +24,12 @@ const quickLinks = [
   { href: "/faqs", label: "FAQs" },
 ];
 
+const portfolio = [
+  { href: "/our-work/web-development/", label: "Web Development" },
+  { href: "/our-work/seo/", label: "SEO & GMB" },
+  { href: "/our-work/social-media-marketing/", label: "Social Media Marketing" },
+];
+
 const international = [
   { href: "/uk/seo-services", label: "SEO Services UK" },
   { href: "/us/seo-services", label: "SEO Company USA" },
@@ -155,6 +161,15 @@ const Footer = () => {
               <FooterLink key={l.href} {...l} onClick={scrollToTop} />
             ))}
           </ul>
+
+          <div className="mt-10">
+            <Heading>Our Portfolio</Heading>
+            <ul className="space-y-3">
+              {portfolio.map((l) => (
+                <FooterLink key={l.href} {...l} onClick={scrollToTop} />
+              ))}
+            </ul>
+          </div>
 
           <div className="mt-10">
             <Heading>International SEO</Heading>

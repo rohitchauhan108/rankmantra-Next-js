@@ -44,7 +44,7 @@ const Clients = () => (
             {row.items.map((client) => (
               <div
                 key={client.img}
-                className="mx-3 sm:mx-4 my-3 flex h-28 w-48 sm:h-36 sm:w-64 items-center justify-center rounded-[28px] bg-white px-8 py-6 sm:px-11 sm:py-8 shadow-[0_6px_0_#eadfd9,0_18px_30px_-12px_rgba(122,105,96,0.3)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_0_#fecaca,0_24px_40px_-14px_rgba(220,38,38,0.35)]"
+                className="mx-3 sm:mx-4 my-3 flex h-28 w-48 sm:h-36 sm:w-64 items-center justify-center rounded-[28px] bg-white px-5 py-4 sm:px-6 sm:py-5 shadow-[0_6px_0_#eadfd9,0_18px_30px_-12px_rgba(122,105,96,0.3)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_0_#fecaca,0_24px_40px_-14px_rgba(220,38,38,0.35)]"
               >
                 <Image
                   src={client.img}

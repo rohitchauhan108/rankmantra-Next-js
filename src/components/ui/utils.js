@@ -184,23 +184,17 @@ export const Menus = [
       {
         name:"Web Development",
         icon: FaCode,
-        target:"_blank",
-        rel:"noopener noreferrer",
-        link:"/our-work/web-development.pdf"
+        link:"/our-work/web-development/"
       },
       {
         name:"SEO",
         icon: FaSearch,
-        target:"_blank",
-        rel:"noopener noreferrer",
-        link:"/our-work/seo.pdf"
+        link:"/our-work/seo/"
       },
       {
         name:"Social Media Marketing",
         icon: FaShareAlt,
-        target:"_blank",
-        rel:"noopener noreferrer",
-        link:"/our-work/social-media-marketing.pdf"
+        link:"/our-work/social-media-marketing/"
       }
     ]
   },

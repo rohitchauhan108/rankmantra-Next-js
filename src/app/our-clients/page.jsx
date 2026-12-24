@@ -73,7 +73,7 @@ function OurClientsPage() {
               return (
                 <div
                   key={client.id}
-                  className="group relative flex h-32 items-center justify-center overflow-hidden rounded-xl border border-[#E8DDD6] bg-white p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-red-600 hover:shadow-[0_18px_36px_-12px_rgba(220,38,38,0.16)] sm:h-36 sm:rounded-2xl sm:p-5 md:h-40 lg:h-44"
+                  className="group relative flex h-32 items-center justify-center overflow-hidden rounded-xl border border-[#E8DDD6] bg-white p-3 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-red-600 hover:shadow-[0_18px_36px_-12px_rgba(220,38,38,0.16)] sm:h-36 sm:rounded-2xl sm:p-4 md:h-40 lg:h-44"
                 >
 
                   {/* Client Logo */}
@@ -81,7 +81,7 @@ function OurClientsPage() {
                     src={client.img}
                     alt={`${client.name} logo`}
                     loading="lazy"
-                    className="max-h-20 w-auto max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-105 sm:max-h-24 sm:max-w-[150px]"
+                    className="h-full w-full object-contain transition-transform duration-300 ease-out group-hover:scale-105"
                   />
 
                   {/* Subtle Bottom Accent Line on Hover */}

@@ -371,3 +371,21 @@ body::-webkit-scrollbar-thumb {
     filter: blur(0);
   }
 }
+
+/* Portfolio marquee wall (/our-work/web-development): rows drift sideways, keep moving on hover,
+   pause only while a card has keyboard focus. */
+@keyframes rm-marquee {
+  to { transform: translateX(-50%); }
+}
+.rm-marquee {
+  animation: rm-marquee var(--rm-dur, 70s) linear infinite;
+}
+.rm-marquee-rev {
+  animation-direction: reverse;
+}
+.rm-wall:focus-within .rm-marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-marquee { animation: none; }
+}

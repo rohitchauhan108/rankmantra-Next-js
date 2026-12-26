@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   ClipboardList,
@@ -19,9 +17,9 @@ import {
 } from "lucide-react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
-import { Reveal, TiltCard } from "@/components/home/fx";
+import { Reveal } from "@/components/home/fx";
 import {
-  Layer,
+  NIGHT,
   PortfolioContact,
   PortfolioHeading as SectionHeading,
   PortfolioHero,
@@ -30,48 +28,40 @@ import {
   ToolsWall,
 } from "./shared";
 
+/* Live client websites. Screenshots in /our-work/web/live were captured from each live site. */
+const LIVE = "/our-work/web/live";
 const PROJECTS = [
-  {
-    name: "BakeMasters",
-    type: "Bakery & online store",
-    url: "bakemasters.in",
-    accent: "#c2581f",
-    summary:
-      "A modern, visually appealing bakery website that showcases premium cakes, desserts and bakery products with a smooth user experience.",
-    features: ["Responsive design", "Engaging product visuals", "Organised menu sections", "Easy navigation"],
-    shots: ["/our-work/web/bakemasters-1.jpg", "/our-work/web/bakemasters-2.jpg", "/our-work/web/bakemasters-3.jpg"],
-  },
-  {
-    name: "Khushi Chauhan Designer Studio",
-    type: "Luxury fashion",
-    url: "khushichauhandesignerstudio.com",
-    accent: "#8b1d2c",
-    summary:
-      "A premium fashion website that presents luxury designer collections through an elegant, modern experience that reflects the brand's identity.",
-    features: ["High-end visuals", "Responsive design", "Smooth navigation", "Sophisticated layout"],
-    shots: ["/our-work/web/khushi-1.jpg", "/our-work/web/khushi-2.jpg", "/our-work/web/khushi-3.jpg"],
-  },
-  {
-    name: "Smt. Manjira Devi University",
-    type: "Higher education",
-    url: "smdu.edu.in",
-    accent: "#ea6a12",
-    summary:
-      "A modern, informative university website that gives students and visitors a seamless way to explore courses, admissions and campus life.",
-    features: ["Structured course information", "Admission sections", "Campus highlights", "Professional interface"],
-    shots: ["/our-work/web/smdu-2.jpg", "/our-work/web/smdu-1.jpg", "/our-work/web/smdu-3.jpg"],
-  },
-  {
-    name: "Qcent by Pacific Inn",
-    type: "Hotels & hospitality",
-    url: "qcenthotels.com",
-    accent: "#b08a57",
-    summary:
-      "A hospitality website built around a premium, seamless booking experience that reflects the brand's luxury stays.",
-    features: ["Elegant design", "Property showcases", "Room listings", "User-friendly navigation"],
-    shots: ["/our-work/web/qcent-1.jpg", "/our-work/web/qcent-2.jpg", "/our-work/web/qcent-3.jpg"],
-  },
+  { name: "BakeMasters", type: "Bakery & online store", url: "https://bakemasters.in/", img: "/our-work/web/bakemasters-1.jpg" },
+  { name: "Khushi Chauhan Designer Studio", type: "Luxury fashion", url: "https://khushichauhandesignerstudio.com/", img: "/our-work/web/khushi-1.jpg" },
+  { name: "Smt. Manjira Devi University", type: "Higher education", url: "https://smdu.edu.in/", img: "/our-work/web/smdu-2.jpg" },
+  { name: "Qcent by Pacific Inn", type: "Hotel", url: "https://qcenthotels.com/", img: "/our-work/web/qcent-1.jpg" },
+  { name: "The Uttrayan", type: "Luxury hotel", url: "https://the-uttrayan-drab.vercel.app/", img: `${LIVE}/uttrayan.jpeg` },
+  { name: "The Palm Bliss Resort", type: "Ayurvedic wellness resort", url: "https://www.thepalmblissresort-wellness.com/", img: `${LIVE}/palm-bliss.jpeg` },
+  { name: "Kailasa Woods", type: "Homestay", url: "https://www.kailasawoods.com/", img: `${LIVE}/kailasa-woods.jpeg` },
+  { name: "Dadi Industries", type: "Pickles online store", url: "https://dadi-industries.com/", img: `${LIVE}/dadi-industries.jpeg` },
+  { name: "SWAP Windows", type: "Windows & glazing", url: "https://swapwindows.com/", img: `${LIVE}/swapwindows.jpeg` },
+  { name: "Serenity Behavioral & Wellness", type: "Psychiatric care", url: "https://serenitybws.com/", img: `${LIVE}/serenity.jpeg` },
+  { name: "Hotel Chandraa Celebrations", type: "Hotel & banquets", url: "https://chandraacelebrations.com/", img: `${LIVE}/chandraa.jpeg` },
+  { name: "Hotel Ganga Heritage", type: "Hotel", url: "https://hotelgangaheritage.com/", img: `${LIVE}/ganga-heritage.jpeg` },
+  { name: "Hotel Shree Radhe Radhe", type: "Hotel booking", url: "https://hotel-shree-radhe-radhe.vercel.app/", img: `${LIVE}/shree-radhe.jpeg` },
+  { name: "Fair Lane Car Wash", type: "Car wash", url: "https://fair-lane-car-wash.vercel.app/", img: `${LIVE}/fair-lane.jpeg` },
+  { name: "Bright Funding", type: "Business lending", url: "https://bright-funding-website.vercel.app/", img: `${LIVE}/bright-funding.jpeg` },
+  { name: "Mers Holdings", type: "Real estate", url: "https://real-estate-puce-psi-69.vercel.app/", img: `${LIVE}/mers-holding.jpeg` },
+  { name: "Windlass Valley", type: "Property listings", url: "https://windlass-valley.vercel.app/", img: `${LIVE}/windlass.jpeg` },
+  { name: "Architylez", type: "Architecture studio", url: "https://architylez.vercel.app/", img: `${LIVE}/architylez.jpeg` },
+  { name: "3D Minerals", type: "Mining technology", url: "https://3d-minerals.vercel.app/", img: `${LIVE}/3d-minerals.jpeg` },
+  { name: "757 Defense", type: "Criminal defence law", url: "https://757defence-u9en.vercel.app/", img: `${LIVE}/757-defense.jpeg` },
+  { name: "Furr Velvet Sphynx", type: "Cat breeder", url: "https://furrvelvetsphynx.com.au/", img: `${LIVE}/furr-velvet.jpeg` },
+  { name: "Ila Garg", type: "Wellness coaching", url: "https://calmind-wellness-portal.vercel.app/", img: `${LIVE}/ila-garg.jpeg` },
+  { name: "Careland Home Care", type: "Home care", url: "https://careland-hc.vercel.app/", img: `${LIVE}/careland.jpeg` },
+  { name: "The Learning Roots", type: "Early learning", url: "https://thelearningroots.in/", img: `${LIVE}/learning-roots.jpeg` },
+  { name: "ExpoDigital Group", type: "Company website", url: "https://expodigitalgroup.vercel.app/", img: `${LIVE}/expodigital.jpeg` },
+  { name: "Tarot", type: "Tarot reading app", url: "https://tarot-liart.vercel.app/", img: `${LIVE}/tarot.jpeg` },
+  { name: "E-commerce Bakers", type: "Bakery store", url: "https://ecommerce-bakers-layout-2.vercel.app/", img: `${LIVE}/ecommerce-bakers.jpeg` },
 ];
+
+const host = (url) => new URL(url).hostname.replace(/^www\./, "");
+
 
 const PROCESS = [
   { Icon: ClipboardList, title: "Planning", text: "We understand your business goals, target audience and project requirements to create a clear website strategy." },
@@ -111,123 +101,96 @@ function Browser({ url, children, className = "", dark = false }) {
   );
 }
 
-/* Hero visual: the four client sites as browser windows stacked in depth on the stage.
-   The front window is BakeMasters; a phone at the very front shows the mobile build. */
-function HeroStack() {
-  const stack = [
-    { p: PROJECTS[3], left: "-6%", top: "0%", z: -60 },
-    { p: PROJECTS[2], left: "6%", top: "12%", z: 60 },
-    { p: PROJECTS[1], left: "18%", top: "24%", z: 180 },
-    { p: PROJECTS[0], left: "30%", top: "36%", z: 300, front: true },
-  ];
+/* One card on the hero wall. Copies made for the seamless loop are hidden from assistive tech. */
+function WallCard({ p, copy }) {
   return (
-    <Scene3D className="relative mx-auto aspect-[5/4] w-full max-w-[640px]" tiltX={10} tiltY={-28} range={6}>
-      {/* contact shadow on the floor */}
-      <Layer z={-120} className="inset-x-[10%] bottom-[-6%] h-[30%]">
-        <div className="h-full w-full rounded-[50%] bg-black/60 blur-2xl" />
-      </Layer>
-      {stack.map(({ p, left, top, z, front }, i) => (
-        <Layer key={p.name} z={z} delay={0.15 + i * 0.12} className="w-[70%]" style={{ left, top }}>
-          <Browser
-            url={p.url}
-            dark
-            className={front ? "shadow-[0_40px_90px_-20px_rgba(220,38,38,0.6)]" : "shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)]"}
-          >
-            <img
-              src={p.shots[0]}
-              alt={front ? `${p.name} website` : ""}
-              className={`aspect-[16/9] w-full object-cover object-top ${front ? "" : "brightness-[0.8]"}`}
-            />
-          </Browser>
-        </Layer>
-      ))}
-      <Layer z={400} delay={0.75} className="bottom-[-10%] right-[-6%] w-[21%]">
-        <div className="rounded-[22px] border-[5px] border-[#1a1717] bg-[#1a1717] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
-          <img src={PROJECTS[1].shots[1]} alt="" className="aspect-[9/17] w-full rounded-[16px] object-cover object-left-top" />
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-hidden={copy || undefined}
+      tabIndex={copy ? -1 : undefined}
+      className="group block w-[260px] shrink-0 transition duration-300 hover:-translate-y-3 focus-visible:-translate-y-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-[360px]"
+    >
+      <Browser url={host(p.url)} dark className="shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] group-hover:shadow-[0_40px_80px_-20px_rgba(220,38,38,0.6)]">
+        <div className="relative aspect-[16/10] overflow-hidden bg-[#2a0e11]">
+          <img src={p.img} alt={copy ? "" : `${p.name} website`} loading="lazy" className="h-full w-full object-cover object-top" />
+          <span className="absolute inset-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-4 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+            <span className="text-sm font-bold text-white">{p.name}</span>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-red-700">
+              Visit site <ArrowUpRight size={13} aria-hidden />
+            </span>
+          </span>
         </div>
-      </Layer>
-    </Scene3D>
+      </Browser>
+    </a>
   );
 }
 
-/* One project: browser preview with a screenshot switcher, and the case notes. */
-function ProjectShowcase({ project, index }) {
-  const [shot, setShot] = useState(0);
-  const flip = index % 2 === 1;
-
+/* Hero visual: every client site on a tilted 3D wall, three rows drifting in opposite directions.
+   It keeps moving on hover; keyboard focus pauses it; reduced motion stops it (see .rm-marquee in globals.css). */
+function MarqueeWall() {
+  const rows = [0, 1, 2].map((r) => PROJECTS.filter((_, i) => i % 3 === r));
   return (
-    <article className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-      <Reveal className={`relative lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-        <div className="relative">
-          <div aria-hidden className="absolute -inset-6 rounded-[40px] opacity-25 blur-3xl" style={{ background: project.accent }} />
-          <TiltCard max={6} className="rounded-2xl">
-          <Browser url={project.url} className="relative">
-            <div className="relative aspect-[16/9] overflow-hidden bg-[#f4efec]">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={project.shots[shot]}
-                  src={project.shots[shot]}
-                  alt={`${project.name} website, screen ${shot + 1}`}
-                  loading="lazy"
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45 }}
-                  className="absolute inset-0 h-full w-full object-cover object-top"
-                />
-              </AnimatePresence>
-            </div>
-          </Browser>
-          </TiltCard>
-
-          {/* thumbnail switcher */}
-          <div className="relative mt-4 flex gap-3">
-            {project.shots.map((s, i) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setShot(i)}
-                aria-label={`Show screen ${i + 1} of ${project.name}`}
-                aria-pressed={shot === i}
-                className={`relative w-1/3 overflow-hidden rounded-xl border-2 transition ${
-                  shot === i ? "border-red-600 shadow-lg" : "border-transparent opacity-60 hover:opacity-100"
-                }`}
-              >
-                <img src={s} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover object-top" />
-              </button>
-            ))}
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.1} className={`relative lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-        <span className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: project.accent }}>
-          <span className="h-px w-8" style={{ background: project.accent }} />
-          {project.type}
-        </span>
-        <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl">{project.name}</h3>
-        <p className="primary-font mt-4 text-base leading-relaxed text-gray-600 md:text-lg">{project.summary}</p>
-
-        <ul className="mt-6 grid grid-cols-2 gap-2.5">
-          {project.features.map((f) => (
-            <li key={f} className="flex items-center gap-2 rounded-xl border border-[#eadfd9] bg-white px-3 py-2.5 text-sm font-medium text-gray-700">
-              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: project.accent }} />
-              {f}
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href={`https://${project.url}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-600"
+    <div className="rm-wall relative mt-10 h-[660px] overflow-hidden sm:h-[880px]">
+      <Scene3D className="absolute inset-0" range={3} perspective={1800}>
+        <div
+          className="absolute left-1/2 top-1/2 flex flex-col items-center gap-8"
+          style={{ transform: "translate(-50%, -50%) rotateX(24deg) rotateY(-12deg) rotateZ(5deg)", transformStyle: "preserve-3d" }}
         >
-          Visit {project.url}
-          <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
-      </Reveal>
-    </article>
+          {rows.map((row, r) => (
+            <div
+              key={r}
+              className={`rm-marquee flex w-max gap-8 ${r % 2 ? "rm-marquee-rev" : ""}`}
+              style={{ "--rm-dur": `${70 + r * 12}s` }}
+            >
+              {[...row, ...row].map((p, i) => (
+                <WallCard key={`${p.name}-${i}`} p={p} copy={i >= row.length} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </Scene3D>
+      {/* fade the wall into the stage at the edges */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-[12%]" style={{ background: `linear-gradient(90deg, ${NIGHT}, transparent)` }} />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-[12%]" style={{ background: `linear-gradient(270deg, ${NIGHT}, transparent)` }} />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-10" style={{ background: `linear-gradient(180deg, ${NIGHT}, transparent)` }} />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-12" style={{ background: `linear-gradient(0deg, ${NIGHT}, transparent)` }} />
+    </div>
+  );
+}
+
+/* Every project as a still card with its link, for visitors who'd rather not chase the moving wall. */
+function ProjectGrid() {
+  return (
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {PROJECTS.map((p, i) => (
+        <Reveal key={p.name} delay={(i % 4) * 0.05}>
+          <li className="h-full">
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#eadfd9] bg-white shadow-[0_8px_0_#eadfd9] transition duration-200 hover:translate-y-1 hover:shadow-[0_4px_0_#fecaca] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
+            >
+              <span className="block aspect-[16/10] overflow-hidden border-b border-[#f0e7e2] bg-[#f4efec]">
+                <img src={p.img} alt="" loading="lazy" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
+              </span>
+              <span className="flex flex-1 items-end justify-between gap-3 p-5">
+                <span className="min-w-0">
+                  <span className="block font-bold leading-snug text-gray-900">{p.name}</span>
+                  <span className="mt-0.5 block text-sm text-gray-500">{p.type}</span>
+                </span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FEFAF8] text-gray-700 transition group-hover:bg-red-600 group-hover:text-white" aria-hidden>
+                  <ArrowUpRight size={18} />
+                </span>
+              </span>
+              <span className="sr-only">Visit {host(p.url)} (opens in a new tab)</span>
+            </a>
+          </li>
+        </Reveal>
+      ))}
+    </ul>
   );
 }
 
@@ -238,10 +201,12 @@ export default function WebDevPortfolio() {
       <main className="clean-type bg-[#FEFAF8]">
         <PortfolioHero
           current="web-development"
+          layout="stacked"
           title="Websites that look sharp"
           highlight="and grow your business."
           lead="At Rankmantra we create modern, responsive, high-performing websites. From business sites to landing pages and e-commerce stores, we focus on clean design, smooth functionality and user-friendly experiences that build credibility and generate leads."
-          visual={<HeroStack />}
+          stats={[{ value: `${PROJECTS.length}`, label: "Live client websites" }]}
+          visual={<MarqueeWall />}
         />
 
         <PortfolioSwitcher current="web-development" />
@@ -250,18 +215,15 @@ export default function WebDevPortfolio() {
         <section id="work" className="scroll-mt-24 px-5 pb-24 pt-20 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeading
-              eyebrow="Selected work"
-              title="Projects we're"
-              highlight="proud of"
-              lead="Four live websites across food, fashion, education and hospitality. Switch between screens to explore each one."
+              title="Every site we've launched"
+              lead="Hotels, shops, schools, clinics and more. Open any project to see the live website."
             />
-            <div className="mt-20 space-y-28 lg:space-y-36">
-              {PROJECTS.map((p, i) => (
-                <ProjectShowcase key={p.name} project={p} index={i} />
-              ))}
+            <div className="mt-14">
+              <ProjectGrid />
             </div>
           </div>
         </section>
+
 
         {/* Process */}
         <section className="relative overflow-hidden bg-[#1A0709] px-5 py-24 text-white sm:px-8">

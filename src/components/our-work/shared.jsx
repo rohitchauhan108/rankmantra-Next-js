@@ -109,8 +109,10 @@ function StageFloor() {
 
 /* ---------- Hero ---------- */
 
-/* Oxblood hero: breadcrumb, extruded headline, lead, optional stats, and the 3D stage on the right. */
-export function PortfolioHero({ title, highlight, lead, stats = [], visual, current }) {
+/* Oxblood hero: breadcrumb, extruded headline, lead, optional stats, and the 3D stage.
+   layout="side" puts the stage on the right; layout="stacked" runs it full width under the text. */
+export function PortfolioHero({ title, highlight, lead, stats = [], visual, current, layout = "side" }) {
+  const stacked = layout === "stacked";
   const reduce = useReducedMotion();
   const fade = (delay) => ({
     initial: reduce ? false : { opacity: 0, y: 22 },
@@ -127,8 +129,9 @@ export function PortfolioHero({ title, highlight, lead, stats = [], visual, curr
       {/* stage light from above */}
       <div aria-hidden className="pointer-events-none absolute left-[55%] top-0 h-[70%] w-[40%] -translate-x-1/2 bg-gradient-to-b from-red-400/15 to-transparent blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
-        <div>
+      <div className={`relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 ${stacked ? "" : "items-center lg:grid-cols-[1fr_1.1fr]"}`}>
+        <div className={stacked ? "grid gap-x-16 lg:grid-cols-[1.15fr_1fr] lg:items-end" : ""}>
+          <div>
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-sm text-white/55">
             <Link href="/" className="transition hover:text-white">Home</Link>
             <ChevronRight size={14} aria-hidden />
@@ -144,8 +147,10 @@ export function PortfolioHero({ title, highlight, lead, stats = [], visual, curr
           >
             {title} {highlight}
           </motion.h1>
+          </div>
+          <div>
 
-          <motion.p {...fade(0.15)} className="mt-8 max-w-[34rem] text-base leading-relaxed text-white/75 md:text-lg">
+          <motion.p {...fade(0.15)} className={`${stacked ? "mt-8 lg:mt-0" : "mt-8"} max-w-[34rem] text-base leading-relaxed text-white/75 md:text-lg`}>
             {lead}
           </motion.p>
 
@@ -174,10 +179,12 @@ export function PortfolioHero({ title, highlight, lead, stats = [], visual, curr
               Start a project
             </a>
           </motion.div>
+          </div>
         </div>
 
-        <div className="relative">{visual}</div>
+        {!stacked && <div className="relative">{visual}</div>}
       </div>
+      {stacked && <div className="relative">{visual}</div>}
     </section>
   );
 }

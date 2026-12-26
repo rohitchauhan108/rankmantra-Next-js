@@ -174,10 +174,9 @@ function HeroPhones() {
                   <span className="rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] p-[2px]">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-black text-red-600">rm</span>
                   </span>
-                  <span className="grid flex-1 grid-cols-3 text-center text-[10px] text-gray-500">
-                    {[["11", "posts"], ["3", "platforms"], ["Daily", "stories"]].map(([n, l]) => (
-                      <span key={l}><b className="block text-xs text-gray-900">{n}</b>{l}</span>
-                    ))}
+                  <span className="min-w-0 flex-1 text-xs font-bold text-gray-900">
+                    your brand
+                    <span className="block text-[10px] font-medium text-gray-500">Posting every day</span>
                   </span>
                 </div>
               </div>

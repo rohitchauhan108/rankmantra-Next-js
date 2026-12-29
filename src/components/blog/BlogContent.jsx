@@ -45,11 +45,18 @@ export function BlogPage() {
       <div className="bg-white text-zinc-800">
         <NavBar />
         <main className="pt-16">
-          <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eef2fb_0%,#fbf7f7_60%,#fff_100%)] px-5 py-16 sm:px-8 lg:py-24">
+          <section className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_80%_10%,rgba(191,219,254,0.85),transparent_38%),radial-gradient(circle_at_30%_0%,rgba(251,207,232,0.75),transparent_42%),linear-gradient(115deg,#fff1f3_0%,#fdf8fb_50%,#e6effe_100%)] px-5 py-16 sm:px-8 lg:py-24">
+            {/* Dot pattern, strongest on the right so it stays clear of the heading */}
             <div
               aria-hidden="true"
-              className="absolute -right-24 -top-24 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(220,38,38,0.16),transparent)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(220,38,38,0.32)_1.6px,transparent_1.6px)] bg-[length:24px_24px] [mask-image:linear-gradient(100deg,transparent_30%,#000_90%)]"
             />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-40 -right-24 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(closest-side,rgba(220,38,38,0.24),transparent)]"
+            />
+            {/* Fade into the white section below */}
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-white to-transparent" />
             <div className="mx-auto max-w-7xl">
               <p className="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-1.5 text-sm font-semibold text-zinc-900 ring-1 ring-red-100">
                 RankMantra Blog
@@ -72,6 +79,23 @@ export function BlogPage() {
                 Practical guides from our SEO team
               </h2>
               <div className="mt-12 grid gap-6 md:grid-cols-2">
+                <Link
+                  href="/blog/affordable-seo-services-us/"
+                  className="group flex flex-col rounded-3xl border border-zinc-200 bg-white p-5 shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)] transition duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-[0_18px_42px_-18px_rgba(220,38,38,0.34),0_4px_12px_-4px_rgba(24,24,27,0.1)] motion-reduce:transition-none sm:p-6"
+                >
+                  <Image
+                    src="/blogs/blog6.png"
+                    alt="Affordable SEO services for US businesses in 2027"
+                    width={1200}
+                    height={675}
+                    className="mb-6 aspect-[1600/840] w-full rounded-2xl object-cover"
+                  />
+                  <Eyebrow>SEO Pricing</Eyebrow>
+                  <h3 className="mt-3 text-xl font-bold leading-snug !text-zinc-900 transition-colors group-hover:!text-red-600">Affordable SEO Services for US Small Businesses in 2027: What to Pay and What You Should Get</h3>
+                  <p className="mt-3 text-xs text-zinc-500">By RankMantra SEO Team · 28 December 2026</p>
+                  <p className="mt-3 text-sm leading-6 text-zinc-600">See what SEO really costs in the US, what a fair plan includes and the cheap SEO red flags to avoid.</p>
+                  <p className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-red-600">Read the guide <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></p>
+                </Link>
                 <Link
                   href="/blog/digital-marketing-agency-in-dubai/"
                   className="group flex flex-col rounded-3xl border border-zinc-200 bg-white p-5 shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)] transition duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-[0_18px_42px_-18px_rgba(220,38,38,0.34),0_4px_12px_-4px_rgba(24,24,27,0.1)] motion-reduce:transition-none sm:p-6"

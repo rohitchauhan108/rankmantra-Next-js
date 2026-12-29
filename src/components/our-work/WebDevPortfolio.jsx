@@ -58,6 +58,11 @@ const PROJECTS = [
   { name: "ExpoDigital Group", type: "Company website", url: "https://expodigitalgroup.vercel.app/", img: `${LIVE}/expodigital.jpeg` },
   { name: "Tarot", type: "Tarot reading app", url: "https://tarot-liart.vercel.app/", img: `${LIVE}/tarot.jpeg` },
   { name: "E-commerce Bakers", type: "Bakery store", url: "https://ecommerce-bakers-layout-2.vercel.app/", img: `${LIVE}/ecommerce-bakers.jpeg` },
+  { name: "Abhinav Agro Farm", type: "Farm tourism", url: "https://abhinavagrofarm.com/", img: `${LIVE}/abhinav-agro.jpeg` },
+  { name: "The Pearl", type: "Bar, club & events", url: "https://thepearlnightclub-beige.vercel.app/", img: `${LIVE}/the-pearl.jpeg` },
+  { name: "MedIntegrity Group", type: "Medical equipment advisory", url: "https://medintegrity-group.com/", img: `${LIVE}/medintegrity.jpeg` },
+  { name: "Andre Loonstra Beheer", type: "Storage & transport", url: "https://andreloonstrabeheer.com/", img: `${LIVE}/andre-loonstra.jpeg` },
+  { name: "Instant Healing Therapy", type: "Energy healing & courses", url: "https://instanthealingtherapy.com/", img: `${LIVE}/instant-healing.jpeg` },
 ];
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, "");

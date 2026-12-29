@@ -187,7 +187,7 @@ export const Menus = [
         link:"/our-work/web-development/"
       },
       {
-        name:"SEO",
+        name:"SEO, GMB & Google Ads",
         icon: FaSearch,
         link:"/our-work/seo/"
       },

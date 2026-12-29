@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Bookmark,
   Camera,
@@ -17,12 +15,12 @@ import {
   Send,
   Star,
   Target,
-  X,
 } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
 import { Reveal } from "@/components/home/fx";
+import PostTower from "./PostTower";
 import {
   Layer,
   PortfolioContact,
@@ -32,7 +30,8 @@ import {
   Scene3D,
 } from "./shared";
 
-const POSTS = Array.from({ length: 11 }, (_, i) => `/our-work/social/post-${i + 1}.jpg`);
+/* Shown on the phone in the hero. The full set lives in PostTower.jsx. */
+const POSTS = Array.from({ length: 12 }, (_, i) => `/our-work/social/thumbs/post-${i + 1}.webp`);
 const AD = "/our-work/social/ad-1.jpg";
 const REEL = "/our-work/social/reel-1.jpg";
 
@@ -181,7 +180,7 @@ function HeroPhones() {
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-px bg-gray-100">
-                {POSTS.slice(0, 12).map((src) => (
+                {POSTS.map((src) => (
                   <img key={src} src={src} alt="" className="aspect-square w-full object-cover" />
                 ))}
               </div>
@@ -227,74 +226,6 @@ function HeroPhones() {
         </Layer>
       </div>
     </Scene3D>
-  );
-}
-
-/* Masonry wall of the content samples, opening each one full size. */
-function ContentWall() {
-  const [open, setOpen] = useState(null);
-  const items = [...POSTS.slice(0, 6), AD, ...POSTS.slice(6)];
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") setOpen((i) => (i + 1) % items.length);
-      if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + items.length) % items.length);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, items.length]);
-
-  return (
-    <>
-      <div className="columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-4">
-        {items.map((src, i) => (
-          <Reveal key={src} delay={(i % 4) * 0.06}>
-            <button
-              type="button"
-              onClick={() => setOpen(i)}
-              aria-label={`Open content sample ${i + 1}`}
-              className="group relative block w-full overflow-hidden rounded-3xl bg-white shadow-[0_6px_0_#eadfd9] transition hover:-translate-y-1 hover:shadow-[0_10px_0_#fecaca]"
-            >
-              <img src={src} alt={`Social media content sample ${i + 1}`} loading="lazy" className="w-full transition duration-500 group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-white opacity-0 transition group-hover:opacity-100">
-                <Heart size={18} /> <MessageCircle size={18} /> <Send size={18} />
-                <Bookmark size={18} className="ml-auto" />
-              </span>
-            </button>
-          </Reveal>
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {open !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Content sample"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur"
-          >
-            <button type="button" aria-label="Close" className="absolute right-5 top-5 rounded-full bg-white/10 p-2 text-white hover:bg-white/20">
-              <X />
-            </button>
-            <motion.img
-              key={items[open]}
-              src={items[open]}
-              alt={`Social media content sample ${open + 1}`}
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] max-w-full rounded-2xl shadow-2xl"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
   );
 }
 
@@ -361,20 +292,7 @@ export default function SocialPortfolio() {
           </div>
         </section>
 
-        {/* Content samples */}
-        <section id="work" className="scroll-mt-24 px-5 pb-24 sm:px-8">
-          <div className="mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Content samples"
-              title="Creatives we've made"
-              highlight="for our clients"
-              lead="Posts, ads and promotions we've designed for brands across different industries. Tap any creative to see it full size."
-            />
-            <div className="mt-14">
-              <ContentWall />
-            </div>
-          </div>
-        </section>
+        <PostTower />
 
         {/* Weekly plan + reels */}
         <section className="relative overflow-hidden bg-[#1A0709] px-5 py-24 text-white sm:px-8">

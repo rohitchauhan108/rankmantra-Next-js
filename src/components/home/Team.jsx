@@ -11,7 +11,7 @@ const teamMembers = [
     name: "Priyanka Anand",
     role: "CEO",
     linkedin: "https://www.linkedin.com/in/priyanka-anand-13a359b6/",
-    img: "/team/ceo.jpeg"
+    img: "/team/priyanka-anand.jpg"
   },
   {
     name: "Abhishek Anand",

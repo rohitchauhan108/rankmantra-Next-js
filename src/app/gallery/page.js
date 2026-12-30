@@ -263,6 +263,10 @@ export default function GalleryPage() {
           className="absolute -inset-20 -skew-y-6 opacity-60 [background-image:linear-gradient(#0b0d17_10px,transparent_10px),linear-gradient(90deg,#0b0d17_10px,#1a1d2b_10px)] [background-size:210px_130px]"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0b0d17] via-[#0b0d17]/80 to-[#0b0d17]/40" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[47%] bg-[url(/images/triangle-pattern.svg)] bg-cover opacity-50 bg-right [mask-image:linear-gradient(transparent,black_22%)] lg:h-full lg:[mask-image:none]"
+        />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:px-10">
           <div>
             <p className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.3em] text-zinc-200">

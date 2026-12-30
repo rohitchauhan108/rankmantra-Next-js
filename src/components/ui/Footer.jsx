@@ -104,7 +104,7 @@ const Footer = () => {
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-gray-400 primary-font">
             Starting in 2015 with only one customer, we&apos;ve expanded into a
             full-blown digital marketing agency providing outstanding services
-            to thousands of companies.
+            to 150+ brands.
           </p>
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-gray-500">

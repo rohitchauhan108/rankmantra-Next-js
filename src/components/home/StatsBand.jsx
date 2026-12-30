@@ -13,7 +13,8 @@ const stats = [
   { icon: Star, value: 4.8, suffix: "/5", label: "Client satisfaction", note: "Average rating", decimal: true },
 ];
 
-export default function StatsBand() {
+export default function StatsBand({ showRating = true }) {
+  const shown = showRating ? stats : stats.filter((s) => !s.decimal);
   return (
     <section className="relative overflow-hidden bg-[#161110] py-16 lg:py-20 px-6 secondary-font">
       {/* Grid lines + glows */}
@@ -29,8 +30,8 @@ export default function StatsBand() {
       <div aria-hidden="true" className="absolute -top-32 left-1/4 h-80 w-80 rounded-full bg-red-600/30 blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-[#7A6960]/40 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((s, i) => (
+      <div className={`relative mx-auto max-w-7xl grid gap-5 ${showRating ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+        {shown.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08}>
             <TiltCard className="h-full rounded-3xl">
               <div className="h-full rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-7 backdrop-blur-sm shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)]">

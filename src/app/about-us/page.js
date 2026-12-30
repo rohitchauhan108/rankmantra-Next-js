@@ -7,39 +7,60 @@ import emailjs from "@emailjs/browser";
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import StatsBand from "@/components/home/StatsBand";
-import Team from "@/components/home/Team";
+import { AboutFaq, Leadership, WhyUs } from "./sections";
 import { Reveal, SectionHeading, TiltCard } from "@/components/home/fx";
-import { MdDeveloperMode, MdOutlineDesignServices, MdSettingsSuggest } from "react-icons/md";
 import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
 import { TfiEmail } from "react-icons/tfi";
 import { FaWhatsapp } from "react-icons/fa";
-import { ArrowRight, Award, ChevronRight, Globe2, Send, Users } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, ChevronRight, Globe2, Megaphone, MonitorSmartphone, Search, Send, Share2, Users } from "lucide-react";
 
 const YEARS = new Date().getFullYear() - 2015;
 
+const textLink =
+  "font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600";
+
 const capabilities = [
   {
-    title: "Development",
-    desc: "Our development team creates scalable, secure, and user-friendly applications tailored to your business needs.",
-    Icon: MdDeveloperMode,
+    title: "Website design and development",
+    desc: "Business websites, online stores and redesigns, including WordPress, Shopify and Wix.",
+    Icon: MonitorSmartphone,
   },
   {
-    title: "Designing",
-    desc: "Our design team creates visually stunning, intuitive, and user-centered designs to enhance your brand's identity.",
-    Icon: MdOutlineDesignServices,
+    title: "Search engine optimisation",
+    desc: (
+      <>
+        On-page SEO, technical fixes, local listings and link building to help
+        customers find you on Google. See our{" "}
+        <Link href="/seo-package/" className={textLink}>SEO packages</Link>.
+      </>
+    ),
+    Icon: Search,
   },
   {
-    title: "CMS Development",
-    desc: "Our CMS development team builds user-friendly, customizable, and scalable systems to manage your content effortlessly.",
-    Icon: MdSettingsSuggest,
+    title: "Paid advertising",
+    desc: (
+      <>
+        Search engine marketing and{" "}
+        <Link href="/pay-per-click/" className={textLink}>PPC campaigns</Link>{" "}
+        planned around enquiries and budget.
+      </>
+    ),
+    Icon: Megaphone,
+  },
+  {
+    title: "Social media marketing",
+    desc: "Social media optimisation and marketing that keeps your brand active and recognisable.",
+    Icon: Share2,
   },
 ];
 
 const steps = [
-  { title: "Schedule a Call", desc: "Get in touch with us! You're only a phone call away from improving your company's exposure.", img: "/assets/call.jpg", btn: "Schedule Now" },
-  { title: "Get Your Plan", desc: "Browse through everything we have to offer and choose the option that's right for you!", img: "/assets/plan.jpg", btn: "Get Plan" },
-  { title: "Win Online", desc: "Take charge of all search engines and business listings with our all-in-one marketing solutions!", img: "/assets/win.jpg", btn: "Start Winning" },
+  { title: "Schedule a call", desc: "Tell us about your business, your customers and what you want to improve.", img: "/assets/call.jpg", btn: "Schedule Now" },
+  { title: "Get your plan", desc: "We suggest the services and package that fit your goal. The growth plan is free, with no obligation.", img: "/assets/plan.jpg", btn: "Get Plan" },
+  { title: "Grow online", desc: "We carry out the work across search, ads and business listings.", img: "/assets/win.jpg", btn: "Start Growing" },
 ];
+
+const trustPoints = ["Since 2015", "150+ brands served", "16 services under one roof", "India and overseas"];
 
 const contactCards = [
   {
@@ -96,7 +117,7 @@ const AboutUsPage = () => {
       <NavBar />
 
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden bg-[#161110] px-6 pt-32 pb-36 lg:pt-40 lg:pb-44">
+      <section className="relative overflow-hidden bg-[#161110] px-6 pt-32 pb-20 lg:pt-40 lg:pb-28">
         <div
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.07]"
@@ -117,15 +138,17 @@ const AboutUsPage = () => {
               <span className="font-semibold text-white">About Us</span>
             </nav>
 
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
-              About <span className="text-red-500">RankMantra</span>
+            <h1 className="mt-6 text-4xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-white">
+              About <span className="text-red-500">RankMantra</span>: Digital Marketing Agency in Dehradun
             </h1>
 
             <p className="mx-auto lg:mx-0 mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-gray-300 primary-font">
-              Rank Mantra is a team of experts specializing in website design,
-              development, SEO, SMO, SEM, PPC, traffic optimization, and link
-              building, helping clients grow online presence both locally and
-              globally.
+              RankMantra is a digital marketing and web development agency based
+              in Dehradun, Uttarakhand. Since 2015, we have helped businesses in
+              India and overseas get found online through website development,{" "}
+              <Link href="/seo/" className="font-semibold text-white underline decoration-red-500 underline-offset-4 hover:text-red-300">search engine optimisation</Link>{" "}
+              (SEO), paid advertising and{" "}
+              <Link href="/social-media/" className="font-semibold text-white underline decoration-red-500 underline-offset-4 hover:text-red-300">social media marketing</Link>.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
@@ -134,7 +157,7 @@ const AboutUsPage = () => {
                 onClick={scrollToContact}
                 className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-500 to-red-700 px-7 py-4 font-bold text-white shadow-[0_6px_0_#7f1d1d] transition-transform hover:-translate-y-1"
               >
-                Contact Us
+                Get a Free Growth Plan
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </button>
               <a
@@ -146,6 +169,14 @@ const AboutUsPage = () => {
                 <FaWhatsapp size={20} /> WhatsApp Us
               </a>
             </div>
+
+            <ul className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-semibold text-gray-300">
+              {trustPoints.map((point) => (
+                <li key={point} className="inline-flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-red-500" /> {point}
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           {/* Layered 3D photo */}
@@ -156,7 +187,7 @@ const AboutUsPage = () => {
               <div className="relative aspect-[4/3] overflow-hidden rounded-[36px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
                 <Image
                   src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084"
-                  alt="The RankMantra team at work"
+                  alt="People working together on laptops around a shared table"
                   fill
                   priority
                   sizes="(min-width: 1024px) 512px, 90vw"
@@ -184,30 +215,8 @@ const AboutUsPage = () => {
         </div>
       </section>
 
-      {/* ---------- Capability cards (overlap the hero) ---------- */}
-      <section className="relative z-20 -mt-20 px-6 pb-20 lg:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3 lg:gap-8">
-          {capabilities.map(({ title, desc, Icon }, i) => (
-            <Reveal key={title} delay={i * 0.1}>
-              <TiltCard max={8} className="h-full rounded-3xl">
-                <div className="group h-full rounded-3xl border border-gray-100 bg-gradient-to-b from-white to-[#FAF7F5] p-8 lg:p-10 shadow-[0_8px_0_#f3ece8,0_30px_60px_-25px_rgba(122,105,96,0.5)]">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_6px_0_#7f1d1d,0_15px_25px_-10px_rgba(220,38,38,0.6)] transition-transform duration-300 group-hover:-translate-y-1">
-                      <Icon size={30} />
-                    </span>
-                    <span className="text-5xl font-extrabold text-[#7A6960]/15">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="mt-7 text-2xl font-bold text-gray-900">{title}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-gray-600 primary-font">{desc}</p>
-                </div>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* ---------- Our story ---------- */}
-      <section className="relative overflow-hidden bg-white px-6 pb-20 lg:pb-28">
+      <section className="relative overflow-hidden bg-white px-6 py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative mx-auto w-full max-w-xl">
             <div aria-hidden="true" className="absolute -left-5 -top-5 h-40 w-40 rounded-[32px] bg-red-100" />
@@ -216,7 +225,7 @@ const AboutUsPage = () => {
               <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] shadow-[0_30px_60px_-25px_rgba(122,105,96,0.7)]">
                 <Image
                   src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070"
-                  alt="RankMantra web design and development team"
+                  alt="People working on laptops at a shared desk"
                   fill
                   sizes="(min-width: 1024px) 576px, 90vw"
                   className="object-cover"
@@ -235,21 +244,22 @@ const AboutUsPage = () => {
           <div className="mt-6 lg:mt-0">
             <SectionHeading
               align="left"
-              eyebrow="Our Story"
-              title="The Frontline Web Design and"
-              highlight="Development Solutions"
+              eyebrow="Since 2015"
+              title="Our"
+              highlight="story"
             />
             <Reveal delay={0.1}>
               <blockquote className="mt-8 rounded-r-2xl border-l-4 border-red-600 bg-red-50/60 p-6 text-base lg:text-lg italic leading-relaxed text-gray-700 primary-font">
-                We, the Rank Mantra, are a special team of dedicated professionals
-                with frontline competencies in the demanded specializations of
-                Website Design and development.
+                RankMantra started in 2015 with a single customer.
               </blockquote>
               <p className="mt-6 text-base lg:text-lg leading-relaxed text-gray-600 primary-font">
-                Having worked for a good number of clients in India and abroad, we
-                have developed robust and evident expertise in the segments of SEO,
-                SMO, Search Engine Marketing, Pay Per Click and traffic optimization
-                through dedicated link building and local listing.
+                Our work today covers{" "}
+                <Link href="/website-designing/" className={textLink}>website design and development</Link>,
+                SEO, local listings, link building, social media and pay-per-click
+                campaigns. Today we have served more than 150 brands in India and
+                abroad. Take a look at{" "}
+                <Link href="/our-clients/" className={textLink}>our clients</Link> and{" "}
+                <Link href="/our-work/seo/" className={textLink}>our SEO work</Link>.
               </p>
               <button
                 type="button"
@@ -265,21 +275,37 @@ const AboutUsPage = () => {
       </section>
 
       {/* ---------- Stats (shared with the home page) ---------- */}
-      <StatsBand />
+      <StatsBand showRating={false} />
 
-      {/* ---------- Leadership (shared with the home page) ---------- */}
-      <section className="w-full py-20 lg:px-32 overflow-hidden border-b border-orange-100">
-        <div className="mx-auto w-full max-w-7xl">
-          <Team />
+      {/* ---------- What we do ---------- */}
+      <section className="relative bg-white px-6 py-20 lg:py-24">
+        <SectionHeading eyebrow="Our Services" title="What" highlight="we do" />
+        <div className="mx-auto mt-14 grid max-w-7xl gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {capabilities.map(({ title, desc, Icon }, i) => (
+            <Reveal key={title} delay={i * 0.1}>
+              <TiltCard max={8} className="h-full rounded-3xl">
+                <div className="group h-full rounded-3xl border border-gray-100 bg-gradient-to-b from-white to-[#FAF7F5] p-8 shadow-[0_8px_0_#f3ece8,0_30px_60px_-25px_rgba(122,105,96,0.5)]">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_6px_0_#7f1d1d,0_15px_25px_-10px_rgba(220,38,38,0.6)] transition-transform duration-300 group-hover:-translate-y-1">
+                      <Icon size={30} />
+                    </span>
+                    <span className="text-5xl font-extrabold text-[#7A6960]/15">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="mt-7 text-xl font-bold text-gray-900">{title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-gray-600 primary-font">{desc}</p>
+                </div>
+              </TiltCard>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* ---------- 3 steps ---------- */}
+      {/* ---------- How we work ---------- */}
       <section className="relative overflow-hidden bg-[#FAF7F5] px-6 py-20 lg:py-24 border-b border-orange-100">
         <SectionHeading
           eyebrow="Get Started"
-          title="3 Steps to Make Your Business an"
-          highlight="Online Powerhouse"
+          title="How"
+          highlight="we work"
         />
 
         <div className="relative mx-auto mt-16 max-w-6xl">
@@ -318,14 +344,25 @@ const AboutUsPage = () => {
         </div>
       </section>
 
+      <Leadership />
+      <WhyUs />
+      <AboutFaq />
+
       {/* ---------- Contact ---------- */}
       <section id="contact" className="bg-white px-6 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Contact Us"
-            title="Let's Talk About"
-            highlight="Your Growth"
-            lead="Have questions or need assistance? Our team is ready to support you. Reach out to us today."
+            title="Talk to"
+            highlight="our team"
+            lead={
+              <>
+                Want to know what is holding your website back? Ask for your{" "}
+                <Link href="/contact-us/" className={textLink}>free growth plan</Link>. Call{" "}
+                <a href="tel:+918979249912" className={textLink}>+91 8979249912</a> or email{" "}
+                <a href="mailto:info@rankmantra.com" className={textLink}>info@rankmantra.com</a>.
+              </>
+            }
           />
 
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">

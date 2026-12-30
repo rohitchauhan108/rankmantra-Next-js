@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import VideoCarousel from '@/components/gallery/VideoCarousel'
+import usePhotoBall from '@/components/gallery/usePhotoBall'
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { IoLogoFacebook, IoLogoInstagram, IoLogoLinkedin } from "react-icons/io5";
@@ -58,6 +59,7 @@ function PhotoTile({ photo, onOpen, feature = false, className = "" }) {
       type="button"
       onClick={(e) => onOpen(photo, e.currentTarget)}
       aria-label={`Open photo: ${photo.caption}`}
+      data-photo
       style={{ "--grow": photo.grow }}
       className={`group relative block overflow-hidden rounded-xl bg-zinc-200 md:rounded-2xl ${focusRing} ${className}`}
     >
@@ -84,6 +86,12 @@ function PhotoTile({ photo, onOpen, feature = false, className = "" }) {
           <Maximize2 className="h-5 w-5" aria-hidden="true" />
         </span>
       )}
+      {/* White edge shown only while the photo is part of the globe. */}
+      <span
+        data-ring
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-solid border-white opacity-0"
+      />
     </button>
   );
 }
@@ -207,9 +215,9 @@ function HeroFan() {
         return (
           <motion.div
             key={p.src}
-            initial={reduce ? false : { x: "0%", y: "0%", rotate: 0, scale: p.scale }}
+            initial={{ x: "0%", y: "0%", rotate: 0, scale: p.scale }}
             animate={open}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-[29%] top-[5%] h-[84%] w-[42%] overflow-hidden rounded-2xl border-[3px] border-white bg-zinc-800 shadow-2xl"
           >
             <Image src={p.src} alt="" fill priority sizes="240px" style={{ objectPosition: p.pos }} className="object-cover" />
@@ -228,6 +236,7 @@ function HeroFan() {
 export default function GalleryPage() {
   const [openIndex, setOpenIndex] = useState(null);
   const openerRef = useRef(null);
+  const photoBall = usePhotoBall();
 
   const openPhoto = (photo, opener) => {
     openerRef.current = opener;
@@ -308,7 +317,7 @@ export default function GalleryPage() {
             A glimpse of our team, events, celebrations, and everyday moments at RankMantra.
           </SectionTitle>
 
-          <div className="mt-8 space-y-3">
+          <div {...photoBall} className="relative mt-8 space-y-3">
             <div className="grid gap-3 md:h-[340px] md:grid-cols-[48fr_52fr] lg:h-[400px]">
               <PhotoTile photo={feature} onOpen={openPhoto} feature className="aspect-[4/3] md:aspect-auto md:h-full" />
               <div className="flex min-h-0 flex-col gap-3">

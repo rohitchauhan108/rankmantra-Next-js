@@ -24,6 +24,22 @@ export function Leadership() {
       className="relative overflow-hidden px-6 pb-28 pt-20 lg:pb-36 lg:pt-28"
       style={{ background: "radial-gradient(ellipse 75% 65% at 50% 55%, #5a141b 0%, #2a0a0e 55%, #1A0709 90%)" }}
     >
+      {/* 10 x 10 white dot patterns in the top corners */}
+      {[
+        "left-6 top-7 lg:left-10 lg:top-9",
+        "right-6 top-7 lg:right-10 lg:top-9",
+      ].map((position) => (
+        <div
+          key={position}
+          aria-hidden="true"
+          className={`pointer-events-none absolute ${position} grid grid-cols-10 gap-2`}
+        >
+          {Array.from({ length: 100 }, (_, index) => (
+            <span key={index} className="h-1 w-1 bg-white/50" />
+          ))}
+        </div>
+      ))}
+
       {/* Floor grid running away from the viewer */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] overflow-hidden" style={{ perspective: 600 }}>
         <div

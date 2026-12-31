@@ -331,7 +331,7 @@ body::-webkit-scrollbar-thumb {
 /* ------------------------------------------------------------------
    Clean typography, matching /seo/dubai-packages (Plus Jakarta Sans):
    solid headings (no gradient, no underline bar), bold rather than
-   extra-bold, slightly tightened. Applied to the home and About pages.
+   extra-bold, slightly tightened. Set on <body>, so every page uses it.
    ------------------------------------------------------------------ */
 .clean-type,
 .clean-type :is(h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, li, span) {
@@ -356,6 +356,30 @@ body::-webkit-scrollbar-thumb {
 
 .clean-type h3 {
   letter-spacing: -0.01em;
+}
+
+/* Page headings keep normal letter case, upright, one weight and the About
+   page's near-black. Small tracked labels (Address, Call us) stay capitals. */
+.clean-type :is(h1, h2, h3):not([class*="tracking-wid"]):not([class*="tracking-["]) {
+  text-transform: none;
+}
+
+.clean-type :is(h1, h2),
+.clean-type :is(h1, h2) span {
+  font-style: normal;
+}
+
+.clean-type :is(h1, h2) span:is(.font-light, .font-normal, .font-medium) {
+  font-weight: inherit;
+}
+
+.clean-type :is(h1, h2, h3)[class*="text-[#7A6960]" i] {
+  color: #111827;
+}
+
+/* Small labels: the grey About uses, dark enough to read without the gradient. */
+.clean-type :is(h3, h4).text-gray-400 {
+  color: #6b7280;
 }
 
 /* Loader finale: logo pops in before flying to the header */

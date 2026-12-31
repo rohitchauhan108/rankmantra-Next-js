@@ -12,7 +12,7 @@ const H = 300;
 const GAP = 122;
 
 /* The same page drawn twice: as an outline (plan) and as flat colour (design). */
-function PageBlocks({ plan }) {
+export function PageBlocks({ plan }) {
   const line = { fill: "none", stroke: "#fff", strokeWidth: 1.5, strokeDasharray: "5 4" };
   const b = (fill) => (plan ? line : { fill });
   return (
@@ -73,24 +73,27 @@ const LAYERS = [
   },
 ];
 
-function Plane({ layer, index, spread }) {
+function Plane({ layer, offset, spread }) {
   /* 2px apart when closed, so stacked planes never flicker through each other. */
-  const z = useTransform(spread, (v) => (index - 1.5) * (2 + (GAP - 2) * v));
+  const z = useTransform(spread, (v) => offset * (2 + (GAP - 2) * v));
   const label = useTransform(spread, [0.75, 0.95], [0, 1]);
   return (
     <motion.div style={{ z, transformStyle: "preserve-3d" }} className="absolute inset-0">
       <div className={`absolute inset-0 overflow-hidden rounded-lg shadow-[-14px_18px_34px_rgba(69,10,10,0.4)] ${layer.className}`}>{layer.content}</div>
-      <motion.span
-        style={{ opacity: label }}
-        className="absolute bottom-1 left-full ml-3 whitespace-nowrap text-[22px] font-bold leading-none text-white"
-      >
-        {layer.name}
-      </motion.span>
+      {layer.name && (
+        <motion.span
+          style={{ opacity: label }}
+          className="absolute bottom-1 left-full ml-3 whitespace-nowrap text-[22px] font-bold leading-none text-white"
+        >
+          {layer.name}
+        </motion.span>
+      )}
     </motion.div>
   );
 }
 
-export default function ExplodedSite({ progress }) {
+/* `layers` run from back to front. A layer without a name gets no label. */
+export default function ExplodedSite({ progress, layers = LAYERS }) {
   const reduce = useReducedMotion();
   const eased = useSpring(progress, { stiffness: 160, damping: 28 });
   const spread = reduce ? progress : eased;
@@ -102,9 +105,9 @@ export default function ExplodedSite({ progress }) {
   return (
     <div className="mx-auto w-full max-w-[600px]">
       <div className="relative h-[350px] sm:h-[540px]">
-        <div className="absolute left-1/2 top-1/2 [transform:translate(-50%,-50%)_scale(0.6)] sm:[transform:translate(-50%,-50%)]" style={{ width: W, height: H }}>
+        <div className="absolute left-1/2 top-1/2 [transform:translate(-50%,-50%)_scale(0.6)] sm:[transform:translate(-50%,-50%)] lg:[transform:translate(-50%,-50%)_scale(0.82)] xl:[transform:translate(-50%,-50%)]" style={{ width: W, height: H }}>
           <motion.div style={{ rotateX, rotateZ, scale, transformStyle: "preserve-3d" }} className="relative h-full w-full">
-            {LAYERS.map((layer, i) => <Plane key={layer.name} layer={layer} index={i} spread={spread} />)}
+            {layers.map((layer, i) => <Plane key={i} layer={layer} offset={i - (layers.length - 1) / 2} spread={spread} />)}
           </motion.div>
         </div>
       </div>

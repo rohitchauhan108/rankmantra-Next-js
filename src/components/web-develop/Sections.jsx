@@ -6,9 +6,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heading } from "./ui";
 
-const photo = (id) => `https://images.unsplash.com/${id}?q=80&w=1000`;
+export const photo = (id) => `https://images.unsplash.com/${id}?q=80&w=1000`;
 
-function ContactLink({ dark = false }) {
+export function ContactLink({ dark = false, label = "Contact us" }) {
   return (
     <Link
       href="/contact-us/"
@@ -18,12 +18,53 @@ function ContactLink({ dark = false }) {
           : "bg-red-600 text-white shadow-[0_6px_0_#7f1d1d] hover:shadow-[0_3px_0_#7f1d1d] focus-visible:outline-red-600"
       }`}
     >
-      Contact us
+      {label}
     </Link>
   );
 }
 
-const body = "mt-6 max-w-xl space-y-5 text-base leading-relaxed md:text-lg";
+export const body = "mt-6 max-w-xl space-y-5 text-base leading-relaxed md:text-lg";
+
+/* Thick red panel: photo on the left, white text on the right. */
+export function RedPanel({ image, alt, title, eyebrow, linkLabel, children }) {
+  return (
+    <div className="mx-auto grid max-w-7xl items-center gap-4 rounded-[36px] bg-gradient-to-br from-red-600 to-red-800 p-3 shadow-[0_14px_0_#7f1d1d] sm:p-4 lg:grid-cols-2 lg:gap-14">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] lg:aspect-auto lg:h-full lg:min-h-[520px]">
+        <Image src={photo(image)} alt={alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
+      </div>
+      <div className="px-4 py-8 sm:px-6 lg:py-14 lg:pl-0 lg:pr-12">
+        {eyebrow && <p className="mb-3 font-semibold text-red-100">{eyebrow}</p>}
+        <Heading dark title={title} />
+        <div className={`${body} text-red-50`}>{children}</div>
+        <ContactLink dark label={linkLabel} />
+      </div>
+    </div>
+  );
+}
+
+export function FramedPhoto({ image, alt, className = "" }) {
+  return (
+    <div className={`relative aspect-[4/3] overflow-hidden rounded-[32px] border-[10px] border-white shadow-[0_0_0_1px_#eadfd9,0_12px_0_1px_#eadfd9] ${className}`}>
+      <Image src={photo(image)} alt={alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="rounded-[22px] object-cover" />
+    </div>
+  );
+}
+
+/* Text beside a framed photo. `paper` is the tinted band with the photo on the right. */
+export function PhotoRow({ image, alt, title, highlight, paper = false, children }) {
+  return (
+    <section className={`px-5 py-20 sm:px-8 lg:py-28 ${paper ? "border-y border-[#eadfd9] bg-[#FAF7F5]" : "bg-white"}`}>
+      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <FramedPhoto image={image} alt={alt} className={paper ? "lg:order-2" : ""} />
+        <div>
+          <Heading title={title} highlight={highlight} />
+          <div className={`${body} text-gray-600`}>{children}</div>
+          <ContactLink />
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function CustomApps() {
   return (
@@ -51,25 +92,16 @@ export function CustomApps() {
 export function Transform() {
   return (
     <section className="bg-white px-5 pb-24 sm:px-8 lg:pb-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-4 rounded-[36px] bg-gradient-to-br from-red-600 to-red-800 p-3 shadow-[0_14px_0_#7f1d1d] sm:p-4 lg:grid-cols-2 lg:gap-14">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] lg:aspect-auto lg:h-full lg:min-h-[520px]">
-          <Image src={photo("photo-1547658719-da2b51169166")} alt="Web Application Services" fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
-        </div>
-        <div className="px-4 py-8 sm:px-6 lg:py-14 lg:pl-0 lg:pr-12">
-          <Heading dark title="How Our Web Application Services Transform Your Business" />
-          <div className={`${body} text-red-50`}>
-            <p>
-              You can create your website From the beginning and fit your brand correctly. We take care of web design and
-              development work from start to finish and built through creative a SEO friendly website.
-            </p>
-            <p>
-              Without a strong foundation, your building is limited and so we&apos;ll help you get the ground work in
-              place. Through SEO campaigns we entail to use different tools and improve your website visibility.
-            </p>
-          </div>
-          <ContactLink dark />
-        </div>
-      </div>
+      <RedPanel image="photo-1547658719-da2b51169166" alt="Web Application Services" title="How Our Web Application Services Transform Your Business">
+        <p>
+          You can create your website From the beginning and fit your brand correctly. We take care of web design and
+          development work from start to finish and built through creative a SEO friendly website.
+        </p>
+        <p>
+          Without a strong foundation, your building is limited and so we&apos;ll help you get the ground work in
+          place. Through SEO campaigns we entail to use different tools and improve your website visibility.
+        </p>
+      </RedPanel>
     </section>
   );
 }
@@ -125,9 +157,7 @@ export function SeoFriendly() {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] border-[10px] border-white shadow-[0_0_0_1px_#eadfd9,0_12px_0_1px_#eadfd9]">
-          <Image src={photo("photo-1460925895917-afdab827c52f")} alt="SEO Friendly" fill sizes="(min-width: 1024px) 600px, 100vw" className="rounded-[22px] object-cover" />
-        </div>
+        <FramedPhoto image="photo-1460925895917-afdab827c52f" alt="SEO Friendly" />
         <div>
           <Heading title="Drag, Drop, and Go Are" highlight="SEO Friendly" />
           <div className={`${body} text-gray-600`}>

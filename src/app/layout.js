@@ -33,7 +33,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={jakarta.variable}>
-      <body>
+      {/* clean-type: the About page typography, on every page (see globals.css) */}
+      <body className="clean-type">
         <StructuredData id="sitewide-structured-data" schema={sitewideSchema} />
         {children}
         <FlotingIcons />

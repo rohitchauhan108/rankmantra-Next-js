@@ -44,7 +44,7 @@ function usePinnedScroll() {
   return { wrapper, hero, progress, top };
 }
 
-export default function Hero() {
+export function PinnedHero({ eyebrow, title, lead, layers }) {
   const { wrapper, hero, progress, top } = usePinnedScroll();
   return (
     <div ref={wrapper} className="relative bg-[#161110]">
@@ -52,13 +52,12 @@ export default function Hero() {
       <HeroBackdrop />
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
         <div>
-          <p className="font-semibold text-gray-300">High-Performance Solutions</p>
-          <h1 className="mt-4 text-balance text-[3.2rem] leading-[1.02] text-white sm:text-7xl lg:text-[5.2rem] xl:text-[5.8rem]">
-            Web Development
+          <p className="font-semibold text-gray-300">{eyebrow}</p>
+          <h1 className="mt-4 text-balance text-[3.2rem] leading-[1.02] text-white sm:text-7xl lg:text-[4.2rem] xl:text-[5.8rem]">
+            {title}
           </h1>
           <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-gray-300 md:text-lg">
-            RankMantra is one of the leading digital agencies and you can hire us to create website design, digital
-            marketing and website application development.
+            {lead}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <button
@@ -70,11 +69,21 @@ export default function Hero() {
             </button>
           </div>
         </div>
-        <ExplodedSite progress={progress} />
+        <ExplodedSite progress={progress} layers={layers} />
       </div>
     </section>
     {/* The distance the hero stays pinned for (padding would not count for sticky) */}
     <div aria-hidden="true" className="h-[75vh]" />
     </div>
+  );
+}
+
+export default function Hero() {
+  return (
+    <PinnedHero
+      eyebrow="High-Performance Solutions"
+      title="Web Development"
+      lead="RankMantra is one of the leading digital agencies and you can hire us to create website design, digital marketing and website application development."
+    />
   );
 }

@@ -143,7 +143,7 @@ export function PortfolioHero({ title, highlight, lead, stats = [], visual, curr
           <motion.h1
             {...fade(0.05)}
             className="text-[2.6rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.25rem]"
-            style={{ fontWeight: 800, letterSpacing: "-0.035em", textShadow: EXTRUDE }}
+            style={{ fontWeight: 700, letterSpacing: "-0.02em", textShadow: EXTRUDE }}
           >
             {title} {highlight}
           </motion.h1>
@@ -227,7 +227,7 @@ export function PortfolioHeading({ title, highlight, lead, align = "center", dar
     <Reveal className={centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
       <h2
         className={`text-3xl leading-[1.08] sm:text-4xl lg:text-5xl ${dark ? "text-white" : "text-gray-900"}`}
-        style={{ fontWeight: 800, letterSpacing: "-0.03em" }}
+        style={{ fontWeight: 700, letterSpacing: "-0.02em" }}
       >
         {title} {highlight}
       </h2>
@@ -273,7 +273,7 @@ export function PortfolioContact({ title, highlight, lead }) {
 
         <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
-            <h2 className="text-3xl leading-[1.08] text-white sm:text-4xl lg:text-5xl" style={{ fontWeight: 800, letterSpacing: "-0.03em" }}>
+            <h2 className="text-3xl leading-[1.08] text-white sm:text-4xl lg:text-5xl" style={{ fontWeight: 700, letterSpacing: "-0.02em" }}>
               {title} {highlight}
             </h2>
             <p className="mt-5 max-w-lg text-base text-red-50/90 md:text-lg">{lead}</p>

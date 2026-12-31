@@ -2,6 +2,7 @@
 import emailjs from "@emailjs/browser";
 import React, { useRef } from "react";
 import NavBar from "@/components/ui/NavBar";
+import ServiceHero from "@/components/ui/ServiceHero";
 import Footer from "@/components/ui/Footer";
 import Image from "next/image";
 import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
@@ -33,51 +34,21 @@ const WebsiteRedesignPage = () => {
       <NavBar />
 
       {/* Hero Section */}
-      <section className="relative w-full h-[90vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 scale-105">
-          <Image
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1172&auto=format&fit=crop"
-            alt="Website Redesign Hero"
-            fill
-            className="object-cover animate-slow-zoom"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/60"></div>
-        </div>
-
-        <div
-          className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-20 text-center"
-         
-        >
-          <div className="inline-block px-6 py-2 mb-8 rounded-full bg-red-600/10 border border-red-600/20 backdrop-blur-md">
-            <span className="text-red-600 text-xs font-bold tracking-[0.4em] uppercase">
-              Modern Digital Presence
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-8xl lg:text-9xl font-bold text-white tracking-tighter mb-8 leading-[1]">
-            Website{" "}
-            <span className="text-red-600 font-light italic">Redesigning</span>
-          </h1>
-          <p className="text-lg md:text-2xl text-gray-200 max-w-4xl leading-relaxed font-medium mb-12 mx-auto drop-shadow-2xl italic">
+      <ServiceHero
+        badge="Modern Digital Presence"
+        image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1172&auto=format&fit=crop"
+        alt="Website Redesign Hero"
+        lead={
+          <>
             Revitalize your online presence with our comprehensive website
             redesign services. We modernize your site with current design
             trends, improved functionality, and better user experience.
-          </p>
-          <div className="flex flex-wrap gap-6 justify-center">
-            <button
-              suppressHydrationWarning
-              onClick={() =>
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="bg-red-600 hover:bg-white hover:text-red-600 text-white font-bold py-5 px-14 rounded-full transition-all duration-500 uppercase tracking-[0.2em] text-[11px] hover:shadow-[0_25px_50px_rgba(220,38,38,0.4)] active:scale-95"
-            >
-              SCHEDULE A CALL
-            </button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      >
+        Website{" "}
+            <span>Redesigning</span>
+      </ServiceHero>
 
       {/* Intro Section */}
       <section className="py-24 px-6 lg:px-20 bg-white border-b border-gray-50">

@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import NavBar from "@/components/ui/NavBar";
+import ServiceHero from "@/components/ui/ServiceHero";
 import Footer from "@/components/ui/Footer";
 import Image from "next/image";
 import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
@@ -37,43 +38,19 @@ const SearchPage = () => {
       <NavBar />
 
       {/* Hero Section */}
-      <section className="relative w-full h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?q=80&w=1332&auto=format&fit=crop"
-            alt="SEO Hero Background"
-            fill
-            className="object-cover opacity-60 grayscale-[20%]"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-white"></div>
-          </div>
-
-        <div
-          className="relative z-10 text-center px-6 max-w-5xl mx-auto"
-         
-        >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-gray-900 tracking-tight mb-8 leading-[1.1]">
-            Search Engine Optimization &{" "}
-            <span className="text-red-600 font-light italic">Marketing</span> | SEO Company in Dehradun
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-medium">
+      <ServiceHero
+        long
+        image="https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?q=80&w=1332&auto=format&fit=crop"
+        alt="SEO Hero Background"
+        lead={
+          <>
             We offer SEO services in dehradun that will help your business in sustainable online growth, boost your search visibility, and draw in targeted traffic, hence leading to your business improvement.
-          </p>
-          <div className="mt-12">
-            <button
-              onClick={() =>
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="bg-gray-900 hover:bg-red-600 text-white font-medium py-4 px-10 rounded-full transition-all duration-500 uppercase tracking-[0.2em] text-xs hover:shadow-2xl active:scale-95"
-            >
-              SCHEDULE A CALL
-            </button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      >
+        Search Engine Optimization &{" "}
+            <span>Marketing</span> | SEO Company in Dehradun
+      </ServiceHero>
 
       {/* Super Visibility Section */}
       <section className="py-24 px-6 lg:px-20 bg-white border-b border-gray-50">

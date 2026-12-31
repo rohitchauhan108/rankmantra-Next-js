@@ -35,7 +35,7 @@ export const NIGHT = "#1A0709";
 const EASE = [0.22, 1, 0.36, 1];
 
 /* White type with a solid red extrusion, so the headline reads as an object on the stage. */
-const EXTRUDE =
+export const EXTRUDE =
   "0 1px 0 #b91c1c, 0 2px 0 #a51a1a, 0 3px 0 #911818, 0 4px 0 #7f1616, 0 5px 0 #6d1414, 0 6px 0 #5b1212, 0 18px 28px rgba(0,0,0,0.55)";
 
 /* ---------- 3D primitives ---------- */
@@ -89,7 +89,7 @@ export function Layer({ z = 0, delay = 0, className = "", style, children }) {
 }
 
 /* The receding floor grid under each hero stage. */
-function StageFloor() {
+export function StageFloor() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] overflow-hidden" style={{ perspective: 600 }}>
       <div

@@ -5,7 +5,7 @@ import emailjs from "@emailjs/browser";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { Heading, focusRing } from "./ui";
 
-const details = [
+export const details = [
   { Icon: Phone, label: "Call us", value: "+91 8979249912", href: "tel:+918979249912" },
   { Icon: Mail, label: "Email us", value: "info@rankmantra.com", href: "mailto:info@rankmantra.com" },
   { Icon: MapPin, label: "Address", value: "Shyam Tower, Shimla Bypass Road, Dehradun 248171" },
@@ -15,7 +15,8 @@ const field =
   "mt-2 w-full rounded-2xl border border-[#eadfd9] bg-white px-5 py-4 font-normal text-gray-900 shadow-[0_3px_0_#f3ece8] outline-none transition focus:border-red-500 focus:ring-4 focus:ring-red-100";
 const label = "block font-semibold text-gray-800";
 
-export default function Contact() {
+/* Form state and sending, shared with the WordPress page's own contact section. */
+export function useContactForm() {
   const form = useRef(null);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
 
@@ -32,6 +33,12 @@ export default function Contact() {
       setStatus("failed");
     }
   };
+
+  return { form, status, sendEmail };
+}
+
+export default function Contact() {
+  const { form, status, sendEmail } = useContactForm();
 
   return (
     <section id="contact" className="scroll-mt-16 bg-white px-5 py-20 sm:px-8 lg:py-28">

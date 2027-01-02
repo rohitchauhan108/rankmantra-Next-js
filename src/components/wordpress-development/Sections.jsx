@@ -1,136 +1,122 @@
 "use client";
 
-/* WordPress Development's own text and photos, in the Web Development page's section styles. */
-
-import { Heading } from "@/components/web-develop/ui";
-import { PhotoRow, RedPanel } from "@/components/web-develop/Sections";
+import Image from "next/image";
+import { CalendarCheck, ChartNoAxesCombined, Check, Rocket, ShieldCheck } from "lucide-react";
+import { photo } from "@/components/web-develop/Sections";
+import { Clipped, Grid } from "./shapes";
 
 export function Intro() {
   return (
-    <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto max-w-7xl">
-        <Heading title="Crafting Custom Digital" highlight="Journeys" />
-        <div className="mt-10 grid gap-x-20 gap-y-8 lg:grid-cols-[1fr_1.2fr]">
-          <p className="text-xl font-semibold leading-relaxed text-gray-900 md:text-2xl md:leading-relaxed">
-            We specialize in delivering high-quality WordPress development services tailored to meet the unique needs of
-            your business. Whether you&apos;re launching a brand-new website or updating an existing one, our team of
-            experts is here to help you build a fully customized, feature-rich site that stands out in the digital world.
-          </p>
-          <div className="space-y-5 text-base leading-relaxed text-gray-600 md:text-lg">
-            <p>
-              Our services include custom WordPress theme design, plugin integrations, responsive layouts, and SEO
-              optimization, ensuring your site is both visually appealing and easy to navigate on any device. We also
-              offer e-commerce solutions using WooCommerce, enabling you to seamlessly sell products and manage orders
-              online.
-            </p>
-            <p>
-              We understand the importance of a user-friendly interface and a secure, fast-loading site. That&apos;s why
-              we focus on creating websites that not only look great but also deliver excellent performance and
-              functionality.
-            </p>
+    <section className="bg-white px-5 pb-14 pt-10 sm:px-8 lg:pb-16 lg:pt-14">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[auto_1fr] lg:gap-16">
+        <h2 className="border-l-[6px] border-red-200 pl-6 text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:pl-8 lg:text-5xl lg:leading-[1.15]">
+          Crafting Custom<br />Digital <span className="text-red-600">Journeys</span>
+        </h2>
+        <p className="text-base leading-relaxed text-gray-600 lg:border-l-2 lg:border-gray-200 lg:pl-16 lg:text-lg">
+          We specialize in delivering high-quality WordPress development services tailored to your business goals. From
+          custom themes and plugins to performance optimization and long-term support, we build websites that look great,
+          work seamlessly, and grow with you.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const steps = [
+  { title: "Schedule a call", text: "Discuss your goals and requirements with our experts.", Icon: CalendarCheck },
+  { title: "Get your plan", text: "Receive a tailored solution and project roadmap.", Icon: ShieldCheck },
+  { title: "Go online", text: "We build, test, and launch your WordPress site.", Icon: Rocket },
+];
+
+/* The band is pulled up over the section before it, so its wavy top edge has something to cut into. */
+export function Steps() {
+  const wave = "absolute inset-x-0 h-[50px] w-full sm:h-[80px] lg:h-[110px]";
+  return (
+    <section className="relative -mt-[50px] text-white sm:-mt-[80px] lg:-mt-[110px]">
+      <svg aria-hidden="true" viewBox="0 0 1440 110" preserveAspectRatio="none" className={`${wave} top-0`}>
+        <path d="M0 62 C110 84 190 100 320 96 C480 90 560 56 720 58 C860 60 920 82 1060 72 C1220 60 1340 36 1440 0 V111 H0Z" fill="#450a0a" />
+      </svg>
+      <div className="pt-[49px] sm:pt-[79px] lg:pt-[109px]">
+        <div className="relative overflow-hidden bg-gradient-to-b from-[#450a0a] via-[#2a0a0e] to-[#2a0a0e] px-5 pb-28 pt-12 sm:px-8 sm:pb-36 lg:pb-44 lg:pt-10">
+          <Grid dark />
+          <div aria-hidden="true" className="absolute -bottom-28 -right-20 h-72 w-[34rem] rounded-full bg-red-600/60 blur-3xl" />
+          <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[22rem_1fr] lg:items-center lg:gap-12 xl:grid-cols-[26rem_1fr]">
+            <h2 className="text-3xl leading-[1.2] text-white sm:text-4xl xl:text-[2.75rem] xl:leading-[1.2]">
+              3-Steps to Make Your Business an <span className="text-red-500">Online Powerhouse</span>
+            </h2>
+            <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
+              {steps.map(({ title, text, Icon }, i) => (
+                <li key={title} className="relative">
+                  <span className="relative grid h-[88px] w-[88px] place-items-center rounded-full bg-gradient-to-b from-white to-red-100 text-[#450a0a] md:ml-7">
+                    <Icon size={40} strokeWidth={1.7} aria-hidden="true" />
+                    <span className="absolute -right-4 -top-6 grid h-11 w-11 place-items-center rounded-full bg-red-600 text-lg font-bold text-white">{i + 1}</span>
+                  </span>
+                  {i < steps.length - 1 && (
+                    <span aria-hidden="true" className="absolute left-[148px] right-[-44px] top-11 hidden border-t-2 border-dashed border-red-600 md:block">
+                      <span className="absolute -left-1 -top-[5px] h-2 w-2 rounded-full bg-red-600" />
+                      <span className="absolute -right-1 -top-[5px] h-2 w-2 rounded-full bg-red-600" />
+                    </span>
+                  )}
+                  <h3 className="mt-6 text-xl font-bold text-white">{title}</h3>
+                  <p className="mt-2 max-w-[16rem] leading-relaxed text-red-100/80">{text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
+          <svg aria-hidden="true" viewBox="0 0 1440 110" preserveAspectRatio="none" className={`${wave} -bottom-px`}>
+            <path d="M0 46 C100 14 200 2 330 22 C470 44 560 70 720 62 C880 54 960 38 1120 62 C1250 80 1350 66 1440 48 V110 H0Z" fill="#fff" />
+          </svg>
         </div>
       </div>
     </section>
   );
 }
 
-export function Discovery() {
-  return (
-    <section className="bg-white px-5 pb-24 sm:px-8 lg:pb-32">
-      <RedPanel image="photo-1499951360447-b19be8fe80f5" alt="Discovery & Planning" eyebrow="Phase 01" title="Discovery & Planning" linkLabel="Learn more">
-        <p>
-          The first step in creating a successful WordPress website is understanding your business goals and audience.
-          During this phase, we work closely with you to identify the key features your website needs.
-        </p>
-        <p>
-          We assess your competitors and target market to ensure your website stands out. With a clear strategy in
-          place, we create a roadmap to guide the project from start to finish.
-        </p>
-      </RedPanel>
-    </section>
-  );
-}
+const reasons = [
+  "WordPress Experts with Real-World Experience",
+  "Custom, Scalable & Future-Ready Solutions",
+  "Performance, Security & SEO Best Practices",
+  "Ongoing Support & Maintenance",
+];
+const gains = ["Higher Visibility", "Better Performance", "More Growth"];
+const photoShape = [[56, 0], [456, 0], [504, 262], [0, 290]];
 
-export function ThemeDesign() {
+export function WhyChoose() {
   return (
-    <PhotoRow paper image="photo-1561070791-2526d30994b5" alt="Custom Theme Design" title="Custom Theme" highlight="Design">
-      <p>
-        We believe every business is unique, and your website should reflect that. Our team designs custom WordPress
-        themes that are visually appealing, on-brand, and optimized for functionality.
-      </p>
-      <p>
-        We focus on creating responsive designs that adapt seamlessly to desktop, tablet, and mobile devices. Whether
-        you&apos;re looking for a clean, minimalist design or a bold, modern look, we tailor the theme to fit your
-        business identity.
-      </p>
-    </PhotoRow>
-  );
-}
-
-export function ContentSetup() {
-  return (
-    <PhotoRow image="photo-1432888498266-38ffec3eaf0a" alt="Content Management Setup" title="Content Management" highlight="Setup">
-      <p>
-        Managing content on your website should be simple and intuitive. That&apos;s why we set up a user-friendly
-        WordPress content management system (CMS) that allows you to easily update your site without technical knowledge.
-      </p>
-      <p>
-        We upload and organize all essential content, such as text, images, and videos, into a streamlined structure,
-        making it easy for you to update and maintain your website.
-      </p>
-    </PhotoRow>
-  );
-}
-
-export function Plugins() {
-  return (
-    <PhotoRow paper image="photo-1551288049-bebda4e38f71" alt="Plugin Integration" title="Plugin" highlight="Integration">
-      <p>
-        WordPress plugins are powerful tools that extend your website&apos;s functionality. We integrate essential
-        plugins that improve your site&apos;s performance, security, and user engagement. Whether it&apos;s adding SEO
-        tools like Yoast, optimizing speed with caching plugins, or enhancing security with firewall and backup tools,
-        we ensure everything is seamlessly integrated.
-      </p>
-      <p>
-        We also integrate social media plugins, contact forms, and email marketing tools to help your website engage
-        visitors and convert them into customers.
-      </p>
-    </PhotoRow>
-  );
-}
-
-export function Ecommerce() {
-  return (
-    <PhotoRow image="photo-1557821552-17105176677c" alt="E-Commerce Integration" title="E-Commerce" highlight="Integration">
-      <p>
-        If you&apos;re looking to sell products or services online, our WordPress development includes seamless
-        e-commerce integration with WooCommerce. We help you set up your online store, from product listings and
-        inventory management to payment gateways and order tracking.
-      </p>
-      <p>
-        With secure payment options and easy-to-use checkout systems, we make sure your customers have a smooth shopping
-        experience, leading to higher conversion rates and customer satisfaction.
-      </p>
-    </PhotoRow>
-  );
-}
-
-export function SeoLaunch() {
-  return (
-    <section className="bg-white px-5 pb-24 sm:px-8 lg:pb-32">
-      <RedPanel image="photo-1460925895917-afdab827c52f" alt="SEO Optimization & Launch" title="SEO Optimization & Launch">
-        <p>
-          A beautiful website is only effective if it can be found online. We implement best practices for on-page SEO
-          during the development phase, ensuring that your website is optimized for search engines. This includes
-          optimizing metadata, headings, images, and URL structures for better visibility.
-        </p>
-        <p>
-          We also ensure your website is mobile-friendly, as this is a crucial factor in search engine rankings. After
-          thorough testing for functionality and compatibility, we launch your website, ensuring it’s fully responsive
-          and performing optimally.
-        </p>
-      </RedPanel>
+    <section className="relative overflow-hidden bg-white px-5 py-14 sm:px-8 lg:py-16">
+      <svg aria-hidden="true" viewBox="0 0 400 180" preserveAspectRatio="none" className="absolute right-0 top-0 hidden h-[180px] w-[400px] lg:block">
+        <path d="M0 30 C130 0 280 50 400 0 V150 C230 150 130 90 0 30Z" fill="#fee2e2" opacity="0.6" />
+      </svg>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+        <div className="relative mx-auto w-full max-w-[640px] pl-[12%]">
+          <svg aria-hidden="true" viewBox="0 0 580 290" className="absolute inset-0 h-full w-full overflow-visible">
+            <defs><linearGradient id="wp-blob" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#dc2626" /><stop offset="1" stopColor="#f87171" /></linearGradient></defs>
+            <path d="M150 62 C60 76 0 110 0 168 C0 220 50 262 130 276 Z" fill="url(#wp-blob)" />
+          </svg>
+          <Clipped id="wp-why-photo" width={504} height={290} points={photoShape} radius={56} className="relative aspect-[504/290]">
+            <Image src={photo("photo-1460925895917-afdab827c52f")} alt="Website analytics open on a laptop" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-left" />
+          </Clipped>
+          <div className="absolute -bottom-8 left-0 flex items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_rgba(127,29,29,0.2)] sm:bottom-4 sm:left-[7%] sm:px-7 sm:py-5">
+            <ChartNoAxesCombined size={44} strokeWidth={1.6} aria-hidden="true" className="text-red-600" />
+            <ul className="text-sm font-bold leading-relaxed text-gray-900">
+              {gains.map((g) => <li key={g}>{g}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h2 className="text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+            Why Choose<br /><span className="text-red-600">RankMantra?</span>
+          </h2>
+          <ul className="mt-8 space-y-5">
+            {reasons.map((reason) => (
+              <li key={reason} className="flex items-center gap-4 font-medium text-gray-800 md:text-lg">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-red-100 text-red-700"><Check size={19} strokeWidth={3} aria-hidden="true" /></span>
+                {reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,9 +1,10 @@
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
 import Hero from "@/components/wordpress-development/Hero";
-import { ContentSetup, Discovery, Ecommerce, Intro, Plugins, SeoLaunch, ThemeDesign } from "@/components/wordpress-development/Sections";
-import Steps from "@/components/web-develop/Steps";
-import Contact from "@/components/web-develop/Contact";
+import { Intro, Steps, WhyChoose } from "@/components/wordpress-development/Sections";
+import Phases from "@/components/wordpress-development/Phases";
+import Services from "@/components/wordpress-development/Services";
+import Contact from "@/components/wordpress-development/Contact";
 
 export default function WordPressDevelopmentPage() {
   return (
@@ -11,13 +12,10 @@ export default function WordPressDevelopmentPage() {
       <NavBar />
       <Hero />
       <Intro />
-      <Discovery />
-      <ThemeDesign />
-      <ContentSetup />
-      <Plugins />
-      <Ecommerce />
-      <SeoLaunch />
+      <Phases />
+      <Services />
       <Steps />
+      <WhyChoose />
       <Contact />
       <Footer />
     </div>

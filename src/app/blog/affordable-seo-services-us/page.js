@@ -3,7 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
-import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, PrimaryButton } from '@/components/blog/BlogUi'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, PrimaryButton, TwoTone } from '@/components/blog/BlogUi'
 import { StructuredData } from '@/components/ui/StructuredData'
 
 const articleUrl = 'https://rankmantra.com/blog/affordable-seo-services-us/'
@@ -125,9 +125,7 @@ export default function AffordableSeoServicesUsPage() {
               className="mb-10 h-auto w-full rounded-3xl shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
             />
             <Eyebrow>SEO Pricing</Eyebrow>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">
-              {articleTitle}
-            </h1>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]"><TwoTone text={articleTitle} highlight="What to Pay and What You Should Get" /></h1>
             <p className="mt-6 text-sm text-zinc-500">By RankMantra SEO Team · December 28, 2026 · 7 min read</p>
 
             <div className="mt-8 space-y-5 text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
@@ -144,7 +142,7 @@ export default function AffordableSeoServicesUsPage() {
               </p>
             </div>
 
-            <Section title={'What Does "Affordable SEO" Really Mean?'}>
+            <Section title={'What Does "Affordable SEO" Really Mean?'} highlight={'"Affordable SEO" Really Mean?'}>
               <p>
                 Affordable SEO doesn&apos;t mean the cheapest SEO. It means getting{' '}
                 <Strong>real, measurable work for a price a small business can sustain</Strong> month after month.
@@ -158,7 +156,7 @@ export default function AffordableSeoServicesUsPage() {
               </p>
             </Section>
 
-            <Section title="How Much Do SEO Services Cost in the US?">
+            <Section title="How Much Do SEO Services Cost in the US?" highlight="SEO Services Cost in the US?">
               <p>
                 To judge whether a price is fair, it helps to know the market. According to{' '}
                 <ExternalLink href="https://ahrefs.com/blog/seo-pricing/">Ahrefs&apos; SEO pricing survey</ExternalLink>{' '}
@@ -187,7 +185,7 @@ export default function AffordableSeoServicesUsPage() {
               </p>
             </Section>
 
-            <Section title="Why Some SEO Companies Can Charge Less (Without Cutting Corners)">
+            <Section title="Why Some SEO Companies Can Charge Less (Without Cutting Corners)" highlight="(Without Cutting Corners)">
               <p>Lower prices aren&apos;t automatically a warning sign. They usually come from one of these:</p>
               <ul className={listClass}>
                 <li>
@@ -213,7 +211,7 @@ export default function AffordableSeoServicesUsPage() {
               </p>
             </Section>
 
-            <Section title="What Affordable SEO Services Should Include in 2027">
+            <Section title="What Affordable SEO Services Should Include in 2027" highlight="Should Include in 2027">
               <p>Whatever you pay, these are the essentials a 2027 SEO plan should cover:</p>
               <Image
                 src="/blogs/blog6-comparison.png"
@@ -255,7 +253,7 @@ export default function AffordableSeoServicesUsPage() {
               </ul>
             </Section>
 
-            <Section title="SEO Trends US Businesses Should Plan for in 2027">
+            <Section title="SEO Trends US Businesses Should Plan for in 2027" highlight="Should Plan for in 2027">
               <SubHeading>AI answers are part of search now</SubHeading>
               <p>
                 Google&apos;s AI Overviews and AI Mode, along with tools like ChatGPT and Perplexity, now answer many
@@ -280,7 +278,7 @@ export default function AffordableSeoServicesUsPage() {
               </p>
             </Section>
 
-            <Section title="Red Flags: When Cheap SEO Will Cost You More">
+            <Section title="Red Flags: When Cheap SEO Will Cost You More" highlight="Will Cost You More">
               <p>
                 Cheap SEO that breaks Google&apos;s rules can get your site penalized and take months to recover
                 from. Walk away from any provider that:
@@ -302,7 +300,7 @@ export default function AffordableSeoServicesUsPage() {
               </ul>
             </Section>
 
-            <Section title="Rank Mantra's Affordable SEO Plans for US Businesses">
+            <Section title="Rank Mantra's Affordable SEO Plans for US Businesses" highlight="for US Businesses">
               <p>
                 At Rank Mantra, we&apos;ve helped businesses grow online since 2015, and we work with clients across
                 the US, the UK, the UAE and India. Our{' '}
@@ -341,7 +339,7 @@ export default function AffordableSeoServicesUsPage() {
               </p>
             </Section>
 
-            <Section title="7 Questions to Ask Before You Hire an Affordable SEO Company">
+            <Section title="7 Questions to Ask Before You Hire an Affordable SEO Company" highlight="an Affordable SEO Company">
               <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-red-600">
                 <li>What exactly will you do in the first 30, 60 and 90 days?</li>
                 <li>Which keywords will you target, and why those?</li>
@@ -356,7 +354,7 @@ export default function AffordableSeoServicesUsPage() {
 
             <BlogFaqs faqs={faqs} />
 
-            <Section title="Get Affordable SEO That Actually Works">
+            <Section title="Get Affordable SEO That Actually Works" highlight="That Actually Works">
               <p>
                 You don&apos;t need a $3,000-a-month budget to grow your business with SEO. You need a focused plan,
                 honest reporting and a team that knows what works in 2027.

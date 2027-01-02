@@ -37,7 +37,7 @@ const TermsAndConditions = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Services and Deliverables
+                Services and <span className="text-red-600">Deliverables</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 Services are provided according to agreed scopes, timelines, and pricing. Deliverables are considered accepted upon final approval or after a reasonable review period. Changes outside scope may incur additional costs.
@@ -46,7 +46,7 @@ const TermsAndConditions = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Client Responsibilities
+                Client <span className="text-red-600">Responsibilities</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 Clients must provide accurate information, timely approvals, and necessary access for project completion. Delays due to missing inputs may affect timelines.
@@ -55,7 +55,7 @@ const TermsAndConditions = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Payments and Refunds
+                Payments and <span className="text-red-600">Refunds</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 Payments are due as per invoices and milestones. Due to the nature of digital services, refunds are assessed case-by-case, subject to contractual terms.
@@ -64,7 +64,7 @@ const TermsAndConditions = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Intellectual Property
+                Intellectual <span className="text-red-600">Property</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 Upon full payment, clients own the deliverables. RankMantra retains rights to pre-existing materials, tools, and methodologies used in the project.
@@ -73,7 +73,7 @@ const TermsAndConditions = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Limitation of Liability
+                Limitation of <span className="text-red-600">Liability</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 RankMantra is not liable for indirect, incidental, or consequential damages arising from service use or inability to use services.
@@ -91,7 +91,7 @@ const TermsAndConditions = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Changes to Terms
+                Changes <span className="text-red-600">to Terms</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 We reserve the right to modify these terms at any time. Continued use of services constitutes acceptance of updated terms.

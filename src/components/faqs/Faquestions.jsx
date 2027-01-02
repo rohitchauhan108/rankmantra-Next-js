@@ -189,7 +189,8 @@ const Faquestions = () => {
             Category
           </p>
           <h2 className="secondary-font mt-2 text-2xl md:text-3xl font-semibold text-[#7A6960]">
-            {selectedCategory.name}
+            {selectedCategory.name.split(' ').slice(0, -1).join(' ')}{' '}
+            <span className="text-red-600">{selectedCategory.name.split(' ').pop()}</span>
           </h2>
         </div>
         <p className="hidden sm:block text-sm text-[#7A6960]/70">

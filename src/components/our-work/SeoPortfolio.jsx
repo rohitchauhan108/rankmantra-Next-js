@@ -459,7 +459,7 @@ export default function SeoPortfolio() {
           <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
             <Reveal>
                             <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-                Being found is the first sale.
+                Being found is <span className="text-red-500">the first sale.</span>
               </h2>
               <p className="primary-font mt-6 text-lg leading-relaxed text-white/70">
                 Search Engine Optimization is the process of improving a website&apos;s visibility on search engines like Google to attract organic, free traffic.
@@ -533,7 +533,7 @@ export default function SeoPortfolio() {
             <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
               <Reveal>
                                 <h2 className="text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
-                  Our SEO strategy is data-driven and result-oriented.
+                  Our SEO strategy is <span className="text-red-600">data-driven and result-oriented.</span>
                 </h2>
                 <p className="primary-font mt-4 text-gray-600">
                   Our goal is not just rankings, but real business growth through organic traffic.

@@ -44,7 +44,7 @@ function usePinnedScroll() {
   return { wrapper, hero, progress, top };
 }
 
-export function PinnedHero({ eyebrow, title, lead, layers }) {
+export function PinnedHero({ eyebrow, title, highlight, lead, layers }) {
   const { wrapper, hero, progress, top } = usePinnedScroll();
   return (
     <div ref={wrapper} className="relative bg-[#161110]">
@@ -54,7 +54,7 @@ export function PinnedHero({ eyebrow, title, lead, layers }) {
         <div>
           <p className="font-semibold text-gray-300">{eyebrow}</p>
           <h1 className="mt-4 text-balance text-[3.2rem] leading-[1.02] text-white sm:text-7xl lg:text-[4.2rem] xl:text-[5.8rem]">
-            {title}
+            {title} <span className="text-red-500">{highlight}</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-gray-300 md:text-lg">
             {lead}
@@ -82,7 +82,7 @@ export default function Hero() {
   return (
     <PinnedHero
       eyebrow="High-Performance Solutions"
-      title="Web Development"
+      title="Web" highlight="Development"
       lead="RankMantra is one of the leading digital agencies and you can hire us to create website design, digital marketing and website application development."
     />
   );

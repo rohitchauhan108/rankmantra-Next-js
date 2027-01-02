@@ -63,7 +63,7 @@ const CheapHostingPage = () => {
       <section className="relative pt-32 pb-20 bg-gradient-to-b from-red-50 to-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 uppercase tracking-tight">
-            Cheapest Hosting
+            Cheapest <span className="text-red-600">Hosting</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl">
             Start Your Own Web Hosting Business Today..
@@ -135,7 +135,7 @@ const CheapHostingPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 uppercase">
-              What makes our Managed cPanel Web Hosting awesome?
+              What makes our Managed <span className="text-red-600">cPanel Web Hosting awesome?</span>
             </h2>
           </div>
           
@@ -155,7 +155,7 @@ const CheapHostingPage = () => {
       <section className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 uppercase">
-            cPanel SSD Web Hosting specially optimized for the most used Opensource scripts!
+            cPanel SSD Web Hosting specially optimized for <span className="text-red-600">the most used Opensource scripts!</span>
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">

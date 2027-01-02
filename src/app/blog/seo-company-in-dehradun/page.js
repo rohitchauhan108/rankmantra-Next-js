@@ -3,7 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
-import { ArticleSection as Section, BackLink, BlogCta, Eyebrow } from '@/components/blog/BlogUi'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, TwoTone } from '@/components/blog/BlogUi'
 import { StructuredData } from '@/components/ui/StructuredData'
 
 export const metadata = {
@@ -114,7 +114,7 @@ export default function SeoCompanyDehradunPage() {
               className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
             />
             <Eyebrow>Local SEO</Eyebrow>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">{articleTitle}</h1>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]"><TwoTone text={articleTitle} highlight="How to Pick One That Brings Real Enquiries" /></h1>
             <p className="mt-6 text-sm text-zinc-500">
               By RankMantra SEO Team · 15 December 2026 · 9 min read
             </p>
@@ -138,7 +138,7 @@ export default function SeoCompanyDehradunPage() {
             </div>
 
             <div className="mt-10 rounded-3xl bg-red-50/60 p-7 ring-1 ring-red-100 sm:p-8">
-              <h2 className="text-xl font-bold !text-zinc-900 sm:text-2xl">Key takeaways</h2>
+              <h2 className="text-xl font-bold !text-zinc-900 sm:text-2xl">Key <span className="text-red-600">takeaways</span></h2>
               <ul className="mt-4 list-disc space-y-3 pl-6 text-base leading-7 text-zinc-700 marker:text-red-600 sm:text-lg sm:leading-8">
                 <li>For many local businesses, Google Business Profile is the first thing customers see.</li>
                 <li>Judge results by calls and enquiries, not only rankings.</li>
@@ -147,7 +147,7 @@ export default function SeoCompanyDehradunPage() {
               </ul>
             </div>
 
-            <Section title="What should an SEO company in Dehradun do?">
+            <Section title="What should an SEO company in Dehradun do?" highlight="in Dehradun do?">
               <p>The work depends on your business, but a sensible plan usually covers these areas.</p>
               <figure className="my-6">
                 <Image
@@ -194,7 +194,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="How to set up your Google Business Profile properly">
+            <Section title="How to set up your Google Business Profile properly" highlight="Business Profile properly">
               <p>This is usually the quickest place to find gaps. Go through it slowly, one item at a time.</p>
               <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>
@@ -231,7 +231,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="How to choose local keywords">
+            <Section title="How to choose local keywords" highlight="local keywords">
               <p>
                 Start with your customers, not a keyword tool. Write down the questions people ask on
                 the phone, at the counter and on WhatsApp. Those are often the words they type into
@@ -253,7 +253,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="What your website needs">
+            <Section title="What your website needs" highlight="website needs">
               <p>
                 Even a strong profile can lose an enquiry if the website disappoints. Check these
                 basics on your own phone.
@@ -272,7 +272,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="Reviews, listings and local links">
+            <Section title="Reviews, listings and local links" highlight="local links">
               <p>
                 Reviews build trust. Ask soon after the work is done, while the experience is fresh,
                 and ask everyone rather than only the customers you expect to be pleased. Do not
@@ -289,7 +289,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="Local examples worth thinking about">
+            <Section title="Local examples worth thinking about" highlight="worth thinking about">
               <p>These are illustrations of how search needs differ, not client case studies.</p>
               <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
                 <table className="w-full border-collapse text-left text-sm sm:text-base">
@@ -326,7 +326,7 @@ export default function SeoCompanyDehradunPage() {
               </div>
             </Section>
 
-            <Section title="How to measure whether SEO is working">
+            <Section title="How to measure whether SEO is working" highlight="SEO is working">
               <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
                 <table className="w-full border-collapse text-left text-sm sm:text-base">
                   <thead>
@@ -372,7 +372,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="Local agency or remote agency?">
+            <Section title="Local agency or remote agency?" highlight="remote agency?">
               <p>
                 Either can do good work. A local team can meet you, visit your premises and
                 understand the areas your customers come from. Still, an office nearby is not proof
@@ -393,7 +393,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="Common mistakes that hold local businesses back">
+            <Section title="Common mistakes that hold local businesses back" highlight="hold local businesses back">
               <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
                 <li>
                   <strong>Chasing one keyword.</strong> Customers search in many ways, so a single
@@ -418,7 +418,7 @@ export default function SeoCompanyDehradunPage() {
               </ul>
             </Section>
 
-            <Section title="What a realistic first 90 days looks like">
+            <Section title="What a realistic first 90 days looks like" highlight="first 90 days looks like">
               <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
                 <table className="w-full border-collapse text-left text-sm sm:text-base">
                   <thead>
@@ -453,7 +453,7 @@ export default function SeoCompanyDehradunPage() {
               </p>
             </Section>
 
-            <Section title="How RankMantra works">
+            <Section title="How RankMantra works" highlight="RankMantra works">
               <p>
                 RankMantra is a digital marketing agency on Shimla Bypass Road, Dehradun, working
                 since 2015. We begin with a free audit, map searches to pages, fix technical

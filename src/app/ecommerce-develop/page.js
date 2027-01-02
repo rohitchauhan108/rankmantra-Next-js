@@ -76,7 +76,7 @@ const EcommerceDevelopPage = () => {
       <section className="py-24 px-6 lg:px-20 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12">
-            Services we provide
+            Services <span className="text-red-600">we provide</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {[
@@ -128,7 +128,7 @@ const EcommerceDevelopPage = () => {
             ))}
           </div>
           <h2 className="text-3xl md:text-5xl font-bold text-gray-800 mb-8 leading-tight">
-            100+ Ecommerce are Done by using the web Development Technologies
+            100+ Ecommerce are Done by using the <span className="text-red-600">web Development Technologies</span>
           </h2>
           <a href="/contact-us">
             <button className="bg-red-600 text-white font-bold py-3 px-8 rounded transition-all hover:bg-gray-900">
@@ -153,7 +153,7 @@ const EcommerceDevelopPage = () => {
           </div>
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-6 uppercase tracking-tight">
-              How Our Web Application Services Transform Your Business
+              How Our Web Application Services <span className="text-red-600">Transform Your Business</span>
             </h2>
             <div className="space-y-6 text-gray-500 text-base md:text-lg leading-relaxed font-normal">
               <p>
@@ -185,7 +185,7 @@ const EcommerceDevelopPage = () => {
         <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-16 md:gap-24">
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-6 uppercase tracking-tight">
-              Responsive Web Design
+              Responsive <span className="text-red-600">Web Design</span>
             </h2>
             <div className="space-y-6 text-gray-500 text-base md:text-lg leading-relaxed font-normal">
               <p>
@@ -242,7 +242,7 @@ const EcommerceDevelopPage = () => {
          
         >
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-12 !pb-8 uppercase tracking-tight">
-            3-STEPS TO MAKE YOUR BUSINESS AN ONLINE POWERHOUSE
+            3-STEPS TO MAKE YOUR BUSINESS <span className="text-red-500">AN ONLINE POWERHOUSE</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -304,7 +304,7 @@ const EcommerceDevelopPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-24">
             <h2 className="text-4xl md:text-6xl font-semibold text-gray-900 mb-6 uppercase tracking-tight">
-              Contact
+              Contact <span className="text-red-600">Us</span>
             </h2>
             <p className="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed font-medium italic">
               Have questions or need assistance? Our team is ready to support

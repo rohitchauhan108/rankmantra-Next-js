@@ -3,7 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
-import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, PrimaryButton } from '@/components/blog/BlogUi'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, PrimaryButton, TwoTone } from '@/components/blog/BlogUi'
 import { StructuredData } from '@/components/ui/StructuredData'
 
 export const metadata = {
@@ -121,9 +121,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               className="mb-10 aspect-[875/492] w-full rounded-3xl object-cover shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
             />
             <Eyebrow>Digital Marketing</Eyebrow>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">
-              {articleTitle}
-            </h1>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]"><TwoTone text={articleTitle} highlight="How to Choose the Right One in 2027" /></h1>
             <p className="mt-6 text-sm text-zinc-500">By the RankMantra Team · 21 December 2026 · 5 min read</p>
 
             <div className="mt-10 rounded-2xl border border-red-100 bg-red-50/60 p-5 text-base leading-7 text-zinc-700 sm:p-6 sm:text-lg sm:leading-8">
@@ -141,7 +139,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               </p>
             </div>
 
-            <Section title="What does a digital marketing agency in Dubai do?">
+            <Section title="What does a digital marketing agency in Dubai do?" highlight="agency in Dubai do?">
               <p>
                 It brings the right people to your business online and turns more of them into enquiries or
                 sales. The work usually covers these areas:
@@ -176,7 +174,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               </p>
             </Section>
 
-            <Section title="Why does marketing in Dubai need its own plan?">
+            <Section title="Why does marketing in Dubai need its own plan?" highlight="need its own plan?">
               <p>
                 <strong className="text-zinc-900">Language.</strong> English reaches a wide audience, but Arabic
                 matters for many buyers. Arabic pages should be written by someone who knows the language, not
@@ -197,7 +195,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               </p>
             </Section>
 
-            <Section title="How does the digital marketing process turn a search into a customer?">
+            <Section title="How does the digital marketing process turn a search into a customer?" highlight="a search into a customer?">
               <p>
                 It moves a buyer through five steps. Each one needs its own work, and a weak step can waste the
                 effort spent on the others.
@@ -222,7 +220,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               </p>
             </Section>
 
-            <Section title="How do you choose the right agency?">
+            <Section title="How do you choose the right agency?" highlight="the right agency?">
               <ol className="list-decimal space-y-4 pl-6 marker:font-bold marker:text-red-600">
                 <li><strong className="text-zinc-900">Ask to see relevant work.</strong> Look for results from businesses like yours, and ask what the agency actually did to get them.</li>
                 <li><strong className="text-zinc-900">Check how success is measured.</strong> Calls, form fills, sales and cost per lead tell you more than likes or impressions.</li>
@@ -233,7 +231,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               </ol>
             </Section>
 
-            <Section title="What does a sensible first six months look like?">
+            <Section title="What does a sensible first six months look like?" highlight="first six months look like?">
               <div className="overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-[0_14px_40px_-18px_rgba(220,38,38,0.28),0_2px_8px_-2px_rgba(24,24,27,0.06)]">
                 <table className="w-full border-collapse text-left text-sm sm:text-base">
                   <thead>
@@ -260,7 +258,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
               </p>
             </Section>
 
-            <Section title="How does RankMantra help Dubai businesses?">
+            <Section title="How does RankMantra help Dubai businesses?" highlight="help Dubai businesses?">
               <p>
                 RankMantra is a digital marketing agency founded in 2015 and based in Dehradun, India. We work
                 remotely with clients in India, the UK, the US and the UAE. We are not a Dubai-office agency, and
@@ -288,7 +286,7 @@ export default function DigitalMarketingAgencyDubaiPage() {
 
             <BlogFaqs faqs={faqs} />
 
-            <Section title="Talk to us about your goals">
+            <Section title="Talk to us about your goals" highlight="your goals">
               <p>
                 Tell us what you sell, who you want to reach and what has not worked so far. We will suggest where
                 to start.

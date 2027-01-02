@@ -6,6 +6,17 @@ import { ArrowRight, MessageCircle } from 'lucide-react'
 const whatsappUrl =
   'https://wa.me/918979249912?text=Hi%20RankMantra%2C%20I%27d%20like%20a%20free%20SEO%20audit.'
 
+/* Two-colour heading text, as on /social-media/: the closing words in red. */
+export function TwoTone({ text, highlight }) {
+  if (!highlight || !text.endsWith(highlight)) return text
+  return (
+    <>
+      {text.slice(0, -highlight.length)}
+      <span className="text-red-600">{highlight}</span>
+    </>
+  )
+}
+
 export function Eyebrow({ children, align = 'left', className = '' }) {
   return (
     <p
@@ -42,10 +53,12 @@ export function BackLink() {
   )
 }
 
-export function ArticleSection({ title, children }) {
+export function ArticleSection({ title, highlight, children }) {
   return (
     <section className="mt-14">
-      <h2 className="text-2xl font-bold leading-tight !text-zinc-900 sm:text-[34px]">{title}</h2>
+      <h2 className="text-2xl font-bold leading-tight !text-zinc-900 sm:text-[34px]">
+        <TwoTone text={title} highlight={highlight} />
+      </h2>
       <div className="mt-5 space-y-5 text-base leading-7 text-zinc-700 sm:text-lg sm:leading-8">
         {children}
       </div>
@@ -76,7 +89,7 @@ export function BlogCta() {
       </svg>
       <p className="text-sm text-white/90">Let&apos;s Grow Together</p>
       <h2 className="mt-2 text-2xl font-bold leading-tight text-white sm:text-[32px]">
-        Want to know where your website stands?
+        Want to know where <span className="text-red-500">your website stands?</span>
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-sm text-white/80">
         Get a free SEO audit from RankMantra and a clear list of what to fix first.

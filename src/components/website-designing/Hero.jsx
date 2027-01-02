@@ -27,7 +27,7 @@ export default function Hero() {
   return (
     <PinnedHero
       eyebrow="Leading Digital Agency"
-      title="Website Designing"
+      title="Website" highlight="Designing"
       lead="Rank mantra is one of the leading digital agency and you can hire us for create website design, digital marketing and website application development."
       layers={layers}
     />

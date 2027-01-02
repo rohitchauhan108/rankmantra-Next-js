@@ -56,7 +56,7 @@ const SearchPage = () => {
       <section className="py-24 px-6 lg:px-20 bg-white border-b border-gray-50">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-8 uppercase tracking-tight">
-            Super Visibility in Rankings
+            Super Visibility <span className="text-red-600">in Rankings</span>
           </h2>
 
           <div className="space-y-8 text-gray-500 text-base md:text-lg max-w-3xl mx-auto leading-relaxed font-normal">
@@ -88,7 +88,7 @@ const SearchPage = () => {
           </div>
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-6 uppercase tracking-tight">
-              Rank on the 1st Page of SERPs
+              Rank on the <span className="text-red-600">1st Page of SERPs</span>
             </h2>
             <div className="space-y-6 text-gray-500 text-base md:text-lg leading-relaxed font-normal">
               <p>
@@ -122,7 +122,7 @@ const SearchPage = () => {
         <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-16 md:gap-24">
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-6 uppercase tracking-tight">
-              Improve the Performance of Your Web Pages
+              Improve the Performance of <span className="text-red-600">Your Web Pages</span>
             </h2>
             <div className="space-y-6 text-gray-500 text-base md:text-lg leading-relaxed font-normal">
               <p>
@@ -176,7 +176,7 @@ const SearchPage = () => {
           </div>
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-6 uppercase tracking-tight">
-              Track Your Keywords
+              Track <span className="text-red-600">Your Keywords</span>
             </h2>
             <div className="space-y-6 text-gray-500 text-base md:text-lg leading-relaxed font-normal">
               <p>
@@ -207,7 +207,7 @@ const SearchPage = () => {
         <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-16 md:gap-24">
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-semibold text-[#7A6960] mb-6 uppercase tracking-tight">
-              Importance of APIs
+              Importance <span className="text-red-600">of APIs</span>
             </h2>
             <div className="space-y-6 text-gray-500 text-base md:text-lg leading-relaxed font-normal">
               <p>
@@ -261,7 +261,7 @@ const SearchPage = () => {
          
         >
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-12 !pb-8 uppercase tracking-tight">
-            3-STEPS TO MAKE YOUR BUSINESS AN ONLINE POWERHOUSE
+            3-STEPS TO MAKE YOUR BUSINESS <span className="text-red-500">AN ONLINE POWERHOUSE</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -323,7 +323,7 @@ const SearchPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-24">
             <h2 className="text-4xl md:text-6xl font-semibold text-gray-900 mb-6 uppercase tracking-tight">
-              Contact
+              Contact <span className="text-red-600">Us</span>
             </h2>
             <p className="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed font-medium italic">
               Have questions or need assistance? Our team is ready to support

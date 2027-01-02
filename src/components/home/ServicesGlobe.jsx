@@ -249,7 +249,7 @@ export default function ServicesGlobe() {
             What We Offer
           </p>
           <h2 className="mt-4 max-w-md text-3xl font-bold leading-tight text-zinc-900 sm:text-[40px]">
-            Digital marketing for businesses worldwide
+            Digital marketing for <span className="text-red-600">businesses worldwide</span>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
             From SEO and paid ads to websites, online stores and hosting, one

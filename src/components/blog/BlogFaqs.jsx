@@ -1,11 +1,14 @@
 import { Plus } from 'lucide-react'
+import { TwoTone } from '@/components/blog/BlogUi'
 
 /* FAQ list styled like the Dubai packages accordion, built on <details>
    so it needs no client JavaScript. */
 export default function BlogFaqs({ faqs, title = 'Frequently Asked Questions' }) {
   return (
     <section className="mt-14">
-      <h2 className="mb-6 text-2xl font-bold leading-tight !text-zinc-900 sm:text-[34px]">{title}</h2>
+      <h2 className="mb-6 text-2xl font-bold leading-tight !text-zinc-900 sm:text-[34px]">
+        <TwoTone text={title} highlight={title.split(' ').pop()} />
+      </h2>
       <div className="space-y-3.5">
         {faqs.map(({ question, answer }, index) => (
           <details

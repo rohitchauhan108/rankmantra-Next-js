@@ -220,7 +220,7 @@ export default function WebDevPortfolio() {
         <section id="work" className="scroll-mt-24 px-5 pb-24 pt-20 sm:px-8">
           <div className="mx-auto max-w-7xl">
             <SectionHeading
-              title="Every site we've launched"
+              title="Every site" highlight="we've launched"
               lead="Hotels, shops, schools, clinics and more. Open any project to see the live website."
             />
             <div className="mt-14">

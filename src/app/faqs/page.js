@@ -22,7 +22,7 @@ export default function FaqsPage() {
               Knowledge centre
             </p>
             <h1 className="secondary-font text-4xl md:text-5xl font-semibold tracking-tight text-[#7A6960]">
-              Frequently Asked Questions
+              Frequently Asked <span className="text-red-600">Questions</span>
             </h1>
             <p className="mt-5 text-base md:text-lg leading-8 text-[#7A6960]/80">
               Answers to the questions we hear most often about SEO, advertising,

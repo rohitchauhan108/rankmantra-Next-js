@@ -41,7 +41,8 @@ const marketData = {
     locale: 'en-GB',
     title: 'SEO Services UK | Affordable SEO Agency | RankMantra',
     description: 'RankMantra delivers technical, local and e-commerce SEO for UK businesses, with clear monthly reporting. Book your free SEO audit today.',
-    heading: 'SEO Services for UK Businesses: More Enquiries, Not Just More Traffic',
+    heading: 'SEO Services for UK Businesses:',
+    headingHighlight: 'More Enquiries, Not Just More Traffic',
     intro: 'Search engine optimisation for UK small businesses, online shops and service firms. We plan around how people in Britain actually search, fix what is holding your site back, and report on enquiries and revenue in plain English every month.',
     why: [
       'Strategy before spend. We agree the keywords, pages and goals that matter before any budget is committed.',
@@ -78,7 +79,8 @@ const marketData = {
     locale: 'en-US',
     title: 'SEO Company USA | Affordable SEO Services | RankMantra',
     description: 'RankMantra helps US businesses rank higher on Google with technical, local and ecommerce SEO and transparent reporting. Get your free SEO audit.',
-    heading: 'SEO Company for US Businesses: Rank Higher on Google and Turn Searches Into Customers',
+    heading: 'SEO Company for US Businesses:',
+    headingHighlight: 'Rank Higher on Google and Turn Searches Into Customers',
     intro: 'Search engine optimization for US small and mid-sized businesses, online stores and local service providers. A clear strategy, transparent monthly reporting and a team that keeps your SEO moving while your day is over.',
     why: [
       'Plan first, spend second. We map the keywords and pages that can realistically win before you commit budget.',
@@ -111,7 +113,8 @@ const marketData = {
     locale: 'en-AE',
     title: 'SEO Services Dubai & UAE | SEO Agency | RankMantra',
     description: 'RankMantra provides SEO services for businesses in Dubai, Abu Dhabi and across the UAE, in English with Arabic search research. Free SEO audit.',
-    heading: 'SEO Company in Dubai & UAE: Get Found by Customers Searching in English and Arabic',
+    heading: 'SEO Company in Dubai & UAE:',
+    headingHighlight: 'Get Found by Customers Searching in English and Arabic',
     intro: 'Search engine optimisation for businesses in Dubai, Abu Dhabi, Sharjah and across the UAE, from real estate and hospitality to clinics and online stores. A clear plan, honest reporting and fast answers when you need them.',
     why: [
       'A near-identical working day. Dubai is 1.5 hours behind Dehradun, so calls and approvals happen within the same business day.',
@@ -187,7 +190,7 @@ export function SeoLocationPage({ market }) {
                 </div>
 
                 <h1 className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-zinc-900 md:text-5xl lg:text-[52px]">
-                  {data.heading}
+                  {data.heading} <span className="text-red-600">{data.headingHighlight}</span>
                 </h1>
 
                 <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
@@ -262,7 +265,7 @@ export function SeoLocationPage({ market }) {
                     Our SEO Services
                   </p>
                   <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
-                    SEO services for the {data.shortName} market
+                    SEO services for <span className="text-red-600">the {data.shortName} market</span>
                   </h2>
 
                   <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -327,7 +330,7 @@ export function SeoLocationPage({ market }) {
                 <span className="inline-block h-px w-6 bg-red-600" />
               </p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
-                SEO packages and pricing
+                SEO packages <span className="text-red-600">and pricing</span>
               </h2>
 
               <div className="mt-10 rounded-3xl border border-zinc-200 bg-white p-8 text-left shadow-sm sm:p-10">
@@ -368,7 +371,7 @@ export function SeoLocationPage({ market }) {
                       Why Choose RankMantra?
                     </p>
                     <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white md:text-4xl">
-                      Why {data.shortName} businesses choose RankMantra
+                      Why {data.shortName} businesses <span className="text-red-500">choose RankMantra</span>
                     </h2>
 
                     <div className="mt-8 space-y-4">
@@ -413,7 +416,7 @@ export function SeoLocationPage({ market }) {
                 <span className="inline-block h-px w-6 bg-red-600" />
               </p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
-                How our {data.shortName} SEO process works
+                How our {data.shortName} <span className="text-red-600">SEO process works</span>
               </h2>
               <p className="mt-6 text-lg leading-8 text-zinc-600">{data.process}</p>
               <p className="mt-4 leading-7 text-zinc-500">
@@ -457,7 +460,7 @@ export function SeoLocationPage({ market }) {
             <div className="mx-auto max-w-7xl">
               <div className="text-center">
                 <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">
-                  {data.shortName} SEO FAQs
+                  {data.shortName} <span className="text-red-600">SEO FAQs</span>
                 </h2>
               </div>
 
@@ -496,7 +499,7 @@ export function SeoLocationPage({ market }) {
             <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-red-600/20 blur-3xl" />
             <div className="relative z-10 mx-auto max-w-3xl">
               <h2 className="text-3xl font-extrabold md:text-4xl">
-                Ready to improve your search visibility?
+                Ready to improve <span className="text-red-500">your search visibility?</span>
               </h2>
               <p className="mx-auto mt-4 max-w-2xl leading-7 text-zinc-300">
                 Tell us about your website and goals. We will send a clear report on what to fix first.

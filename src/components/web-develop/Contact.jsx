@@ -37,7 +37,7 @@ export default function Contact() {
     <section id="contact" className="scroll-mt-16 bg-white px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
-          <Heading title="Contact">
+          <Heading title="Contact" highlight="us">
             Have questions or need assistance? Our team is ready to support you. Reach out to us today and let&apos;s discuss
             how we can boost your online presence.
           </Heading>

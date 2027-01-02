@@ -136,7 +136,7 @@ export function SectionHeading({
           dark ? "text-white" : "text-gray-900"
         }`}
       >
-        {title} {highlight && <span className="text-red-600">{highlight}</span>}
+        {title} {highlight && <span className={dark ? "text-red-500" : "text-red-600"}>{highlight}</span>}
       </h2>
       {lead && (
         <p

@@ -88,7 +88,7 @@ export default function Hero() {
   return (
     <PinnedHero
       eyebrow="Expert WP Solutions"
-      title="WordPress Development"
+      title="WordPress" highlight="Development"
       lead="Building high-performance, secure, and scalable digital experiences powered by the world's most popular CMS."
       layers={layers}
     />

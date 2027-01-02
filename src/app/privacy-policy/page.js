@@ -37,7 +37,7 @@ const PrivacyPolicy = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Information We Collect
+                Information <span className="text-red-600">We Collect</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 We collect personal information you provide directly, such as name, email, phone number, and business details when you contact us, request a quote, or subscribe to newsletters. We also collect usage data like pages visited, time spent, and device information to improve performance and user experience.
@@ -46,7 +46,7 @@ const PrivacyPolicy = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                How We Use Your Information
+                How We Use <span className="text-red-600">Your Information</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 We use data to provide and improve services, respond to inquiries, personalize content, send updates with your consent, and analyze performance. We do not sell your data.
@@ -55,7 +55,7 @@ const PrivacyPolicy = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Data Sharing
+                Data <span className="text-red-600">Sharing</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 We may share data with trusted partners for service delivery under strict confidentiality agreements. We comply with legal obligations when required.
@@ -64,7 +64,7 @@ const PrivacyPolicy = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Data Security
+                Data <span className="text-red-600">Security</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 We implement industry-standard security measures to protect your data. However, no method is 100% secure, and we cannot guarantee complete security.
@@ -73,7 +73,7 @@ const PrivacyPolicy = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Your Rights
+                Your <span className="text-red-600">Rights</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 You have the right to access, update, or delete your personal information. To exercise these rights, please contact us at info@rankmantra.com.
@@ -82,7 +82,7 @@ const PrivacyPolicy = () => {
 
             <div>
               <h2 className="text-2xl font-semibold text-[#7a6960]">
-                Contact Us
+                Contact <span className="text-red-600">Us</span>
               </h2>
               <p className="text-gray-600 mt-3 leading-relaxed">
                 If you have questions about this privacy policy, please contact us at info@rankmantra.com or +91 8979249912.

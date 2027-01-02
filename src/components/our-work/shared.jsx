@@ -145,7 +145,7 @@ export function PortfolioHero({ title, highlight, lead, stats = [], visual, curr
             className="text-[2.6rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.25rem]"
             style={{ fontWeight: 700, letterSpacing: "-0.02em", textShadow: EXTRUDE }}
           >
-            {title} {highlight}
+            {title} <span className="text-red-500">{highlight}</span>
           </motion.h1>
           </div>
           <div>
@@ -229,7 +229,7 @@ export function PortfolioHeading({ title, highlight, lead, align = "center", dar
         className={`text-3xl leading-[1.08] sm:text-4xl lg:text-5xl ${dark ? "text-white" : "text-gray-900"}`}
         style={{ fontWeight: 700, letterSpacing: "-0.02em" }}
       >
-        {title} {highlight}
+        {title} {highlight && <span className={dark ? "text-red-500" : "text-red-600"}>{highlight}</span>}
       </h2>
       {lead && (
         <p className={`mt-5 text-base leading-relaxed md:text-lg ${dark ? "text-white/65" : "text-gray-600"} ${centered ? "mx-auto max-w-2xl" : ""}`}>

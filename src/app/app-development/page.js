@@ -46,7 +46,7 @@ export default function AppDevelopmentPage() {
 
       <section className="w-full py-16 lg:px-10 overflow-hidden pt-20">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-[#7A6960] mb-8 uppercase tracking-tight">App Development Services:</h2>
+          <h2 className="text-4xl font-bold text-[#7A6960] mb-8 uppercase tracking-tight">App Development <span className="text-red-600">Services:</span></h2>
           <div className="text-gray-600 space-y-4">
             <ul className="list-disc list-inside space-y-2 text-lg font-medium italic">
               <li>iPhone/iOS app development</li>

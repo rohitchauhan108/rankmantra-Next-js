@@ -265,7 +265,7 @@ export default function SocialPortfolio() {
             <Reveal>
               <div className="h-full rounded-[32px] border border-[#eadfd9] bg-white p-8 shadow-[0_8px_0_#eadfd9] sm:p-10">
                                 <h2 className="text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
-                  We manage and optimise the platforms your customers use.
+                  We manage and optimise <span className="text-red-600">the platforms your customers use.</span>
                 </h2>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {PLATFORMS.map(({ Icon, name, cls }) => (

@@ -238,7 +238,7 @@ const OnlineReputationPage = () => {
          
         >
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-12 !pb-8 uppercase tracking-tight">
-            3-STEPS TO MAKE YOUR BUSINESS AN ONLINE POWERHOUSE
+            3-STEPS TO MAKE YOUR BUSINESS <span className="text-red-500">AN ONLINE POWERHOUSE</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -298,7 +298,7 @@ const OnlineReputationPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-24">
             <h2 className="text-4xl md:text-6xl font-semibold text-gray-900 mb-6 uppercase tracking-tight">
-              Contact
+              Contact <span className="text-red-600">Us</span>
             </h2>
             <p className="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed font-medium italic">
               Have questions or need assistance? Our team is ready to support

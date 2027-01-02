@@ -59,7 +59,7 @@ export function Leadership() {
         <SectionHeading
           dark
           eyebrow="Our Team"
-          title="Meet our leadership"
+          title="Meet our" highlight="leadership"
           lead="The people behind RankMantra, guiding the strategy and growth of every client since 2015."
         />
 
@@ -138,7 +138,7 @@ export function WhyUs() {
               />
             </div>
             <div className="relative px-5 pb-6 pt-9 sm:px-8 sm:pb-8 [&_span]:text-white [&_span>span]:bg-white">
-              <SectionHeading dark align="left" eyebrow="Why Us" title="Why businesses choose RankMantra" />
+              <SectionHeading dark align="left" eyebrow="Why Us" title="Why businesses" highlight="choose RankMantra" />
             </div>
           </div>
         </Reveal>

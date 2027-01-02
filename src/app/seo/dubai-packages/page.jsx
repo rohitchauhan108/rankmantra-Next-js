@@ -507,7 +507,7 @@ function DubaiPackagesPage() {
                 Free · No obligation
               </p>
               <h2 className="mt-3 text-2xl font-bold leading-tight !text-zinc-900">
-                Get Your Free SEO Audit
+                Get Your <span className="text-red-600">Free SEO Audit</span>
               </h2>
               <p className="mt-1.5 text-sm text-zinc-600">
                 Find out what&apos;s stopping your website from ranking in Dubai.
@@ -541,7 +541,7 @@ function DubaiPackagesPage() {
             <div>
               <Eyebrow align="left">Our SEO Services</Eyebrow>
               <h2 className="mt-4 max-w-xl text-3xl font-bold leading-tight !text-zinc-900 sm:text-[40px]">
-                Everything it takes to rank first in Dubai
+                Everything it takes to <span className="text-red-600">rank first in Dubai</span>
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
                 From on-page optimization to local SEO, we handle every part of
@@ -579,7 +579,7 @@ function DubaiPackagesPage() {
           <div className="mx-auto max-w-5xl">
             <Eyebrow>SEO Packages &amp; Pricing</Eyebrow>
             <h2 className="mt-4 text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[38px]">
-              Choose the right SEO package
+              Choose the right <span className="text-red-600">SEO package</span>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-zinc-600 sm:text-base">
               Simple, transparent pricing for startups, local businesses and
@@ -672,7 +672,7 @@ function DubaiPackagesPage() {
                 <span aria-hidden="true" className="h-px w-6 bg-red-600" />
               </p>
               <h2 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-[38px]">
-                Drive Real Growth with Our SEO Expertise
+                Drive Real Growth with <span className="text-red-500">Our SEO Expertise</span>
               </h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-white/85 sm:text-base">
                 Since 2015 we&apos;ve combined strategy, creativity and
@@ -705,7 +705,7 @@ function DubaiPackagesPage() {
           <div className="mx-auto max-w-6xl">
             <Eyebrow>Our Process</Eyebrow>
             <h2 className="mt-4 text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[38px]">
-              How we get you ranking
+              How we <span className="text-red-600">get you ranking</span>
             </h2>
             <p className="mt-3 text-center text-sm text-zinc-600 sm:text-base">
               Three steps, with a clear report every month.
@@ -783,7 +783,7 @@ function DubaiPackagesPage() {
           <div className="mx-auto max-w-7xl">
             <Eyebrow>What Our Clients Say</Eyebrow>
             <h2 className="mt-4 text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[38px]">
-              Trusted by Businesses Worldwide
+              Trusted by <span className="text-red-600">Businesses Worldwide</span>
             </h2>
             <p className="mt-3 text-center text-sm text-zinc-600 sm:text-base">
               Verified reviews from our clients on Google.
@@ -803,7 +803,7 @@ function DubaiPackagesPage() {
         <section className="px-5 pb-16 sm:px-8 lg:pb-20">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-center text-3xl font-bold leading-tight !text-zinc-900 sm:text-[34px]">
-              Frequently Asked Questions
+              Frequently Asked <span className="text-red-600">Questions</span>
             </h2>
             <p className="mt-2 text-center text-sm text-zinc-600 sm:text-base">
               Find answers to common questions about our SEO packages.
@@ -869,7 +869,7 @@ function DubaiPackagesPage() {
           </svg>
           <p className="text-sm text-white/90">Let&apos;s Grow Together</p>
           <h2 className="mt-2 text-2xl font-bold leading-tight text-white sm:text-[32px]">
-            Get Expert SEO Services in Dubai Today!
+            Get Expert SEO Services <span className="text-red-500">in Dubai Today!</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-white/80">
             Get the Starter package for{" "}

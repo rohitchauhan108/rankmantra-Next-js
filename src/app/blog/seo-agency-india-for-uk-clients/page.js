@@ -3,7 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
-import { ArticleSection as Section, BackLink, BlogCta, Eyebrow } from '@/components/blog/BlogUi'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, TwoTone } from '@/components/blog/BlogUi'
 
 export const metadata = {
   title: 'SEO Agency India for UK Clients: Choosing the Right Partner',
@@ -27,7 +27,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
           />
           <Eyebrow>International SEO</Eyebrow>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">SEO Agency India for UK Clients: How to Choose the Right Partner</h1>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]"><TwoTone text="SEO Agency India for UK Clients: How to Choose the Right Partner" highlight="How to Choose the Right Partner" /></h1>
           <p className="mt-6 text-sm text-zinc-500">By RankMantra SEO Team · 16 November 2026</p>
 
           <div className="mt-10 space-y-5 text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
@@ -35,7 +35,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             <p>But “cheaper” only helps if the results are real. This guide explains why UK businesses outsource SEO to India, what a good partner should deliver, and the questions to ask before you sign anything.</p>
           </div>
 
-          <Section title="Why UK Businesses Are Choosing Indian SEO Agencies">
+          <Section title="Why UK Businesses Are Choosing Indian SEO Agencies" highlight="Choosing Indian SEO Agencies">
             <ol className="list-decimal space-y-4 pl-6 marker:font-bold marker:text-red-600">
               <li><strong>Better value for your budget.</strong> Lower operating costs mean the same monthly spend can fund more content, more link-building outreach and more technical work. Instead of paying for a city-centre office, you pay for output.</li>
               <li><strong>Large, specialised talent pools.</strong> India has a deep bench of technical SEOs, content writers, developers and analysts. A good agency combines these into one team, so your site&apos;s audit, content and fixes aren&apos;t scattered across freelancers.</li>
@@ -44,7 +44,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             </ol>
           </Section>
 
-          <Section title="What UK Clients Should Expect From an SEO Agency in India">
+          <Section title="What UK Clients Should Expect From an SEO Agency in India" highlight="an SEO Agency in India">
             <p>Not every provider understands the UK market. A genuine partner should show it in how they work.</p>
             <div><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">UK-specific keyword and SERP research</h3><p className="mt-2">Search behaviour differs between countries. Your agency should research how UK users actually search: spelling (optimisation, not optimization), terminology (solicitor vs lawyer, trainers vs sneakers), and local intent such as “near me” or “in Leeds”. They should track rankings on Google.co.uk, not just Google.com.</p></div>
             <div><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">Local SEO for UK cities and regions</h3><p className="mt-2">If you serve customers in specific areas, ask how they handle Google Business Profile optimisation, local citations on UK directories, and location pages that read naturally for each city rather than copy-and-paste templates.</p></div>
@@ -54,7 +54,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             <div><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">Clear, regular reporting</h3><p className="mt-2">You should receive plain-English reports showing what was done, what moved and what&apos;s planned next, covering rankings, organic traffic, leads and conversions, not just vanity metrics.</p></div>
           </Section>
 
-          <Section title="Red Flags When Hiring an SEO Agency From India">
+          <Section title="Red Flags When Hiring an SEO Agency From India" highlight="an SEO Agency From India">
             <p>Outsourcing works best when you screen carefully. Be cautious if an agency:</p>
             <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
               <li>Guarantees #1 rankings. No one controls Google&apos;s results. Treat guarantees as a warning sign.</li>
@@ -65,7 +65,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             </ul>
           </Section>
 
-          <Section title="Questions to Ask Before You Sign">
+          <Section title="Questions to Ask Before You Sign" highlight="Before You Sign">
             <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-red-600">
               <li>Which UK or international clients have you worked with, and can I speak to one?</li>
               <li>How do you research keywords for the UK market specifically?</li>
@@ -77,7 +77,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             </ol>
           </Section>
 
-          <Section title="How RankMantra Supports UK Clients">
+          <Section title="How RankMantra Supports UK Clients" highlight="Supports UK Clients">
             <p><Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/">RankMantra</Link> is a digital marketing agency based in Dehradun that has been helping businesses in India and overseas grow since 2015. For UK businesses, the approach is built around a few principles:</p>
             <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
               <li><strong>Strategy first.</strong> We plan before we spend, so your budget has a clear purpose from day one.</li>
@@ -88,7 +88,7 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             <p>If you want to see how this applies to your market, explore our dedicated <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/uk/seo-services/">SEO services for UK businesses</Link> or review our <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/seo-package/">SEO packages</Link>.</p>
           </Section>
 
-          <Section title="A Typical SEO Process for UK Clients">
+          <Section title="A Typical SEO Process for UK Clients" highlight="for UK Clients">
             <p>Here&apos;s how a well-run engagement usually unfolds:</p>
             <ul className="list-disc space-y-3 pl-6 marker:text-red-600">
               <li><strong>Weeks 1-2: Audit and discovery.</strong> Technical audit, competitor analysis, keyword research for Google.co.uk, and goal setting.</li>
@@ -99,12 +99,12 @@ export default function SeoAgencyIndiaForUkClientsPage() {
             <p>SEO is a compounding channel. Most businesses should plan for several months before judging results, and be wary of anyone promising overnight wins.</p>
           </Section>
 
-          <Section title="Is an Indian SEO Agency Right for Your UK Business?">
+          <Section title="Is an Indian SEO Agency Right for Your UK Business?" highlight="Your UK Business?">
             <p>It&apos;s a strong fit if you want cost-efficient, scalable SEO with a team that communicates clearly and reports transparently. It&apos;s a weaker fit if you need in-person workshops every week or if an agency can&apos;t demonstrate UK market understanding.</p>
             <p>The right question isn&apos;t “Where is the agency based?” but “Does this agency understand my customers, my market and my goals?”</p>
           </Section>
 
-          <Section title="Ready to Grow Your UK Rankings?">
+          <Section title="Ready to Grow Your UK Rankings?" highlight="Your UK Rankings?">
             <p>If you&apos;re comparing options for an SEO agency in India for UK clients, RankMantra offers a free audit so you can see exactly where your site stands before committing to anything.</p>
             <p><Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/contact-us/">Get Your Free SEO Audit</Link> | Email: <a className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="mailto:info@rankmantra.com">info@rankmantra.com</a></p>
           </Section>

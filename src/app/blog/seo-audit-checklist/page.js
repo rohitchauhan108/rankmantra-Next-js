@@ -3,7 +3,7 @@ import Image from 'next/image'
 import NavBar from '@/components/ui/NavBar'
 import Footer from '@/components/ui/Footer'
 import BlogFaqs from '@/components/blog/BlogFaqs'
-import { ArticleSection as Section, BackLink, BlogCta, Eyebrow } from '@/components/blog/BlogUi'
+import { ArticleSection as Section, BackLink, BlogCta, Eyebrow, TwoTone } from '@/components/blog/BlogUi'
 
 export const metadata = {
   title: 'SEO Audit Checklist: 15 Checks for Your Website | RankMantra',
@@ -45,7 +45,7 @@ export default function SeoAuditChecklistPage() {
             className="mb-10 aspect-[1600/840] w-full rounded-3xl object-cover shadow-[0_30px_80px_-40px_rgba(24,24,27,0.45)]"
           />
           <Eyebrow>Technical SEO</Eyebrow>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]">SEO Audit Checklist: 15 Things to Check on Your Website</h1>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight !text-zinc-950 sm:text-5xl lg:text-[52px]"><TwoTone text="SEO Audit Checklist: 15 Things to Check on Your Website" highlight="15 Things to Check on Your Website" /></h1>
           <p className="mt-6 text-sm text-zinc-500">By RankMantra SEO Team · 11 November 2026 · 8 min read</p>
 
           <div className="mt-10 space-y-5 text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
@@ -53,29 +53,29 @@ export default function SeoAuditChecklistPage() {
             <p>An SEO audit finds those problems and puts them in order of importance. This checklist walks through the 15 areas we review first when we audit a website at RankMantra. You can use it to run a basic check yourself before deciding whether you need expert help.</p>
           </div>
 
-          <Section title="How to use this checklist">
+          <Section title="How to use this checklist" highlight="this checklist">
             <p>Work through the list in order. The first sections cover whether Google can find and understand your site. The later ones cover quality, trust and growth. For each item, note whether it is fine, needs work, or is broken, then fix the high-impact items first (see the prioritisation section at the end).</p>
             <p>You will need three free tools: <a className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="https://search.google.com/search-console">Google Search Console</a>, Google PageSpeed Insights, and a crawler such as Screaming Frog (the free version covers up to 500 URLs).</p>
           </Section>
 
-          <Section title="Part 1: Can Google find and index your pages?">
+          <Section title="Part 1: Can Google find and index your pages?" highlight="find and index your pages?">
             {checks.slice(0, 4).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 1}. {title}</h3><p className="mt-2">{text}</p></div>)}
           </Section>
 
-          <Section title="Part 2: Is each page optimised?">
+          <Section title="Part 2: Is each page optimised?" highlight="page optimised?">
             {checks.slice(4, 8).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 5}. {title}</h3><p className="mt-2">{text}</p></div>)}
           </Section>
 
-          <Section title="Part 3: Is the technical experience strong?">
+          <Section title="Part 3: Is the technical experience strong?" highlight="technical experience strong?">
             {checks.slice(8, 12).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 9}. {title}</h3><p className="mt-2">{text}</p></div>)}
           </Section>
 
-          <Section title="Part 4: Is the site trusted and ready to grow?">
+          <Section title="Part 4: Is the site trusted and ready to grow?" highlight="trusted and ready to grow?">
             {checks.slice(12).map(([title, text], index) => <div key={title}><h3 className="text-xl font-bold !text-zinc-900 sm:text-2xl">{index + 13}. {title}</h3><p className="mt-2">{text}</p></div>)}
             <p>If you target several markets, see how we approach this in our <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/uk/seo-services/">SEO services for the UK</Link>, <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/us/seo-services/">US</Link> and <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/uae/seo-services/">Dubai &amp; UAE</Link>.</p>
           </Section>
 
-          <Section title="How to prioritise what you find">
+          <Section title="How to prioritise what you find" highlight="what you find">
             <p>Not every issue deserves the same urgency. Use this order:</p>
             <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-red-600">
               <li>Anything that stops indexing or sends visitors to errors, such as blocked pages, broken redirects and 404s on important URLs.</li>
@@ -87,7 +87,7 @@ export default function SeoAuditChecklistPage() {
             <p>Fix in batches rather than one at a time. If you plan to rename URLs and rewrite pages, do both together so you only redirect once.</p>
           </Section>
 
-          <Section title="When to bring in an expert">
+          <Section title="When to bring in an expert" highlight="an expert">
             <p>You can handle many of these checks yourself. An agency is worth considering when the audit turns up many issues at once, when you need technical changes to your website, or when you want a clear plan with measurable results. If you are comparing quotes, our guide to <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/blog/how-much-does-seo-cost/">how much SEO costs</Link> explains what a fair price should include.</p>
             <p>At RankMantra, we have worked on SEO since 2015, and every audit ends with a prioritised action plan and plain-language reporting so you know what to fix first and why. Learn more about our <Link className="font-semibold text-red-600 underline decoration-red-200 underline-offset-4 transition hover:decoration-red-600" href="/seo/">SEO services</Link>.</p>
           </Section>

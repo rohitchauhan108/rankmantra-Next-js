@@ -18,7 +18,7 @@ export default function PortfolioProjectPage({ params }) {
       <>
         <NavBar />
         <section className="w-full py-16 lg:px-10 overflow-hidden pt-20 text-center">
-          <h1 className="text-4xl font-bold text-[#7A6960] mb-8">Project Not Found</h1>
+          <h1 className="text-4xl font-bold text-[#7A6960] mb-8">Project <span className="text-red-600">Not Found</span></h1>
           <Link href="/" className="text-red-600 hover:underline">Return to Home</Link>
         </section>
         <Footer />
@@ -41,7 +41,7 @@ export default function PortfolioProjectPage({ params }) {
           {/* Project Details */}
           <div className="grid md:grid-cols-3 gap-8">
             <div className="md:col-span-2">
-              <h2 className="text-2xl font-semibold text-[#7A6960] mb-4">Project Overview</h2>
+              <h2 className="text-2xl font-semibold text-[#7A6960] mb-4">Project <span className="text-red-600">Overview</span></h2>
               <p className="text-gray-600 mb-6 text-lg">
                 {project.overview}
               </p>

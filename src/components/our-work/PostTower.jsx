@@ -306,7 +306,7 @@ function Tower({ onOpen, onGrid }) {
 
         <div className="pointer-events-none relative mx-auto flex h-full max-w-7xl flex-col justify-between px-5 pb-6 pt-20 sm:px-8 lg:justify-center lg:gap-10 lg:pb-0">
           <div className="lg:max-w-[19rem] xl:max-w-[25rem]">
-            <h2 className="text-3xl font-extrabold leading-[1.08] text-gray-900 sm:text-4xl lg:text-5xl">Posts we&apos;ve made for our clients</h2>
+            <h2 className="text-3xl font-extrabold leading-[1.08] text-gray-900 sm:text-4xl lg:text-5xl">Posts we&apos;ve made <span className="text-red-600">for our clients</span></h2>
             <p className="primary-font mt-3 text-gray-700 lg:mt-5 lg:text-lg">Scroll to turn the tower. Open any post to see it full size.</p>
           </div>
 
@@ -343,7 +343,7 @@ function Grid({ onOpen, onTower }) {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="text-3xl font-extrabold leading-[1.08] text-gray-900 sm:text-4xl lg:text-5xl">Posts we&apos;ve made for our clients</h2>
+            <h2 className="text-3xl font-extrabold leading-[1.08] text-gray-900 sm:text-4xl lg:text-5xl">Posts we&apos;ve made <span className="text-red-600">for our clients</span></h2>
             <p className="primary-font mt-3 text-gray-700 md:text-lg">Open any post to see it full size.</p>
           </div>
           <button

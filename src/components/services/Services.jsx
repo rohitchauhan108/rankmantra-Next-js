@@ -97,7 +97,7 @@ const Services = () => {
           What We Offer
         </span>
         <h2 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-gray-900">
-          Our Services
+          Our <span className="text-red-600">Services</span>
         </h2>
         <p className="text-gray-600 mt-6 text-base md:text-lg leading-relaxed">
           We offer Digital Marketing Services in Dehradun that empower

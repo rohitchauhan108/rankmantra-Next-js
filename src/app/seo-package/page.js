@@ -104,7 +104,7 @@ const SEOPage = () => {
               Results Driven SEO
             </span>
           </div>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white tracking-tight mb-8 leading-[1.1] drop-shadow-lg">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white tracking-tight mb-8 leading-[1.1]">
             SEO <span className="text-red-600 font-light italic">Packages</span>
           </h1>
           <p className="text-lg md:text-xl text-white max-w-3xl leading-relaxed font-semibold mb-10 mx-auto drop-shadow-lg">

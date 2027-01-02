@@ -396,6 +396,26 @@ body::-webkit-scrollbar-thumb {
   font-style: normal;
 }
 
+/* Main heading on every page: the solid red extrusion from /social-media (EXTRUDE in
+   our-work/shared.jsx). Each step is 1px on large headings and thinner on small ones.
+   --h1-drop is the soft shadow underneath: dark on dark heroes, faint red on light ones. */
+.clean-type h1 {
+  --step: clamp(0.5px, 0.0125em, 1px);
+  --h1-drop: 0 18px 28px rgba(0, 0, 0, 0.55);
+  text-shadow:
+    0 var(--step) 0 #b91c1c,
+    0 calc(var(--step) * 2) 0 #a51a1a,
+    0 calc(var(--step) * 3) 0 #911818,
+    0 calc(var(--step) * 4) 0 #7f1616,
+    0 calc(var(--step) * 5) 0 #6d1414,
+    0 calc(var(--step) * 6) 0 #5b1212,
+    var(--h1-drop);
+}
+
+.clean-type h1:is([class*="text-zinc-9"], [class*="text-gray-9"], [class*="text-[#"], .text-red-600) {
+  --h1-drop: 0 14px 22px rgba(127, 29, 29, 0.2);
+}
+
 /* Loader finale: logo pops in before flying to the header */
 @keyframes logoPop {
   0% {

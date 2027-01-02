@@ -8,6 +8,7 @@ import { SiPaypal, SiShopify, SiVisa } from "react-icons/si";
 import { photo } from "@/components/web-develop/Sections";
 import { Headphones, Sneaker, Watch } from "@/components/ecommerce-develop/Art";
 import { Stage, onQuad, roundedPath } from "@/components/wordpress-development/shapes";
+import motion from "./phones.module.css";
 
 const fill = "absolute inset-0 h-full w-full overflow-visible";
 const green = "text-[#5e8e3e]";
@@ -75,7 +76,7 @@ const ConfirmedScreen = () => (
 
 function Chip({ Icon, title, text, tone, className }) {
   return (
-    <div className={`absolute hidden items-center gap-3.5 whitespace-nowrap rounded-2xl bg-white py-3.5 pl-4 pr-6 text-gray-900 shadow-[0_6px_0_#7f1d1d,0_22px_36px_rgba(0,0,0,0.45)] xl:flex ${className}`}>
+    <div className={`${motion.card} absolute hidden items-center gap-3.5 whitespace-nowrap rounded-2xl bg-white py-3.5 pl-4 pr-6 text-gray-900 shadow-[0_6px_0_#7f1d1d,0_22px_36px_rgba(0,0,0,0.45)] xl:flex ${className}`}>
       <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white ${tone}`}><Icon size={25} /></span>
       <span><b className="block text-[17px] leading-tight">{title}</b><span className="text-[14px] text-gray-500">{text}</span></span>
     </div>
@@ -92,13 +93,13 @@ export function ShopperPhones() {
           <ellipse cx="350" cy="330" rx="400" ry="210" fill="#dc2626" opacity="0.6" filter="url(#shopify-glow)" />
           <circle cx="350" cy="330" r="330" stroke="#ef4444" strokeWidth="2" strokeOpacity="0.55" /><circle cx="350" cy="330" r="430" stroke="#ef4444" strokeWidth="1.5" strokeOpacity="0.25" />
         </svg>
-        <Phone className="left-[-18px] top-[92px] h-[520px] w-[256px] -rotate-[9deg]"><ProductScreen /></Phone>
-        <Phone className="left-[462px] top-[92px] h-[520px] w-[256px] rotate-[9deg]"><ConfirmedScreen /></Phone>
-        <Phone className="left-[206px] top-[8px] h-[590px] w-[288px]"><StoreScreen /></Phone>
+        <Phone className={`${motion.left} left-[-18px] top-[92px] h-[520px] w-[256px] -rotate-[9deg]`}><ProductScreen /></Phone>
+        <Phone className={`${motion.right} left-[462px] top-[92px] h-[520px] w-[256px] rotate-[9deg]`}><ConfirmedScreen /></Phone>
+        <Phone className={`${motion.center} left-[206px] top-[8px] h-[590px] w-[288px]`}><StoreScreen /></Phone>
         <Chip Icon={ShoppingBag} title="New order" text="2 items" tone="bg-red-600" className="left-[-226px] top-[110px] -rotate-3" />
         <Chip Icon={Truck} title="Ready to ship" text="Packed today" tone="bg-gray-900" className="left-[-214px] top-[310px] rotate-2" />
         <Chip Icon={CreditCard} title="Payment received" text="Card" tone="bg-[#5e8e3e]" className="left-[696px] top-[84px] rotate-3" />
-        <span className="absolute left-[780px] top-[270px] hidden h-[124px] w-[124px] -rotate-6 place-items-center rounded-[30px] bg-white shadow-[0_6px_0_#d6d3d1,0_22px_36px_rgba(0,0,0,0.45)] xl:grid"><SiShopify size={78} className={green} /></span>
+        <span className={`${motion.card} absolute left-[780px] top-[270px] hidden h-[124px] w-[124px] -rotate-6 place-items-center rounded-[30px] bg-white shadow-[0_6px_0_#d6d3d1,0_22px_36px_rgba(0,0,0,0.45)] xl:grid`}><SiShopify size={78} className={green} /></span>
       </div>
     </Stage>
   );

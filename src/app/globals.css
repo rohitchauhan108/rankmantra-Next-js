@@ -382,6 +382,20 @@ body::-webkit-scrollbar-thumb {
   color: #6b7280;
 }
 
+/* One type style on every page, as on /social-media: bold is the heaviest weight,
+   regular the lightest, and text is upright. Quotes and drawings keep theirs. */
+.clean-type :is(.font-extrabold, .font-black):not([aria-hidden="true"] *) {
+  font-weight: 700;
+}
+
+.clean-type .font-light:not([aria-hidden="true"] *, h1 *, h2 *) {
+  font-weight: 400;
+}
+
+.clean-type .italic:not(blockquote, [aria-hidden="true"], [aria-hidden="true"] *) {
+  font-style: normal;
+}
+
 /* Loader finale: logo pops in before flying to the header */
 @keyframes logoPop {
   0% {

@@ -5,6 +5,8 @@ import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
 import Hero from "@/components/shopify-development/Hero";
 import { Intro, Services, Steps } from "@/components/shopify-development/Sections";
+import SectionMotion from "@/components/ui/SectionMotion";
+import motion from "@/components/ui/SectionMotion.module.css";
 import { WhyBand } from "@/components/wix-development/Sections";
 import { details } from "@/components/web-develop/Contact";
 import Contact from "@/components/seo/Contact";
@@ -28,7 +30,7 @@ const [phone, email, address] = details;
 
 export default function ShopifyDevelopmentPage() {
   return (
-    <div className="clean-type secondary-font overflow-x-clip bg-white text-zinc-800 selection:bg-red-100 selection:text-red-700">
+    <div className={`${motion.page} clean-type secondary-font overflow-x-clip bg-white text-zinc-800 selection:bg-red-100 selection:text-red-700`}>
       <NavBar />
       <Hero />
       <Intro />
@@ -45,6 +47,7 @@ export default function ShopifyDevelopmentPage() {
         items={[address, phone, email]}
       />
       <Footer />
+      <SectionMotion />
     </div>
   );
 }

@@ -4,15 +4,16 @@
 
 import Image from "next/image";
 import { Stage, onQuad, roundedPath } from "@/components/wordpress-development/shapes";
-import { RMark, ToolTile } from "./Logos";
+import motion from "@/components/ui/SectionMotion.module.css";
+import { RmMark, ToolTile } from "./Logos";
 
 const fill = "absolute inset-0 h-full w-full overflow-visible";
 
 /* A logo being drawn on a tablet, with the design tools floating around it. */
 export function LogoTablet() {
-  const tile = "absolute rounded-[20px] shadow-[0_16px_30px_rgba(0,0,0,0.5)]";
+  const tile = `${motion.side} absolute rounded-[20px] shadow-[0_16px_30px_rgba(0,0,0,0.5)]`;
   return (
-    <Stage width={720} height={480} className="mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]">
+    <Stage width={720} height={480} className={`${motion.center} mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]`}>
       <div aria-hidden="true">
         <svg viewBox="0 0 720 480" fill="none" className={fill}>
           <defs>
@@ -32,8 +33,8 @@ export function LogoTablet() {
               <div className="grid w-10 shrink-0 content-start justify-center gap-[11px] bg-[#333136] pt-3">{Array.from({ length: 14 }, (_, i) => <span key={i} className={`h-2.5 w-3.5 rounded-sm ${i === 2 ? "bg-red-500" : "bg-white/25"}`} />)}</div>
               <div className="min-w-0 flex-1 px-6 pb-7 pt-6">
                 <div className="relative grid h-full place-items-center bg-white">
-                  <svg viewBox="0 0 380 290" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none" stroke="#93c5fd" strokeWidth="1" strokeOpacity="0.7"><path d="M112 0 V290 M268 0 V290 M0 66 H380 M0 224 H380 M190 0 V290 M0 145 H380" /><circle cx="190" cy="145" r="79" /></svg>
-                  <span className="relative h-[160px] w-[154px]"><RMark /></span>
+                  <svg viewBox="0 0 380 290" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none" stroke="#93c5fd" strokeWidth="1" strokeOpacity="0.7"><path d="M73 0 V290 M307 0 V290 M0 98 H380 M0 192 H380 M190 0 V290 M0 145 H380" /><circle cx="190" cy="145" r="79" /></svg>
+                  <span className="relative h-[86px] w-[223px]"><RmMark /></span>
                 </div>
               </div>
               <div className="w-[118px] shrink-0 space-y-3 bg-[#333136] p-3">
@@ -47,13 +48,13 @@ export function LogoTablet() {
 
         {/* Stylus */}
         <svg viewBox="0 0 720 480" fill="none" className={fill}>
-          <path d="M452 236 L474 218 L480 232Z" fill="#57534e" /><path d="M474 218 L700 122 Q712 120 714 130 L480 232Z" fill="#f5f5f4" /><path d="M478 229 L712 127 L714 131 L480 233Z" fill="#a8a29e" />
+          <g className={motion.pop}><path d="M452 236 L474 218 L480 232Z" fill="#57534e" /><path d="M474 218 L700 122 Q712 120 714 130 L480 232Z" fill="#f5f5f4" /><path d="M478 229 L712 127 L714 131 L480 233Z" fill="#a8a29e" /></g>
         </svg>
 
-        <ToolTile tool="ai" className={`${tile} left-[150px] top-[20px] h-[92px] w-[92px] -rotate-2 text-[42px]`} />
-        <ToolTile tool="canva" className={`${tile} left-[446px] top-[14px] h-[96px] w-[96px] rotate-2 border-[5px] border-white text-[40px]`} />
-        <ToolTile tool="canva" className={`${tile} left-[466px] top-[306px] h-[92px] w-[92px] text-[42px]`} />
-        <span className={`${tile} left-[592px] top-[344px] flex h-[116px] w-[120px] rotate-3 flex-col items-center justify-center bg-white`}>
+        <ToolTile tool="ai" className={`${tile} [--from:150px_60px] left-[150px] top-[20px] h-[92px] w-[92px] -rotate-2 text-[42px]`} />
+        <ToolTile tool="canva" className={`${tile} [--from:-130px_70px] left-[446px] top-[14px] h-[96px] w-[96px] rotate-2 border-[5px] border-white text-[40px]`} />
+        <ToolTile tool="ps" className={`${tile} [--from:-150px_0] left-[466px] top-[306px] h-[92px] w-[92px] border-2 border-[#31a8ff]/70 text-[42px]`} />
+        <span className={`${tile} [--from:-200px_-40px] left-[592px] top-[344px] flex h-[116px] w-[120px] rotate-3 flex-col items-center justify-center bg-white`}>
           <ToolTile tool="looka" className="h-[56px] w-[90px]" /><b className="text-[22px] leading-none text-[#4c1d95]">Looka</b>
         </span>
       </div>

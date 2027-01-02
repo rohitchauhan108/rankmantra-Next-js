@@ -13,7 +13,7 @@ const Line = ({ flip }) => <span aria-hidden="true" className={`hidden h-[3px] w
 export function Intro() {
   return (
     <section className="bg-white px-5 pb-16 pt-4 sm:px-8 lg:pb-20">
-      <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-8">
+      <div data-motion="intro" className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-8">
         <h2 className={bigHeading}>Build a Powerful <br />E-commerce Store <br />with <span className={red}>Shopify</span></h2>
         <p className="text-base leading-relaxed text-gray-600 lg:border-l-[6px] lg:border-gray-200 lg:py-2 lg:pl-16 lg:text-lg lg:leading-relaxed">
           We specialize in delivering custom Shopify development services tailored to your business goals. From store setup
@@ -55,10 +55,10 @@ const services = [
 
 export function Services() {
   return (
-    <section className="relative overflow-hidden bg-white px-5 pb-24 sm:px-8 lg:pb-32">
+    <section data-motion="services" className="relative overflow-hidden bg-white px-5 pb-24 sm:px-8 lg:pb-32">
       <Grid />
       <div className="relative mx-auto max-w-7xl">
-        <div className="flex items-center justify-center gap-8">
+        <div data-motion="services-title" className="flex items-center justify-center gap-8">
           <Line />
           <h2 className={`text-center ${bigHeading}`}>Our <span className={red}>Shopify</span> Development Services</h2>
           <Line flip />
@@ -67,7 +67,7 @@ export function Services() {
           {services.map(({ scene, title, text, points }, i) => {
             const flip = i % 2 === 1;
             return (
-              <li key={scene} className={`mx-auto grid max-w-[640px] items-center gap-8 lg:max-w-none lg:gap-12 xl:gap-20 ${flip ? "lg:grid-cols-[1fr_auto]" : "lg:grid-cols-[auto_1fr]"}`}>
+              <li key={scene} data-row className={`mx-auto grid max-w-[640px] items-center gap-8 lg:max-w-none lg:gap-12 xl:gap-20 ${flip ? "lg:grid-cols-[1fr_auto]" : "lg:grid-cols-[auto_1fr]"}`}>
                 <div className={flip ? "lg:order-2" : ""}><ServiceArt scene={scene} /></div>
                 <div className={flip ? "lg:pl-4" : ""}>
                   <h3 className="text-3xl font-bold leading-[1.15] text-gray-900 sm:text-4xl lg:text-3xl xl:text-[2.6rem] xl:leading-[1.15]">{title[0]} <br /><span className={red}>{title[1]}</span></h3>
@@ -92,12 +92,12 @@ const steps = [
 export function Steps() {
   return (
     <section className="bg-white px-5 pb-12 pt-6 sm:px-8 lg:pb-14">
-      <div className="flex items-start justify-center gap-9">
+      <div data-motion="steps-title" className="flex items-start justify-center gap-9">
         <span className="pt-7"><Line /></span>
         <h2 className={`text-center ${bigHeading}`}>3-Steps to Make Your Business <br className="hidden sm:block" />an <span className={red}>Online Powerhouse</span></h2>
         <span className="pt-7"><Line flip /></span>
       </div>
-      <ol className="mx-auto mt-16 grid max-w-[78rem] gap-14 md:grid-cols-3 md:gap-12 lg:gap-[76px]">
+      <ol data-motion="steps" className="mx-auto mt-16 grid max-w-[78rem] gap-14 md:grid-cols-3 md:gap-12 lg:gap-[76px]">
         {steps.map(({ title, text, Icon }, i) => (
           <li key={title} className="relative flex flex-col items-center rounded-[28px] border border-[#f3ece8] bg-gradient-to-b from-[#fdf8f7] to-white px-5 pb-8 pt-10 text-center shadow-[0_16px_30px_-10px_rgba(127,29,29,0.18)]">
             <span className="absolute -top-7 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-xl font-bold text-white shadow-[0_4px_0_#7f1d1d]">{i + 1}</span>

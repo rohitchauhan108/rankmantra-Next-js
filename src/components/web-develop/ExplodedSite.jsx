@@ -5,6 +5,7 @@
    0 = the finished site, facing the visitor; 1 = tilted and fully pulled apart. */
 
 import Image from "next/image";
+import opening from "@/components/ui/SectionMotion.module.css";
 import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 const W = 480;
@@ -73,13 +74,16 @@ const LAYERS = [
   },
 ];
 
-function Plane({ layer, offset, spread }) {
+/* On load the back two layers slide out to either side and back. */
+const peeks = ["-110px 26px", "110px -26px"];
+
+function Plane({ layer, offset, spread, peek }) {
   /* 2px apart when closed, so stacked planes never flicker through each other. */
   const z = useTransform(spread, (v) => offset * (2 + (GAP - 2) * v));
   const label = useTransform(spread, [0.75, 0.95], [0, 1]);
   return (
     <motion.div style={{ z, transformStyle: "preserve-3d" }} className="absolute inset-0">
-      <div className={`absolute inset-0 overflow-hidden rounded-lg shadow-[-14px_18px_34px_rgba(69,10,10,0.4)] ${layer.className}`}>{layer.content}</div>
+      <div style={{ "--from": peek }} className={`${peek ? opening.peek : ""} absolute inset-0 overflow-hidden rounded-lg shadow-[-14px_18px_34px_rgba(69,10,10,0.4)] ${layer.className}`}>{layer.content}</div>
       {layer.name && (
         <motion.span
           style={{ opacity: label }}
@@ -103,11 +107,11 @@ export default function ExplodedSite({ progress, layers = LAYERS }) {
   const scale = useTransform(spread, [0, 1], [1.12, 0.86]);
 
   return (
-    <div className="mx-auto w-full max-w-[600px]">
+    <div className={`${opening.center} mx-auto w-full max-w-[600px]`}>
       <div className="relative h-[350px] sm:h-[540px]">
         <div className="absolute left-1/2 top-1/2 [transform:translate(-50%,-50%)_scale(0.6)] sm:[transform:translate(-50%,-50%)] lg:[transform:translate(-50%,-50%)_scale(0.82)] xl:[transform:translate(-50%,-50%)]" style={{ width: W, height: H }}>
           <motion.div style={{ rotateX, rotateZ, scale, transformStyle: "preserve-3d" }} className="relative h-full w-full">
-            {layers.map((layer, i) => <Plane key={i} layer={layer} offset={i - (layers.length - 1) / 2} spread={spread} />)}
+            {layers.map((layer, i) => <Plane key={i} layer={layer} offset={i - (layers.length - 1) / 2} spread={spread} peek={peeks[i]} />)}
           </motion.div>
         </div>
       </div>

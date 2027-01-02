@@ -13,12 +13,12 @@ export function Intro() {
   const line = <span aria-hidden="true" className="hidden h-[3px] w-[70px] shrink-0 rounded-full bg-red-400 lg:block" />;
   return (
     <section className="bg-white px-5 pb-16 pt-4 text-center sm:px-8 lg:pb-20">
-      <div className="flex items-center justify-center gap-12">
+      <div data-motion="title" className="flex items-center justify-center gap-12">
         {line}
         <h2 className="text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]">Modernize Your <span className={red}>Digital Presence</span></h2>
         {line}
       </div>
-      <div className="mx-auto mt-7 max-w-[47rem] space-y-6 text-base leading-relaxed text-gray-600 md:text-lg">
+      <div data-motion="rise" className="mx-auto mt-7 max-w-[47rem] space-y-6 text-base leading-relaxed text-gray-600 md:text-lg">
         <p>
           Is your website feeling outdated or failing to convert? RankMantra specializes in comprehensive website redesigns
           that transform your existing site into a powerful marketing tool.
@@ -36,7 +36,7 @@ export function Includes() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FAF7F5] to-white px-5 pb-16 pt-6 sm:px-8 lg:pb-20">
       <Grid />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16 xl:gap-24">
+      <div data-motion="split" className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16 xl:gap-24">
         <DeskScene />
         <div>
           <h2 className={heading}>What <span className={red}>Redesign Includes</span></h2>
@@ -53,7 +53,7 @@ export function Includes() {
 export function Impact() {
   return (
     <section id="before-after" className="scroll-mt-20 bg-white px-5 pb-20 sm:px-8 sm:pb-24 lg:pb-32">
-      <div className="relative mx-auto grid max-w-[82rem] items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-red-50 to-[#fdeaea] px-5 py-12 sm:px-10 lg:grid-cols-[1fr_auto] lg:gap-8 lg:px-12 lg:py-10 xl:pl-14 xl:pr-8">
+      <div data-motion="panel" className="relative mx-auto grid max-w-[82rem] items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-red-50 to-[#fdeaea] px-5 py-12 sm:px-10 lg:grid-cols-[1fr_auto] lg:gap-8 lg:px-12 lg:py-10 xl:pl-14 xl:pr-8">
         <Grid />
         <div className="relative">
           <h2 className={heading}>Before vs After<br /><span className={red}>The Redesign Impact</span></h2>

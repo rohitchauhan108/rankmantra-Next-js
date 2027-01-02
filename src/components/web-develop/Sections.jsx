@@ -28,7 +28,7 @@ export const body = "mt-6 max-w-xl space-y-5 text-base leading-relaxed md:text-l
 /* Thick red panel: photo on the left, white text on the right. */
 export function RedPanel({ image, alt, title, eyebrow, linkLabel, children }) {
   return (
-    <div className="mx-auto grid max-w-7xl items-center gap-4 rounded-[36px] bg-gradient-to-br from-red-600 to-red-800 p-3 shadow-[0_14px_0_#7f1d1d] sm:p-4 lg:grid-cols-2 lg:gap-14">
+    <div data-motion="panel" className="mx-auto grid max-w-7xl items-center gap-4 rounded-[36px] bg-gradient-to-br from-red-600 to-red-800 p-3 shadow-[0_14px_0_#7f1d1d] sm:p-4 lg:grid-cols-2 lg:gap-14">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] lg:aspect-auto lg:h-full lg:min-h-[520px]">
         <Image src={photo(image)} alt={alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
       </div>
@@ -54,7 +54,7 @@ export function FramedPhoto({ image, alt, className = "" }) {
 export function PhotoRow({ image, alt, title, highlight, paper = false, children }) {
   return (
     <section className={`px-5 py-20 sm:px-8 lg:py-28 ${paper ? "border-y border-[#eadfd9] bg-[#FAF7F5]" : "bg-white"}`}>
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div data-motion="split" className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <FramedPhoto image={image} alt={alt} className={paper ? "lg:order-2" : ""} />
         <div>
           <Heading title={title} highlight={highlight} />
@@ -69,7 +69,7 @@ export function PhotoRow({ image, alt, title, highlight, paper = false, children
 export function CustomApps() {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-7xl gap-x-20 lg:grid-cols-[1fr_1.2fr]">
+      <div data-motion="intro" className="mx-auto grid max-w-7xl gap-x-20 lg:grid-cols-[1fr_1.2fr]">
         <Heading title="Custom Web" highlight="Applications" />
         <div className={`${body} !max-w-2xl text-gray-600 lg:mt-1`}>
           <p>
@@ -111,14 +111,14 @@ function Devices() {
   const shot = (name) => `/our-work/web/responsive/uttrayan-${name}.webp`;
   const frame = "absolute overflow-hidden border-[#1A0709] bg-[#1A0709]";
   return (
-    <div className="relative mx-auto aspect-[1.16] w-full max-w-[640px]">
-      <div className={`${frame} left-0 top-0 aspect-[1118/743] w-[92%] rounded-[16px] border-[6px] shadow-[0_12px_0_#dccbc3] sm:rounded-[22px] sm:border-[9px]`}>
+    <div data-motion="sequence" className="relative mx-auto aspect-[1.16] w-full max-w-[640px]">
+      <div data-move="riseFar 0" className={`${frame} left-0 top-0 aspect-[1118/743] w-[92%] rounded-[16px] border-[6px] shadow-[0_12px_0_#dccbc3] sm:rounded-[22px] sm:border-[9px]`}>
         <Image src={shot("desktop")} alt="The Uttrayan hotel website on a desktop screen" fill sizes="590px" className="object-cover object-top" />
       </div>
-      <div className={`${frame} bottom-0 right-0 aspect-[582/777] w-[36%] rounded-[14px] border-[5px] shadow-[0_10px_0_#dccbc3] sm:rounded-[20px] sm:border-[8px]`}>
+      <div data-move="riseFar 900" className={`${frame} bottom-0 right-0 aspect-[582/777] w-[36%] rounded-[14px] border-[5px] shadow-[0_10px_0_#dccbc3] sm:rounded-[20px] sm:border-[8px]`}>
         <Image src={shot("tablet")} alt="The same website on a tablet" fill sizes="230px" className="object-cover object-top" />
       </div>
-      <div className={`${frame} bottom-0 left-[40%] aspect-[342/566] w-[21%] rounded-[12px] border-[4px] shadow-[0_8px_0_#dccbc3] sm:rounded-[18px] sm:border-[6px]`}>
+      <div data-move="riseFar 1700" className={`${frame} bottom-0 left-[40%] aspect-[342/566] w-[21%] rounded-[12px] border-[4px] shadow-[0_8px_0_#dccbc3] sm:rounded-[18px] sm:border-[6px]`}>
         <Image src={shot("mobile")} alt="The same website on a phone" fill sizes="135px" className="object-cover object-top" />
       </div>
     </div>
@@ -128,7 +128,7 @@ function Devices() {
 export function Responsive() {
   return (
     <section className="border-y border-[#eadfd9] bg-[#FAF7F5] px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div data-motion="split" className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <Heading title="Responsive" highlight="Web Design" />
           <div className={`${body} text-gray-600`}>
@@ -156,7 +156,7 @@ export function Responsive() {
 export function SeoFriendly() {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div data-motion="split" className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <FramedPhoto image="photo-1460925895917-afdab827c52f" alt="SEO Friendly" />
         <div>
           <Heading title="Drag, Drop, and Go Are" highlight="SEO Friendly" />

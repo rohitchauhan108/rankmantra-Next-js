@@ -10,7 +10,7 @@ const red = "text-red-600";
 export function Intro() {
   return (
     <section className="bg-white px-5 pb-16 pt-8 sm:px-8 lg:pb-20 lg:pt-10">
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-20">
+      <div data-motion="intro" className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-20">
         <h2 className="text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]">
           <span aria-hidden="true" className="mb-6 block h-1 w-24 rounded-full bg-red-500" />
           Super Visibility<br /><span className={red}>in Rankings</span>
@@ -53,7 +53,7 @@ function IconRow({ items }) {
 /* Text beside an illustration. `flip` puts the illustration on the right. */
 function Row({ title, text, art, flip = false, children }) {
   return (
-    <div className={`grid items-center gap-12 lg:gap-16 ${flip ? "lg:grid-cols-[1fr_auto]" : "lg:grid-cols-[auto_1fr]"}`}>
+    <div data-motion="split" className={`grid items-center gap-12 lg:gap-16 ${flip ? "lg:grid-cols-[1fr_auto]" : "lg:grid-cols-[auto_1fr]"}`}>
       <div className={flip ? "lg:order-2" : ""}>{art}</div>
       <div>
         <h2 className={heading}>{title}</h2>
@@ -123,14 +123,14 @@ export function Process() {
         <div className="relative bg-gradient-to-b from-[#450a0a] via-[#2a0a0e] to-[#2a0a0e] px-5 pb-28 sm:px-8 sm:pb-36 lg:pb-40">
           <Grid dark />
           <div className="relative mx-auto max-w-6xl lg:-mt-10">
-            <h2 className="text-center text-3xl leading-[1.2] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]">
+            <h2 data-motion="rise" className="text-center text-3xl leading-[1.2] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]">
               Our Proven Process<br />to Grow <span className="text-red-500">Your Rankings</span>
             </h2>
-            <ol className="mt-16 grid gap-14 md:grid-cols-3 md:gap-8 lg:mt-14">
+            <ol data-motion="row" className="mt-16 grid gap-14 md:grid-cols-3 md:gap-8 lg:mt-14">
               {steps.map(({ title, text, Icon }, i) => (
                 <li key={title} className="relative text-center">
                   {i < steps.length - 1 && (
-                    <svg aria-hidden="true" viewBox="0 0 300 60" preserveAspectRatio="none" fill="none" className="absolute left-[calc(50%+66px)] top-5 hidden h-[60px] w-[calc(100%-100px)] md:block">
+                    <svg data-link aria-hidden="true" viewBox="0 0 300 60" preserveAspectRatio="none" fill="none" className="absolute left-[calc(50%+66px)] top-5 hidden h-[60px] w-[calc(100%-100px)] md:block">
                       <path d={i ? "M0 14 C80 18 90 50 160 48 C230 46 230 14 300 12" : "M0 14 C70 30 90 50 150 48 C220 44 220 12 300 10"} stroke="#f87171" strokeWidth="2" strokeDasharray="6 7" vectorEffect="non-scaling-stroke" />
                     </svg>
                   )}

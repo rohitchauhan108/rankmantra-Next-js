@@ -88,7 +88,7 @@ const ServiceCard = ({ service }) => (
   </Link>
 );
 
-const Services = () => {
+const Services = ({ heading: Heading = "h2" }) => {
   return (
     <section className="py-12 px-4 max-w-7xl mx-auto text-[#7A6960] relative">
       {/* Header Section */}
@@ -96,9 +96,9 @@ const Services = () => {
         <span className="text-xs font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-100 inline-block mb-3">
           What We Offer
         </span>
-        <h2 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-gray-900">
+        <Heading className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-gray-900">
           Our <span className="text-red-600">Services</span>
-        </h2>
+        </Heading>
         <p className="text-gray-600 mt-6 text-base md:text-lg leading-relaxed">
           We offer Digital Marketing Services in Dehradun that empower
           businesses with a strong online presence, reaching target audiences,

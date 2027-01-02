@@ -53,7 +53,7 @@ export default function Hero() {
       </section>
 
       <div className="bg-gradient-to-b from-[#fff5f5] to-white px-5 pb-12 pt-4 sm:px-8 lg:pb-14">
-        <ul className="mx-auto grid max-w-[82rem] grid-cols-2 gap-x-4 gap-y-8 rounded-[28px] bg-red-50/70 px-4 py-8 sm:px-8 lg:flex lg:justify-between lg:px-16">
+        <ul data-motion="row" className="mx-auto grid max-w-[82rem] grid-cols-2 gap-x-4 gap-y-8 rounded-[28px] bg-red-50/70 px-4 py-8 sm:px-8 lg:flex lg:justify-between lg:px-16">
           {benefits.map(({ Icon, label }) => (
             <li key={label[1]} className="flex items-center gap-3 sm:gap-6">
               <Icon aria-hidden="true" className="h-8 w-8 shrink-0 text-red-600 drop-shadow-[0_6px_8px_rgba(220,38,38,0.35)] sm:h-11 sm:w-11" />

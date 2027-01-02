@@ -86,7 +86,7 @@ function Chip({ Icon, title, text, tone, className }) {
 /* Phones run past the bottom of the scene, where the hero's wave cuts them off. */
 export function ShopperPhones() {
   return (
-    <Stage width={700} height={490} className="mx-auto text-left [--s:0.48] min-[420px]:[--s:0.55] sm:[--s:0.95] xl:[--s:1]">
+    <Stage width={700} height={490} className="mx-auto [--s:0.48] min-[420px]:[--s:0.55] sm:[--s:0.95] lg:mr-6 lg:[--s:0.68] xl:mr-12 xl:[--s:0.84] min-[1440px]:mr-10 min-[1440px]:[--s:0.9]">
       <div aria-hidden="true">
         <svg viewBox="0 0 700 470" fill="none" className={fill}>
           <defs><filter id="shopify-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="45" /></filter></defs>
@@ -96,10 +96,10 @@ export function ShopperPhones() {
         <Phone className={`${motion.left} left-[-18px] top-[92px] h-[520px] w-[256px] -rotate-[9deg]`}><ProductScreen /></Phone>
         <Phone className={`${motion.right} left-[462px] top-[92px] h-[520px] w-[256px] rotate-[9deg]`}><ConfirmedScreen /></Phone>
         <Phone className={`${motion.center} left-[206px] top-[8px] h-[590px] w-[288px]`}><StoreScreen /></Phone>
-        <Chip Icon={ShoppingBag} title="New order" text="2 items" tone="bg-red-600" className="left-[-226px] top-[110px] -rotate-3" />
-        <Chip Icon={Truck} title="Ready to ship" text="Packed today" tone="bg-gray-900" className="left-[-214px] top-[310px] rotate-2" />
-        <Chip Icon={CreditCard} title="Payment received" text="Card" tone="bg-[#5e8e3e]" className="left-[696px] top-[84px] rotate-3" />
-        <span className={`${motion.card} absolute left-[780px] top-[270px] hidden h-[124px] w-[124px] -rotate-6 place-items-center rounded-[30px] bg-white shadow-[0_6px_0_#d6d3d1,0_22px_36px_rgba(0,0,0,0.45)] xl:grid`}><SiShopify size={78} className={green} /></span>
+        <Chip Icon={ShoppingBag} title="New order" text="2 items" tone="bg-red-600" className="left-[-84px] top-[44px] -rotate-3" />
+        <Chip Icon={Truck} title="Ready to ship" text="Packed today" tone="bg-gray-900" className="left-[-96px] top-[356px] rotate-2" />
+        <Chip Icon={CreditCard} title="Payment received" text="Card" tone="bg-[#5e8e3e]" className="left-[524px] top-[36px] rotate-3" />
+        <span className={`${motion.card} absolute left-[650px] top-[330px] hidden h-[124px] w-[124px] -rotate-6 place-items-center rounded-[30px] bg-white shadow-[0_6px_0_#d6d3d1,0_22px_36px_rgba(0,0,0,0.45)] xl:grid`}><SiShopify size={78} className={green} /></span>
       </div>
     </Stage>
   );
@@ -109,7 +109,7 @@ export function ShopperPhones() {
 
 const Brand = ({ size = 20 }) => <span className="flex items-center gap-1.5 font-bold italic leading-none text-gray-900" style={{ fontSize: size }}><SiShopify size={size * 1.25} className={green} /> shopify</span>;
 
-const Tile = ({ className }) => <span className={`absolute grid h-[112px] w-[118px] place-items-center rounded-[26px] bg-white shadow-[0_16px_30px_rgba(69,10,10,0.22)] ${className}`}><SiShopify size={74} className={green} /></span>;
+const Tile = ({ className }) => <span data-tile className={`absolute grid h-[112px] w-[118px] place-items-center rounded-[26px] bg-white shadow-[0_16px_30px_rgba(69,10,10,0.22)] ${className}`}><SiShopify size={74} className={green} /></span>;
 
 const ThemeScreen = () => (
   <div className="h-full bg-white px-5 pt-3">

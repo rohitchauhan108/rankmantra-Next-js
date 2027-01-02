@@ -4,6 +4,7 @@ import { ArrowUpRight, ChartColumnIncreasing, Search, ShieldCheck, Target, Troph
 import { HeroBackdrop } from "@/components/ui/ServiceHero";
 import { TiltCard } from "@/components/home/fx";
 import { scrollToContact } from "@/components/web-develop/ui";
+import motion from "@/components/ui/SectionMotion.module.css";
 import { Stage, onQuad, primaryButton, roundedPath } from "@/components/wordpress-development/shapes";
 
 const stats = [
@@ -42,7 +43,7 @@ function Plant() {
     "M54 100 C78 104 102 94 120 76 C92 70 66 80 54 100Z",
   ];
   return (
-    <svg viewBox="-16 0 138 182" className="absolute left-[548px] top-[190px] h-[178px] w-[135px] overflow-visible">
+    <svg viewBox="-16 0 138 182" className={`${motion.pop} absolute left-[548px] top-[190px] h-[178px] w-[135px] overflow-visible`}>
       <defs>
         <linearGradient id="seo-leaf" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#84cc16" /><stop offset="1" stopColor="#3f6212" /></linearGradient>
         <linearGradient id="seo-pot"><stop stopColor="#a8a29e" /><stop offset="0.4" stopColor="#fafaf9" /><stop offset="1" stopColor="#a8a29e" /></linearGradient>
@@ -54,9 +55,9 @@ function Plant() {
   );
 }
 
-function Badge({ Icon, children, className }) {
+function Badge({ Icon, children, className, from }) {
   return (
-    <span className={`absolute flex items-center gap-3 whitespace-nowrap rounded-xl bg-gradient-to-b from-white to-red-50 px-5 py-4 text-[17px] font-bold text-gray-900 shadow-[0_14px_30px_rgba(0,0,0,0.45)] ${className}`}>
+    <span style={{ "--from": from }} className={`${motion.side} absolute flex items-center gap-3 whitespace-nowrap rounded-xl bg-gradient-to-b from-white to-red-50 px-5 py-4 text-[17px] font-bold text-gray-900 shadow-[0_14px_30px_rgba(0,0,0,0.45)] ${className}`}>
       <Icon size={26} className="text-red-600" /> {children}
     </span>
   );
@@ -65,7 +66,7 @@ function Badge({ Icon, children, className }) {
 /* Laptop on a red-lit slab. Decorative: what its labels say is also in the page text. */
 function LaptopScene() {
   return (
-    <Stage width={700} height={480} className="mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.9] lg:[--s:0.72] xl:[--s:0.95]">
+    <Stage width={700} height={480} className={`${motion.center} mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.9] lg:[--s:0.72] xl:[--s:0.95]`}>
       <div aria-hidden="true">
         <svg viewBox="0 0 700 480" fill="none" className="absolute inset-0 h-full w-full overflow-visible">
           <defs>
@@ -89,9 +90,9 @@ function LaptopScene() {
           <Screen />
         </div>
         <Plant />
-        <Badge Icon={ChartColumnIncreasing} className="left-[290px] top-[18px] -rotate-[4deg]">Higher Rankings</Badge>
-        <Badge Icon={Target} className="left-[2px] top-[258px] -rotate-2">Targeted Traffic</Badge>
-        <Badge Icon={Users} className="left-[458px] top-[354px]">More Conversions</Badge>
+        <Badge from="0 110px" Icon={ChartColumnIncreasing} className="left-[290px] top-[18px] -rotate-[4deg]">Higher Rankings</Badge>
+        <Badge from="160px 0" Icon={Target} className="left-[2px] top-[258px] -rotate-2">Targeted Traffic</Badge>
+        <Badge from="-160px 0" Icon={Users} className="left-[458px] top-[354px]">More Conversions</Badge>
       </div>
     </Stage>
   );
@@ -140,7 +141,7 @@ export default function Hero() {
           <TiltCard max={6} glare={false}><LaptopScene /></TiltCard>
         </div>
 
-        <ul className="mt-14 grid grid-cols-2 gap-y-8 rounded-3xl border border-white/15 bg-white/[0.03] px-4 py-7 sm:px-8 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-white/15 lg:px-4">
+        <ul data-motion="row" className="mt-14 grid grid-cols-2 gap-y-8 rounded-3xl border border-white/15 bg-white/[0.03] px-4 py-7 sm:px-8 lg:mt-12 lg:grid-cols-4 lg:divide-x lg:divide-white/15 lg:px-4">
           {stats.map(({ Icon, value, label }) => (
             <li key={value} className="flex items-center gap-3 sm:justify-center sm:gap-5">
               <Icon size={42} strokeWidth={1.8} aria-hidden="true" className="h-8 w-8 shrink-0 text-red-500 sm:h-[42px] sm:w-[42px]" />

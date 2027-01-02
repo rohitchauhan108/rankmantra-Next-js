@@ -7,6 +7,7 @@ import { SiWordpress } from "react-icons/si";
 import { HeroBackdrop } from "@/components/ui/ServiceHero";
 import { TiltCard } from "@/components/home/fx";
 import { scrollToContact } from "@/components/web-develop/ui";
+import motion from "@/components/ui/SectionMotion.module.css";
 import { Stage, onQuad, primaryButton, roundedPath } from "./shapes";
 
 /* This page, open in the WordPress editor. A drawing, so it is hidden from screen readers. */
@@ -89,7 +90,7 @@ const screen = [[104, 116], [572, 84], [536, 424], [36, 424]];
 /* The editor on a glowing screen, with two panes of glass behind it. */
 function EditorScene() {
   return (
-    <Stage width={640} height={540} className="mx-auto [--s:0.5] min-[420px]:[--s:0.58] sm:[--s:0.9] lg:[--s:0.78] xl:[--s:1]">
+    <Stage width={640} height={540} className={`${motion.center} mx-auto [--s:0.5] min-[420px]:[--s:0.58] sm:[--s:0.9] lg:[--s:0.78] xl:[--s:1]`}>
       <svg aria-hidden="true" viewBox="0 0 640 540" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
         <defs>
           <linearGradient id="wp-pane-top" x1="0" y1="0" x2="1" y2="1">
@@ -102,15 +103,15 @@ function EditorScene() {
         </defs>
         <circle cx="190" cy="160" r="176" stroke="#fff" strokeOpacity="0.1" />
         <circle cx="190" cy="160" r="98" stroke="#fff" strokeOpacity="0.08" />
-        <path d={roundedPath([[222, 58], [566, 58], [520, 300], [180, 300]], 46)} fill="url(#wp-pane-top)" />
-        <path d={roundedPath([[290, 190], [620, 204], [556, 470], [188, 522]], 44)} fill="url(#wp-pane-back)" stroke="#fff" strokeOpacity="0.16" />
+        <path className={motion.side} style={{ "--from": "-90px 50px" }} d={roundedPath([[222, 58], [566, 58], [520, 300], [180, 300]], 46)} fill="url(#wp-pane-top)" />
+        <path className={motion.side} style={{ "--from": "-130px -60px" }} d={roundedPath([[290, 190], [620, 204], [556, 470], [188, 522]], 44)} fill="url(#wp-pane-back)" stroke="#fff" strokeOpacity="0.16" />
         <path d={roundedPath([[98, 118], [560, 100], [530, 436], [22, 436]], 24)} fill="#ef4444" filter="url(#wp-glow)" opacity="0.75" />
         <path d={roundedPath([[98, 120], [570, 92], [534, 434], [24, 434]], 22)} fill="#dc2626" />
       </svg>
       <div className="absolute left-0 top-0 overflow-hidden rounded-[16px]" style={onQuad(560, 400, screen)}>
         <WordPressEditor />
       </div>
-      <span aria-hidden="true" className="absolute left-[450px] top-[8px] grid h-[94px] w-[94px] place-items-center rounded-full border border-white/15 bg-[#1e2f57] text-white shadow-[0_14px_30px_rgba(0,0,0,0.5)]">
+      <span aria-hidden="true" className={`${motion.pop} absolute left-[450px] top-[8px] grid h-[94px] w-[94px] place-items-center rounded-full border border-white/15 bg-[#1e2f57] text-white shadow-[0_14px_30px_rgba(0,0,0,0.5)]`}>
         <SiWordpress size={54} />
       </span>
     </Stage>

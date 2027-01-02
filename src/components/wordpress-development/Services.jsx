@@ -46,7 +46,7 @@ const cardShape = [[0, 0], [212, 0], [194, 186], [18, 186]];
 
 function Podium() {
   return (
-    <div aria-hidden="true" className="relative mx-auto mt-6 h-[190px] w-[290px] lg:absolute lg:left-[415px] lg:top-[250px] lg:mt-0">
+    <div data-move="rise 200" aria-hidden="true" className="relative mx-auto mt-6 h-[190px] w-[290px] lg:absolute lg:left-[415px] lg:top-[250px] lg:mt-0">
       <svg viewBox="0 0 290 190" className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
           <linearGradient id="wp-disc"><stop stopColor="#f87171" /><stop offset="0.5" stopColor="#dc2626" /><stop offset="1" stopColor="#f87171" /></linearGradient>
@@ -111,16 +111,16 @@ export default function Services() {
       </svg>
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="text-center">
-          <h2 className="text-3xl leading-[1.1] text-gray-900 sm:text-4xl lg:text-5xl">Our <span className="text-red-600">Core Services</span></h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-gray-600 md:text-lg">End-to-end WordPress solutions to build, optimize, and grow your online presence.</p>
+        <div data-motion="parts" className="text-center">
+          <h2 data-move="rise 0" className="text-3xl leading-[1.1] text-gray-900 sm:text-4xl lg:text-5xl">Our <span className="text-red-600">Core Services</span></h2>
+          <p data-move="rise 200" className="mx-auto mt-4 max-w-3xl text-base text-gray-600 md:text-lg">End-to-end WordPress solutions to build, optimize, and grow your online presence.</p>
         </div>
 
-        <div className="relative mx-auto mt-10 lg:mt-14 lg:h-[440px] lg:w-[1120px] lg:origin-top lg:max-xl:-ml-20 lg:max-xl:scale-[0.84]">
-          <svg aria-hidden="true" viewBox="0 0 1120 440" fill="none" className="absolute inset-0 hidden h-full w-full lg:block">
+        <div data-motion="parts" className="relative mx-auto mt-10 lg:mt-14 lg:h-[440px] lg:w-[1120px] lg:origin-top lg:max-xl:-ml-20 lg:max-xl:scale-[0.84]">
+          <svg data-move="fade 1500" aria-hidden="true" viewBox="0 0 1120 440" fill="none" className="absolute inset-0 hidden h-full w-full lg:block">
             <path d="M236 292 Q330 340 440 362 M884 292 Q790 340 680 362 M236 292 Q560 180 884 292" stroke="#f87171" strokeWidth="2" strokeDasharray="5 7" opacity="0.7" />
           </svg>
-          <div role="tablist" aria-label="Core services" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:block">
+          <div data-motion="fan" role="tablist" aria-label="Core services" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:block">
             {services.map(({ id, Icon, tab, x, y, r }, i) => {
               const on = i === active;
               return (
@@ -156,6 +156,7 @@ export default function Services() {
           <div
             key={s.id}
             role="tabpanel"
+            data-motion="split"
             id={`panel-${s.id}`}
             aria-labelledby={`tab-${s.id}`}
             hidden={i !== active}

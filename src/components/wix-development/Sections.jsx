@@ -68,12 +68,12 @@ export function Process() {
     <section className="relative overflow-hidden bg-white px-5 pb-24 pt-2 sm:px-8 lg:pb-36">
       <Grid />
       <div className="relative">
-        <div className="flex items-center justify-center gap-9">
+        <div data-motion="title" className="flex items-center justify-center gap-9">
           {line}
           <h2 className="text-center text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]">Our Complete <span className={red}>Wix Development</span> Process</h2>
           {line}
         </div>
-        <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-relaxed text-gray-600 md:text-lg">
+        <p data-motion="rise" className="mx-auto mt-5 max-w-3xl text-center text-base leading-relaxed text-gray-600 md:text-lg">
           A streamlined, end-to-end approach to build a powerful Wix website for your business.
         </p>
 
@@ -81,7 +81,7 @@ export function Process() {
           {steps.map(({ title, text, points, ...picture }, i) => {
             const flip = i % 2 === 1;
             return (
-              <li key={title[1]} className="relative mx-auto grid max-w-[540px] gap-8 lg:max-w-none lg:grid-cols-[1fr_58px_1fr] lg:gap-8 xl:gap-10">
+              <li key={title[1]} data-motion="split" className="relative mx-auto grid max-w-[540px] gap-8 lg:max-w-none lg:grid-cols-[1fr_58px_1fr] lg:gap-8 xl:gap-10">
                 <div className={flip ? "lg:order-3" : ""}><Picture {...picture} flip={flip} /></div>
                 <div className="absolute -left-1 -top-5 z-10 lg:relative lg:left-0 lg:top-0 lg:order-2">
                   {i < steps.length - 1 && <span aria-hidden="true" className="absolute -bottom-[60px] left-1/2 top-8 hidden w-[3px] -translate-x-1/2 bg-red-200 lg:block" />}
@@ -113,7 +113,7 @@ const reasons = [
 export function WhyBand({ product = "Wix", items = reasons, redEdges = false }) {
   const wave = "absolute inset-x-0 h-[40px] w-full sm:h-[56px] lg:h-[70px]";
   return (
-    <section className="relative -mt-[40px] text-white sm:-mt-[56px] lg:-mt-[70px]">
+    <section data-motion="why" className="relative -mt-[40px] text-white sm:-mt-[56px] lg:-mt-[70px]">
       <svg aria-hidden="true" viewBox="0 0 1440 70" preserveAspectRatio="none" className={`${wave} top-0`}>
         {redEdges && <path d="M0 0 C70 18 150 28 320 38 V71 H0Z M1180 52 C1290 50 1380 26 1440 2 V71 H1140Z" fill="#dc2626" />}
         <path d="M0 2 C70 30 150 40 250 38 C400 34 500 14 660 14 C860 14 1020 34 1160 52 C1290 66 1380 48 1440 24 V71 H0Z" fill="#161110" />

@@ -4,6 +4,7 @@
 
 import { Image as ImageIcon } from "lucide-react";
 import { Clipped, Stage, onQuad, roundedPath } from "@/components/wordpress-development/shapes";
+import motion from "@/components/ui/SectionMotion.module.css";
 
 const fill = "absolute inset-0 h-full w-full overflow-visible";
 
@@ -45,14 +46,14 @@ const Lines = ({ widths, className = "bg-gray-300" }) => widths.map((w, i) => <s
 /* The old site, tilted behind a laptop showing the new one. */
 export function RedesignLaptop() {
   return (
-    <Stage width={720} height={480} className="mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]">
+    <Stage width={720} height={480} className={`${motion.center} mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]`}>
       <div aria-hidden="true">
         <svg viewBox="0 0 720 480" className={fill}>
           <defs><filter id="redo-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="38" /></filter></defs>
           <ellipse cx="450" cy="270" rx="270" ry="180" fill="#dc2626" opacity="0.4" filter="url(#redo-glow)" />
         </svg>
 
-        <div className="absolute left-0 top-0 overflow-hidden rounded-[14px] bg-[#d6d3d1] shadow-2xl" style={onQuad(300, 180, [[26, 52], [314, 38], [302, 212], [8, 216]])}>
+        <div className={`${motion.side} absolute left-0 top-0 overflow-hidden rounded-[14px] bg-[#d6d3d1] shadow-2xl`} style={{ ...onQuad(300, 180, [[26, 52], [314, 38], [302, 212], [8, 216]]), "--from": "240px 60px" }}>
           <div className="flex h-5 items-center gap-1.5 bg-[#a8a29e] px-3">{[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#57534e]" />)}</div>
           <div className="px-7 pt-5">
             <span className="block font-serif text-[17px] font-bold leading-none text-[#44403c]">Welcome to our website</span>
@@ -101,10 +102,10 @@ export function RedesignLaptop() {
         </div>
 
         <svg viewBox="0 0 720 480" fill="none" className={fill} stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M66 234 C70 272 96 298 146 300 M122 280 L148 300 L120 316" />
+          <path className={motion.pop} d="M66 234 C70 272 96 298 146 300 M122 280 L148 300 L120 316" />
         </svg>
-        <Tag className="left-[64px] top-[10px] h-[42px] w-[104px] -rotate-3 bg-[#e7e5e4] text-[19px] text-[#1c1917] shadow-lg">Before</Tag>
-        <Tag className={`left-[532px] top-[40px] h-[46px] w-[108px] -rotate-2 text-[20px] ${afterTag}`}>After</Tag>
+        <Tag className={`${motion.pop} left-[64px] top-[10px] h-[42px] w-[104px] -rotate-3 bg-[#e7e5e4] text-[19px] text-[#1c1917] shadow-lg`}>Before</Tag>
+        <Tag className={`${motion.pop} left-[532px] top-[40px] h-[46px] w-[108px] -rotate-2 text-[20px] ${afterTag}`}>After</Tag>
       </div>
     </Stage>
   );

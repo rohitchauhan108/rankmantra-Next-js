@@ -397,10 +397,11 @@ body::-webkit-scrollbar-thumb {
 }
 
 /* Main heading on every page: the solid red extrusion from /social-media (EXTRUDE in
-   our-work/shared.jsx). Each step is 1px on large headings and thinner on small ones.
+   our-work/shared.jsx). Each step is 1px on large headings and thinner on small ones,
+   so it never fills the gap under the dot of an i.
    --h1-drop is the soft shadow underneath: dark on dark heroes, faint red on light ones. */
 .clean-type h1 {
-  --step: clamp(0.5px, 0.0125em, 1px);
+  --step: clamp(0.3px, calc(0.016em - 0.45px), 1px);
   --h1-drop: 0 18px 28px rgba(0, 0, 0, 0.55);
   text-shadow:
     0 var(--step) 0 #b91c1c,

@@ -3,6 +3,8 @@
 import { CalendarCheck, Layers, Rocket } from "lucide-react";
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
+import SectionMotion from "@/components/ui/SectionMotion";
+import motion from "@/components/ui/SectionMotion.module.css";
 import Hero from "@/components/website-redesign/Hero";
 import { Impact, Includes, Intro } from "@/components/website-redesign/Sections";
 import { Steps } from "@/components/ecommerce-develop/Sections";
@@ -27,7 +29,7 @@ const [phone, email, address] = details;
 
 export default function WebsiteRedesignPage() {
   return (
-    <div className="clean-type secondary-font overflow-x-clip bg-white text-zinc-800 selection:bg-red-100 selection:text-red-700">
+    <div className={`${motion.page} clean-type secondary-font overflow-x-clip bg-white text-zinc-800 selection:bg-red-100 selection:text-red-700`}>
       <NavBar />
       <Hero />
       <Intro />
@@ -44,6 +46,7 @@ export default function WebsiteRedesignPage() {
         items={[address, phone, email]}
       />
       <Footer />
+      <SectionMotion />
     </div>
   );
 }

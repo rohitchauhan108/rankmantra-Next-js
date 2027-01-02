@@ -17,13 +17,13 @@ export function Services() {
   return (
     <section className="bg-white px-5 pb-16 sm:px-8 lg:pb-20">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-5 lg:grid-cols-2 lg:items-center">
+        <div data-motion="intro" className="grid gap-5 lg:grid-cols-2 lg:items-center">
           <h2 className={bigHeading}>Services <span className={red}>We Provide</span></h2>
           <p className="max-w-2xl border-l-[3px] border-red-500 pl-6 text-base leading-relaxed text-gray-600 lg:pl-8 lg:text-lg lg:leading-relaxed">
             End-to-end logo design solutions using industry-leading tools to create a strong and lasting brand identity for your business.
           </p>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-9">
+        <ul data-motion="row" className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-9">
           {tools.map(([tool, name]) => (
             <li key={tool} className="flex flex-col items-center rounded-[28px] border border-[#f3ece8] bg-white px-4 py-7 text-center font-bold text-gray-900 shadow-[0_16px_30px_-10px_rgba(127,29,29,0.16)] sm:text-lg">
               <ToolTile tool={tool} className="mb-5 h-20 w-20 rounded-[20px] text-[36px] shadow-[0_8px_18px_rgba(22,17,16,0.18)] sm:h-24 sm:w-24 sm:text-[44px]" />
@@ -49,7 +49,7 @@ export function Showcase() {
   return (
     <section className="bg-white px-5 pb-16 sm:px-8 lg:pb-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-        <ul aria-label="Logo designs" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+        <ul data-motion="row" aria-label="Logo designs" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
           {logos.map(([file, name]) => (
             <li key={file} className="aspect-[19/17] rounded-[20px] border border-[#f3ece8] bg-white p-3 shadow-[0_12px_22px_-6px_rgba(22,17,16,0.22)] sm:rounded-[26px] sm:p-4">
               <span className="relative block h-full w-full">
@@ -58,7 +58,7 @@ export function Showcase() {
             </li>
           ))}
         </ul>
-        <div className="lg:border-l-2 lg:border-red-100 lg:py-4 lg:pl-14">
+        <div data-motion="openRight" className="lg:border-l-2 lg:border-red-100 lg:py-4 lg:pl-14">
           <h2 className="text-3xl leading-[1.18] text-gray-900 sm:text-4xl sm:leading-[1.18] xl:text-[2.9rem] xl:leading-[1.18]">
             400+ Logo Designs <br className="hidden sm:block" />Created Using <span className={`sm:block ${red}`}>Canva, Looka, <br className="hidden sm:block" />Adobe Illustrator <br className="hidden sm:block" />and Adobe Photoshop.</span>
           </h2>
@@ -77,7 +77,7 @@ export function Showcase() {
 export function Identity() {
   return (
     <section className="bg-white px-5 pb-20 sm:px-8 sm:pb-24 lg:pb-32">
-      <div className="relative mx-auto grid max-w-[82rem] items-center overflow-hidden rounded-[36px] bg-gradient-to-br from-[#fff7f6] via-red-50 to-[#fbd5d5] lg:grid-cols-[1fr_auto]">
+      <div data-motion="panel" className="relative mx-auto grid max-w-[82rem] items-center overflow-hidden rounded-[36px] bg-gradient-to-br from-[#fff7f6] via-red-50 to-[#fbd5d5] lg:grid-cols-[1fr_auto]">
         <Grid />
         <div className="relative z-10 px-5 pb-10 pt-12 sm:px-10 lg:py-10 lg:pl-12 lg:pr-4">
           <h2 className="text-3xl leading-[1.15] text-gray-900 sm:text-4xl xl:text-5xl xl:leading-[1.15]">Professional<br /><span className={red}>Brand Identity</span></h2>
@@ -115,10 +115,10 @@ export function Steps() {
             <span className="absolute -bottom-32 -right-56 h-[28rem] w-[30rem] rounded-full bg-red-700/50 blur-3xl" />
           </div>
           <div className="relative mx-auto max-w-7xl">
-            <h2 className="text-center text-3xl leading-[1.2] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]">
+            <h2 data-motion="rise" className="text-center text-3xl leading-[1.2] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]">
               3-Steps to Make Your Business <br className="hidden sm:block" />an <span className="text-red-500">Online Powerhouse</span>
             </h2>
-            <ol className="mt-20 grid gap-20 md:grid-cols-3 md:gap-10 lg:gap-[84px]">
+            <ol data-motion="row" className="mt-20 grid gap-20 md:grid-cols-3 md:gap-10 lg:gap-[84px]">
               {steps.map(({ title, text, Icon }, i) => (
                 <li key={title} className="relative flex flex-col items-center rounded-[28px] border border-white/15 bg-white/[0.07] px-6 pb-9 pt-16 text-center">
                   <span className="absolute -top-12 flex h-[98px] w-[98px] flex-col items-center justify-center rounded-full border-[5px] border-red-600 bg-gradient-to-b from-white to-red-100 text-red-600">
@@ -127,11 +127,11 @@ export function Steps() {
                   </span>
                   <h3 className="text-xl font-bold text-white lg:text-2xl">{title}</h3>
                   <p className="mt-3 max-w-[17rem] leading-relaxed text-red-100/80">{text}</p>
-                  {i < steps.length - 1 && <ArrowRight aria-hidden="true" size={34} className="absolute left-[calc(100%+3px)] top-1/2 hidden -translate-y-1/2 text-red-200 md:block lg:left-[calc(100%+25px)]" />}
+                  {i < steps.length - 1 && <ArrowRight data-link aria-hidden="true" size={34} className="absolute left-[calc(100%+3px)] top-1/2 hidden -translate-y-1/2 text-red-200 md:block lg:left-[calc(100%+25px)]" />}
                 </li>
               ))}
             </ol>
-            <div className="mt-8 text-center">
+            <div data-motion="rise" className="mt-8 text-center">
               <button type="button" onClick={scrollToContact} className={`${primaryButton} !px-10 focus-visible:outline-white`}>
                 Get Started <ArrowUpRight size={18} aria-hidden="true" />
               </button>
@@ -162,13 +162,13 @@ export function Work() {
   );
   return (
     <section id="logo-work" className="scroll-mt-16 bg-white px-5 pb-14 pt-8 sm:px-8 lg:pb-16">
-      <div className="flex items-center justify-center gap-7">
+      <div data-motion="title" className="flex items-center justify-center gap-7">
         {arrow()}
         <h2 className={`text-center ${bigHeading}`}>Our <span className={red}>Logo Design</span> Work</h2>
         {arrow(true)}
       </div>
-      <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-gray-600 md:text-lg">A glimpse of our creative logo designs across different industries.</p>
-      <ul className="mx-auto mt-9 grid max-w-[82rem] grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-11">
+      <p data-motion="rise" className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-gray-600 md:text-lg">A glimpse of our creative logo designs across different industries.</p>
+      <ul data-motion="row" className="mx-auto mt-9 grid max-w-[82rem] grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-11">
         {work.map(([file, name]) => (
           <li key={file} className="aspect-[19/15] rounded-[28px] border border-[#f3ece8] bg-white p-3 shadow-[0_16px_30px_-10px_rgba(127,29,29,0.16)] sm:p-6">
             <span className="relative block h-full w-full">

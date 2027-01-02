@@ -35,17 +35,17 @@ export default function Phases() {
 
   return (
     <section aria-label="Project phases" className="relative bg-white px-5 pb-16 sm:px-8 lg:pb-20">
-      <div className="relative mx-auto max-w-6xl lg:aspect-[1065/450]">
+      <div data-motion="parts" className="relative mx-auto max-w-6xl lg:aspect-[1065/450]">
         {/* Red panel: a slanted shape on wide screens, a plain card on small ones */}
         <svg aria-hidden="true" viewBox="0 0 1065 450" className="absolute inset-0 hidden h-full w-full overflow-visible drop-shadow-[0_24px_30px_rgba(127,29,29,0.28)] lg:block">
           <defs>
             <linearGradient id="wp-panel" x1="0.9" y1="0" x2="0.2" y2="1"><stop stopColor="#c81e1e" /><stop offset="1" stopColor="#7f1d1d" /></linearGradient>
           </defs>
-          <path d={roundedPath([[33, 76], [170, 76], [150, 330], [44, 220]], 44)} fill="#dc2626" />
-          <path d={roundedPath([[500, 52], [1066, 52], [1066, 428], [360, 396]], 48)} fill="url(#wp-panel)" />
+          <path data-move="openLeft 700" d={roundedPath([[33, 76], [170, 76], [150, 330], [44, 220]], 44)} fill="#dc2626" />
+          <path data-move="openRight 450" d={roundedPath([[500, 52], [1066, 52], [1066, 428], [360, 396]], 48)} fill="url(#wp-panel)" />
         </svg>
 
-        <div className="relative mx-auto aspect-[530/450] w-full max-w-[530px] drop-shadow-[0_18px_22px_rgba(22,17,16,0.25)] lg:absolute lg:left-0 lg:top-0 lg:mx-0 lg:h-full lg:w-auto lg:max-w-none">
+        <div data-move="rise 0" className="relative mx-auto aspect-[530/450] w-full max-w-[530px] drop-shadow-[0_18px_22px_rgba(22,17,16,0.25)] lg:absolute lg:left-0 lg:top-0 lg:mx-0 lg:h-full lg:w-auto lg:max-w-none">
           <svg aria-hidden="true" viewBox="0 0 530 450" className="absolute inset-0 h-full w-full translate-x-[1.5%] overflow-visible">
             <path d={roundedPath(photoShape, 74)} fill="#fff" />
           </svg>
@@ -56,6 +56,7 @@ export default function Phases() {
 
         <div
           aria-live="polite"
+          data-move="openRight 600"
           className="relative -mt-10 overflow-hidden rounded-[32px] bg-gradient-to-bl from-[#c81e1e] to-[#7f1d1d] px-6 pb-9 pt-16 text-white sm:px-10 lg:absolute lg:bottom-[5%] lg:left-[54.5%] lg:right-[3%] lg:top-[12%] lg:mt-0 lg:flex lg:flex-col lg:items-start lg:justify-center lg:rounded-none lg:bg-none lg:p-0"
         >
           <p className="inline-block rounded-full bg-red-600 px-4 py-1.5 text-sm font-semibold">Phase 0{active + 1}</p>
@@ -71,7 +72,7 @@ export default function Phases() {
         </div>
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div data-motion="rise" className="mt-8 flex justify-center">
         {phases.map((p, i) => (
           <button
             key={p.title}

@@ -8,7 +8,7 @@ import { Clipped, Grid } from "./shapes";
 export function Intro() {
   return (
     <section className="bg-white px-5 pb-14 pt-10 sm:px-8 lg:pb-16 lg:pt-14">
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[auto_1fr] lg:gap-16">
+      <div data-motion="intro" className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[auto_1fr] lg:gap-16">
         <h2 className="border-l-[6px] border-red-200 pl-6 text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:pl-8 lg:text-5xl lg:leading-[1.15]">
           Crafting Custom<br />Digital <span className="text-red-600">Journeys</span>
         </h2>
@@ -41,10 +41,10 @@ export function Steps() {
           <Grid dark />
           <div aria-hidden="true" className="absolute -bottom-28 -right-20 h-72 w-[34rem] rounded-full bg-red-600/60 blur-3xl" />
           <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[22rem_1fr] lg:items-center lg:gap-12 xl:grid-cols-[26rem_1fr]">
-            <h2 className="text-3xl leading-[1.2] text-white sm:text-4xl xl:text-[2.75rem] xl:leading-[1.2]">
+            <h2 data-motion="rise" className="text-3xl leading-[1.2] text-white sm:text-4xl xl:text-[2.75rem] xl:leading-[1.2]">
               3-Steps to Make Your Business an <span className="text-red-500">Online Powerhouse</span>
             </h2>
-            <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
+            <ol data-motion="row" className="grid gap-12 md:grid-cols-3 md:gap-8">
               {steps.map(({ title, text, Icon }, i) => (
                 <li key={title} className="relative">
                   <span className="relative grid h-[88px] w-[88px] place-items-center rounded-full bg-gradient-to-b from-white to-red-100 text-[#450a0a] md:ml-7">
@@ -52,7 +52,7 @@ export function Steps() {
                     <span className="absolute -right-4 -top-6 grid h-11 w-11 place-items-center rounded-full bg-red-600 text-lg font-bold text-white">{i + 1}</span>
                   </span>
                   {i < steps.length - 1 && (
-                    <span aria-hidden="true" className="absolute left-[148px] right-[-44px] top-11 hidden border-t-2 border-dashed border-red-600 md:block">
+                    <span data-link aria-hidden="true" className="absolute left-[148px] right-[-44px] top-11 hidden border-t-2 border-dashed border-red-600 md:block">
                       <span className="absolute -left-1 -top-[5px] h-2 w-2 rounded-full bg-red-600" />
                       <span className="absolute -right-1 -top-[5px] h-2 w-2 rounded-full bg-red-600" />
                     </span>
@@ -87,7 +87,7 @@ export function WhyChoose() {
       <svg aria-hidden="true" viewBox="0 0 400 180" preserveAspectRatio="none" className="absolute right-0 top-0 hidden h-[180px] w-[400px] lg:block">
         <path d="M0 30 C130 0 280 50 400 0 V150 C230 150 130 90 0 30Z" fill="#fee2e2" opacity="0.6" />
       </svg>
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+      <div data-motion="split" className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
         <div className="relative mx-auto w-full max-w-[640px] pl-[12%]">
           <svg aria-hidden="true" viewBox="0 0 580 290" className="absolute inset-0 h-full w-full overflow-visible">
             <defs><linearGradient id="wp-blob" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#dc2626" /><stop offset="1" stopColor="#f87171" /></linearGradient></defs>
@@ -96,7 +96,7 @@ export function WhyChoose() {
           <Clipped id="wp-why-photo" width={504} height={290} points={photoShape} radius={56} className="relative aspect-[504/290]">
             <Image src={photo("photo-1460925895917-afdab827c52f")} alt="Website analytics open on a laptop" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-left" />
           </Clipped>
-          <div className="absolute -bottom-8 left-0 flex items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_rgba(127,29,29,0.2)] sm:bottom-4 sm:left-[7%] sm:px-7 sm:py-5">
+          <div data-move="grow 800" className="absolute -bottom-8 left-0 flex items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_rgba(127,29,29,0.2)] sm:bottom-4 sm:left-[7%] sm:px-7 sm:py-5">
             <ChartNoAxesCombined size={44} strokeWidth={1.6} aria-hidden="true" className="text-red-600" />
             <ul className="text-sm font-bold leading-relaxed text-gray-900">
               {gains.map((g) => <li key={g}>{g}</li>)}

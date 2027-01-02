@@ -13,11 +13,11 @@ export default function Steps({ title = "3-Steps to Make Your Business", highlig
   return (
     <section className="relative overflow-hidden bg-[#2a0a0e] px-5 py-20 sm:px-8 lg:py-28">
       <div className="relative mx-auto max-w-7xl">
-        <Heading dark title={title} highlight={highlight} />
-        <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+        <div data-motion="rise"><Heading dark title={title} highlight={highlight} /></div>
+        <ol data-motion="row" className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
           {items.map((s, i) => (
             <li key={s.title} className="relative flex flex-col">
-              {i < items.length - 1 && <span aria-hidden="true" className="absolute left-20 right-[-2rem] top-10 hidden h-[3px] bg-red-600 md:block" />}
+              {i < items.length - 1 && <span data-link aria-hidden="true" className="absolute left-20 right-[-2rem] top-10 hidden h-[3px] bg-red-600 md:block" />}
               <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-red-600 text-3xl font-bold text-white shadow-[0_7px_0_#7f1d1d]">{i + 1}</span>
               <div className="mt-8 flex items-center gap-4">
                 <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-white">

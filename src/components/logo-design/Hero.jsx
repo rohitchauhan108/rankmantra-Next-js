@@ -54,7 +54,7 @@ export default function Hero() {
       </section>
 
       <div className="bg-white px-5 pb-14 pt-8 sm:px-8 lg:pb-20">
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-red-100">
+        <ul data-motion="row" className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-red-100">
           {benefits.map(({ Icon, label }) => (
             <li key={label[0]} className="flex items-center gap-3 sm:gap-5 lg:justify-center lg:py-3">
               <Icon strokeWidth={1.9} aria-hidden="true" className="h-8 w-8 shrink-0 text-red-600 sm:h-12 sm:w-12" />

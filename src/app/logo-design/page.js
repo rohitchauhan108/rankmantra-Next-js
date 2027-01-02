@@ -2,6 +2,8 @@
 
 import NavBar from "@/components/ui/NavBar";
 import Footer from "@/components/ui/Footer";
+import SectionMotion from "@/components/ui/SectionMotion";
+import motion from "@/components/ui/SectionMotion.module.css";
 import Hero from "@/components/logo-design/Hero";
 import { Identity, Services, Showcase, Steps, Work } from "@/components/logo-design/Sections";
 import { details } from "@/components/web-develop/Contact";
@@ -19,7 +21,7 @@ const [phone, email, address] = details;
 
 export default function LogoDesignPage() {
   return (
-    <div className="clean-type secondary-font overflow-x-clip bg-white text-zinc-800 selection:bg-red-100 selection:text-red-700">
+    <div className={`${motion.page} clean-type secondary-font overflow-x-clip bg-white text-zinc-800 selection:bg-red-100 selection:text-red-700`}>
       <NavBar />
       <Hero />
       <Services />
@@ -37,6 +39,7 @@ export default function LogoDesignPage() {
         items={[address, phone, email]}
       />
       <Footer />
+      <SectionMotion />
     </div>
   );
 }

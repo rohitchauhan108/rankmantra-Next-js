@@ -24,7 +24,7 @@ export function Services() {
   return (
     <section className="bg-white px-5 pb-16 pt-4 sm:px-8 lg:pb-20">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-24 lg:px-6">
+        <div data-motion="intro" className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-24 lg:px-6">
           <h2 className="text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]">
             Services<br /><span className={red}>We Provide</span>
           </h2>
@@ -32,7 +32,7 @@ export function Services() {
             End-to-end e-commerce solutions to build, customize, and grow your online store with the right technology and expertise.
           </p>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-7">
+        <ul data-motion="row" className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-7">
           {services.map(({ name, Icon, tone, href }) => (
             <li key={name} className="last:col-span-2 sm:last:col-span-1">
               <Link
@@ -55,25 +55,25 @@ const faces = ["1494790108377-be9c29b29330", "1507003211169-0a1dd7228f2d", "1438
 export function Delivered() {
   return (
     <section className="bg-white px-5 pb-24 pt-4 text-center sm:px-8 lg:pb-28">
-      <div className="relative mx-auto max-w-[800px]">
-        <svg aria-hidden="true" viewBox="0 0 800 84" fill="none" className="absolute inset-x-0 top-0 hidden h-[84px] w-full sm:block">
+      <div data-motion="parts" className="relative mx-auto max-w-[800px]">
+        <svg data-move="fade 800" aria-hidden="true" viewBox="0 0 800 84" fill="none" className="absolute inset-x-0 top-0 hidden h-[84px] w-full sm:block">
           <path d="M8 80 C40 50 80 40 130 40 H670 C720 40 760 50 792 80" stroke="#a8a29e" strokeWidth="2" strokeDasharray="7 7" />
         </svg>
-        <div className="relative flex justify-center gap-4 sm:gap-12">
+        <div data-motion="row" className="relative flex justify-center gap-4 sm:gap-12">
           {faces.map((id) => (
             <Image key={id} src={`https://images.unsplash.com/photo-${id}?q=80&w=170&h=170&fit=crop&crop=faces`} alt="" width={84} height={84} className="h-16 w-16 rounded-full border-4 border-white object-cover sm:h-[84px] sm:w-[84px]" />
           ))}
         </div>
       </div>
-      <h2 className="mt-9 text-3xl leading-[1.2] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.2]">
+      <h2 data-motion="rise" className="mt-9 text-3xl leading-[1.2] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.2]">
         100+ E-commerce are Done by using the <span className={`block ${red}`}>Web Development Technologies</span>
       </h2>
-      <div className="relative mx-auto mt-9 w-fit">
+      <div data-motion="rise" className="relative mx-auto mt-9 w-fit">
         <button type="button" onClick={scrollToContact} className={`${primaryButton} focus-visible:outline-red-600`}>
           Contact Us <ArrowUpRight size={18} aria-hidden="true" />
         </button>
-        <svg aria-hidden="true" viewBox="0 0 28 28" className="absolute -right-8 -top-4 h-7 w-7" stroke="#ef4444" strokeWidth="3" strokeLinecap="round"><path d="M4 14 L12 4 M10 22 L24 19" /></svg>
-        <svg aria-hidden="true" viewBox="0 0 28 28" className="absolute -bottom-5 -left-8 h-7 w-7" stroke="#ef4444" strokeWidth="3" strokeLinecap="round"><path d="M4 8 L18 9 M14 24 L24 14" /></svg>
+        <svg data-move="openRight 500" aria-hidden="true" viewBox="0 0 28 28" className="absolute -right-8 -top-4 h-7 w-7" stroke="#ef4444" strokeWidth="3" strokeLinecap="round"><path d="M4 14 L12 4 M10 22 L24 19" /></svg>
+        <svg data-move="openLeft 500" aria-hidden="true" viewBox="0 0 28 28" className="absolute -bottom-5 -left-8 h-7 w-7" stroke="#ef4444" strokeWidth="3" strokeLinecap="round"><path d="M4 8 L18 9 M14 24 L24 14" /></svg>
       </div>
     </section>
   );
@@ -83,7 +83,7 @@ export function Transform() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FAF7F5] to-white px-5 pb-20 pt-10 sm:px-8 lg:pb-24">
       <Grid />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[auto_1fr]">
+      <div data-motion="split" className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[auto_1fr]">
         <SalesLaptop />
         <div>
           <h2 className={heading}>How Our Web Application Services <span className={red}>Transform Your&nbsp;Business</span></h2>
@@ -105,7 +105,7 @@ export function Transform() {
 export function Responsive() {
   return (
     <section className="bg-white px-5 pb-20 sm:px-8 sm:pb-24 lg:pb-32">
-      <div className="relative mx-auto grid max-w-[82rem] items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-red-50 to-[#fdeaea] px-5 py-12 sm:px-10 lg:grid-cols-[1fr_auto] lg:gap-8 lg:px-12 lg:py-10 xl:px-16">
+      <div data-motion="panel" className="relative mx-auto grid max-w-[82rem] items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-red-50 to-[#fdeaea] px-5 py-12 sm:px-10 lg:grid-cols-[1fr_auto] lg:gap-8 lg:px-12 lg:py-10 xl:px-16">
         <Grid />
         <div className="relative">
           <h2 className={heading}>Responsive<br /><span className={red}>Web Design</span></h2>
@@ -145,10 +145,10 @@ export function Steps({ items = steps, cta = "View Plans", topGlow = false }) {
             <span className="absolute -bottom-40 -right-48 h-[30rem] w-[30rem] rounded-full bg-red-600/60 blur-3xl" />
           </div>
           <div className="relative mx-auto max-w-7xl">
-            <h2 className="text-center text-3xl leading-[1.2] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]">
+            <h2 data-motion="rise" className="text-center text-3xl leading-[1.2] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]">
               3-Steps to Make Your Business <br className="hidden sm:block" />an <span className="text-red-500">Online Powerhouse</span>
             </h2>
-            <ol className="mt-16 grid gap-14 md:grid-cols-3 md:gap-10 lg:gap-[72px]">
+            <ol data-motion="row" className="mt-16 grid gap-14 md:grid-cols-3 md:gap-10 lg:gap-[72px]">
               {items.map(({ title, text, Icon }, i) => (
                 <li key={title} className="relative flex flex-col items-center rounded-[28px] border border-white/15 bg-white/[0.07] px-6 pb-12 pt-4 text-center">
                   <span className="absolute -top-8 grid h-11 w-11 place-items-center rounded-full bg-red-600 text-lg font-bold">{i + 1}</span>
@@ -157,11 +157,11 @@ export function Steps({ items = steps, cta = "View Plans", topGlow = false }) {
                   </span>
                   <h3 className="mt-7 text-xl font-bold text-white lg:text-2xl">{title}</h3>
                   <p className="mt-3 max-w-[17rem] leading-relaxed text-red-100/80">{text}</p>
-                  {i < items.length - 1 && <ArrowRight aria-hidden="true" size={30} className="absolute left-[calc(100%+5px)] top-1/2 hidden -translate-y-1/2 text-red-500 md:block lg:left-[calc(100%+21px)]" />}
+                  {i < items.length - 1 && <ArrowRight data-link aria-hidden="true" size={30} className="absolute left-[calc(100%+5px)] top-1/2 hidden -translate-y-1/2 text-red-500 md:block lg:left-[calc(100%+21px)]" />}
                 </li>
               ))}
             </ol>
-            <div className="relative mt-8 text-center md:-mt-5">
+            <div data-motion="rise" className="relative mt-8 text-center md:-mt-5">
               <button type="button" onClick={scrollToContact} className={`${primaryButton} focus-visible:outline-white`}>
                 {cta} <ArrowUpRight size={18} aria-hidden="true" />
               </button>

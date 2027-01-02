@@ -6,6 +6,7 @@ import Image from "next/image";
 import { MonitorSmartphone, ShoppingCart, TrendingUp } from "lucide-react";
 import { photo } from "@/components/web-develop/Sections";
 import { Clipped, Stage, onQuad, roundedPath } from "@/components/wordpress-development/shapes";
+import motion from "@/components/ui/SectionMotion.module.css";
 
 const fill = "absolute inset-0 h-full w-full overflow-visible";
 
@@ -42,9 +43,9 @@ export const Watch = () => (
 
 const products = [Headphones, Sneaker, Watch];
 
-function CartBadge({ Icon = ShoppingCart, className, size }) {
+function CartBadge({ Icon = ShoppingCart, className, size, style }) {
   return (
-    <span className={`absolute grid place-items-center rounded-[24px] bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_6px_0_#7f1d1d,0_20px_34px_rgba(127,29,29,0.45)] ${className}`}>
+    <span style={style} className={`absolute grid place-items-center rounded-[24px] bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_6px_0_#7f1d1d,0_20px_34px_rgba(127,29,29,0.45)] ${className}`}>
       <Icon size={size} strokeWidth={1.9} />
     </span>
   );
@@ -75,7 +76,7 @@ function Awning() {
 
 export function StoreLaptop() {
   return (
-    <Stage width={720} height={480} className="mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]">
+    <Stage width={720} height={480} className={`${motion.center} mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]`}>
       <div aria-hidden="true">
         <svg viewBox="0 0 720 480" fill="none" className={fill}>
           <defs>
@@ -114,13 +115,15 @@ export function StoreLaptop() {
             <linearGradient id="shop-bag"><stop stopColor="#fdba9a" /><stop offset="0.72" stopColor="#f6a582" /><stop offset="0.73" stopColor="#d97f5c" /><stop offset="1" stopColor="#e08f6d" /></linearGradient>
           </defs>
           <Awning />
-          <ellipse cx="112" cy="392" rx="76" ry="9" fill="#000" opacity="0.35" />
-          <path d="M70 290 V252 C70 216 112 216 112 252 V290" stroke="#991b1b" strokeWidth="4" />
-          <path d="M44 268 H172 L178 384 L140 394 L36 388Z" fill="url(#shop-bag)" />
-          <path d="M92 290 V250 C92 212 142 212 142 250 V290" stroke="#dc2626" strokeWidth="4.5" />
-          <path d="M132 288 L152 300 L156 326 L142 340 L124 326 L122 300Z" fill="#dc2626" /><circle cx="134" cy="301" r="3.5" fill="#fff" />
+          <g className={motion.side} style={{ "--from": "170px 0" }}>
+            <ellipse cx="112" cy="392" rx="76" ry="9" fill="#000" opacity="0.35" />
+            <path d="M70 290 V252 C70 216 112 216 112 252 V290" stroke="#991b1b" strokeWidth="4" />
+            <path d="M44 268 H172 L178 384 L140 394 L36 388Z" fill="url(#shop-bag)" />
+            <path d="M92 290 V250 C92 212 142 212 142 250 V290" stroke="#dc2626" strokeWidth="4.5" />
+            <path d="M132 288 L152 300 L156 326 L142 340 L124 326 L122 300Z" fill="#dc2626" /><circle cx="134" cy="301" r="3.5" fill="#fff" />
+          </g>
         </svg>
-        <CartBadge className="left-[556px] top-[258px] h-[118px] w-[124px]" size={70} />
+        <CartBadge className={`${motion.side} left-[556px] top-[258px] h-[118px] w-[124px]`} style={{ "--from": "-170px 0" }} size={70} />
       </div>
     </Stage>
   );

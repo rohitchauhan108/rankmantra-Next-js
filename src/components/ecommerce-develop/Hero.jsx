@@ -55,7 +55,7 @@ export default function Hero() {
       </section>
 
       <div className="bg-gradient-to-b from-[#fff5f5] to-white px-5 pb-12 pt-6 sm:px-8 lg:pb-16">
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 lg:flex lg:justify-between lg:px-4">
+        <ul data-motion="row" className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 lg:flex lg:justify-between lg:px-4">
           {stats.map(({ Icon, value, label }) => (
             <li key={value} className="flex items-center gap-3 sm:gap-5">
               <Icon size={54} strokeWidth={1.8} aria-hidden="true" className="h-9 w-9 shrink-0 text-red-600 sm:h-[54px] sm:w-[54px]" />

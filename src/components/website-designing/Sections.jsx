@@ -7,13 +7,13 @@ import { PhotoRow, RedPanel } from "@/components/web-develop/Sections";
 export function Intro() {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-7xl gap-x-20 gap-y-8 lg:grid-cols-[1fr_1.2fr]">
-        <p className="text-xl font-semibold leading-relaxed text-gray-900 md:text-2xl md:leading-relaxed">
+      <div data-motion="parts" className="mx-auto grid max-w-7xl gap-x-20 gap-y-8 lg:grid-cols-[1fr_1.2fr]">
+        <p data-move="rise 0" className="text-xl font-semibold leading-relaxed text-gray-900 md:text-2xl md:leading-relaxed">
           Your website is often the first point of contact potential customers have with your business, making it a
           critical tool for creating a strong first impression. We specialize in custom website design services that are
           tailored to meet your specific business needs.
         </p>
-        <div className="space-y-5 text-base leading-relaxed text-gray-600 md:text-lg">
+        <div data-move="openRight 350" className="space-y-5 text-base leading-relaxed text-gray-600 md:text-lg">
           <p>
             Our team designs websites with a user-first approach, ensuring easy navigation and seamless functionality
             across all devices. We focus on creating responsive, mobile-friendly designs that deliver an exceptional

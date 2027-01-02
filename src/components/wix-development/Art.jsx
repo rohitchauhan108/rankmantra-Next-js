@@ -6,6 +6,7 @@ import { CalendarDays, CreditCard, Mail, ShoppingBag } from "lucide-react";
 import { SiWix } from "react-icons/si";
 import { Mountain } from "@/components/website-redesign/Art";
 import { Stage, onQuad, roundedPath } from "@/components/wordpress-development/shapes";
+import motion from "@/components/ui/SectionMotion.module.css";
 
 const fill = "absolute inset-0 h-full w-full overflow-visible";
 
@@ -14,7 +15,7 @@ const Bars = ({ widths, className = "bg-gray-300" }) => widths.map((w, i) => <sp
 /* The Wix editor on a laptop, with the Wix tile on its corner. */
 export function WixLaptop() {
   return (
-    <Stage width={720} height={480} className="mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]">
+    <Stage width={720} height={480} className={`${motion.center} mx-auto [--s:0.48] min-[420px]:[--s:0.54] sm:[--s:0.92] lg:[--s:0.7] xl:[--s:1]`}>
       <div aria-hidden="true">
         <svg viewBox="0 0 720 480" fill="none" className={fill}>
           <defs>
@@ -23,8 +24,8 @@ export function WixLaptop() {
             <filter id="wix-ring" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
           </defs>
           <ellipse cx="400" cy="270" rx="280" ry="180" fill="#dc2626" opacity="0.35" filter="url(#wix-glow)" />
-          <path d="M160 400 C70 300 90 130 220 76 C290 48 380 50 440 84" stroke="#ef4444" strokeWidth="9" filter="url(#wix-ring)" />
-          <path d="M160 400 C70 300 90 130 220 76 C290 48 380 50 440 84" stroke="#f87171" strokeWidth="1.5" strokeOpacity="0.8" />
+          <path className={motion.side} style={{ "--from": "120px 0" }} d="M160 400 C70 300 90 130 220 76 C290 48 380 50 440 84" stroke="#ef4444" strokeWidth="9" filter="url(#wix-ring)" />
+          <path className={motion.side} style={{ "--from": "120px 0" }} d="M160 400 C70 300 90 130 220 76 C290 48 380 50 440 84" stroke="#f87171" strokeWidth="1.5" strokeOpacity="0.8" />
           <path d={roundedPath([[161, 420], [646, 446], [516, 478], [0, 450]], 10)} fill="#57534e" />
           <path d={roundedPath([[161, 412], [646, 438], [516, 469], [0, 440]], 10)} fill="url(#wix-deck)" />
           <path d="M176 419 L612 441 L562 453 L112 428Z" fill="#292524" opacity="0.85" />
@@ -55,9 +56,9 @@ export function WixLaptop() {
           </div>
         </div>
 
-        <span className="absolute left-[546px] top-[18px] grid h-[118px] w-[118px] rotate-2 place-items-center rounded-[26px] bg-white text-black shadow-[0_6px_0_#d6d3d1,0_20px_34px_rgba(0,0,0,0.45)]"><SiWix size={82} /></span>
+        <span style={{ "--from": "-170px 40px" }} className={`${motion.side} absolute left-[546px] top-[18px] grid h-[118px] w-[118px] rotate-2 place-items-center rounded-[26px] bg-white text-black shadow-[0_6px_0_#d6d3d1,0_20px_34px_rgba(0,0,0,0.45)]`}><SiWix size={82} /></span>
         <svg viewBox="0 0 720 480" fill="none" className={fill} stroke="#fbbf24" strokeWidth="5" strokeLinecap="round">
-          <path d="M680 30 L674 10 M692 42 L710 24 M696 60 L718 58" />
+          <path className={motion.pop} d="M680 30 L674 10 M692 42 L710 24 M696 60 L718 58" />
         </svg>
       </div>
     </Stage>

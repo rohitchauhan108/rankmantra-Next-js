@@ -2,13 +2,11 @@
 
 const svg = { fill: "none", className: "h-full w-full", "aria-hidden": true };
 
-/* The R mark. `ink` is the colour of everything except the red sweep. */
-export const RMark = ({ ink = "#1c1917" }) => (
-  <svg viewBox="0 0 100 104" {...svg}>
-    <path d="M20 4 H66 C88 4 99 18 97 35 C96 45 90 51 80 54 C83 40 76 28 60 28 H18Z" fill={ink} />
-    <path d="M18 32 L36 43 C24 46 17 52 12 62Z" fill={ink} />
-    <path d="M56 71 C66 70 74 68 80 65 L96 102 H72Z" fill={ink} />
-    <path d="M2 102 C3 72 20 53 48 51 C68 50 84 49 96 40 C96 58 80 67 56 69 C36 71 25 82 24 102Z" fill="#dc2626" />
+/* RankMantra's own "rm" mark, traced from the favicon so it stays sharp at any size. */
+export const RmMark = () => (
+  <svg viewBox="24 71.5 150.5 58" {...svg}>
+    <path d="M24 129.5 V84.5 Q24 71.5 37 71.5 H73.5 V89 H46.5 Q43.5 89 43.5 92 V129.5Z" fill="#dd0b13" />
+    <path d="M85 129.5 V71.5 H161.5 Q174.5 71.5 174.5 84.5 V129.5 H155 V92 Q155 89 152 89 H138 V129.5 H118.5 V89 H105 V129.5Z" fill="#494949" />
   </svg>
 );
 

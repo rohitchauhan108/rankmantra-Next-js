@@ -9,7 +9,7 @@ const steps = [
   { title: "Win online", text: "Take charge of all search engines and business listings with our all-in-one marketing solutions!", img: "/assets/win.jpg", btn: "Start winning" },
 ];
 
-export default function Steps({ title = "3-Steps to Make Your Business an Online Powerhouse", highlight, items = steps }) {
+export default function Steps({ title = "3-Steps to Make Your Business", highlight = "an Online Powerhouse", items = steps }) {
   return (
     <section className="relative overflow-hidden bg-[#2a0a0e] px-5 py-20 sm:px-8 lg:py-28">
       <div className="relative mx-auto max-w-7xl">

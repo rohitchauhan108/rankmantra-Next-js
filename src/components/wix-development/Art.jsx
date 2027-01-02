@@ -133,9 +133,10 @@ const scenes = {
 
 const leaves = [[-44, 70], [-26, 44], [-6, 30], [16, 34], [36, 50], [48, 78], [-36, 100], [42, 104]];
 
-/* A laptop on a desk in a softly blurred room. Fills its 540 × 312 parent. */
-export function DeskLaptop({ scene }) {
-  const { lid, base, plant, Screen, logo } = scenes[scene];
+/* A laptop on a desk in a softly blurred room. Fills its 540 × 312 parent.
+   Other pages pass their own `view`; `scene` then only keeps its gradients apart. */
+export function DeskLaptop({ scene, view = scenes[scene] }) {
+  const { lid, base, plant, Screen, logo } = view;
   const id = `wix-${scene}`;
   return (
     <div aria-hidden="true" className="absolute inset-0">

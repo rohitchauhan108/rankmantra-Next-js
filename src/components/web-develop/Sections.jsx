@@ -50,22 +50,6 @@ export function FramedPhoto({ image, alt, className = "" }) {
   );
 }
 
-/* Text beside a framed photo. `paper` is the tinted band with the photo on the right. */
-export function PhotoRow({ image, alt, title, highlight, paper = false, children }) {
-  return (
-    <section className={`px-5 py-20 sm:px-8 lg:py-28 ${paper ? "border-y border-[#eadfd9] bg-[#FAF7F5]" : "bg-white"}`}>
-      <div data-motion="split" className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <FramedPhoto image={image} alt={alt} className={paper ? "lg:order-2" : ""} />
-        <div>
-          <Heading title={title} highlight={highlight} />
-          <div className={`${body} text-gray-600`}>{children}</div>
-          <ContactLink />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function CustomApps() {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">

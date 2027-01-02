@@ -127,8 +127,9 @@ const steps = [
   { title: "Win Online", text: "We build, launch, and help you grow your online store with ongoing support.", Icon: Rocket },
 ];
 
-/* Pulled up over the section before it, so the wavy top edge has something to cut into. */
-export function Steps({ items = steps, cta = "View Plans", topGlow = false }) {
+/* Pulled up over the section before it, so the wavy top edge has something to cut into.
+   `roundIcons` puts each icon in a red circle; an empty `cta` leaves the button out. */
+export function Steps({ items = steps, cta = "View Plans", topGlow = false, roundIcons = false }) {
   const wave = "absolute inset-x-0 h-[50px] w-full sm:h-[70px] lg:h-[90px]";
   return (
     <section className="relative -mt-[50px] text-white sm:-mt-[70px] lg:-mt-[90px]">
@@ -151,8 +152,8 @@ export function Steps({ items = steps, cta = "View Plans", topGlow = false }) {
             <ol data-motion="row" className="mt-16 grid gap-14 md:grid-cols-3 md:gap-10 lg:gap-[72px]">
               {items.map(({ title, text, Icon }, i) => (
                 <li key={title} className="relative flex flex-col items-center rounded-[28px] border border-white/15 bg-white/[0.07] px-6 pb-12 pt-4 text-center">
-                  <span className="absolute -top-8 grid h-11 w-11 place-items-center rounded-full bg-red-600 text-lg font-bold">{i + 1}</span>
-                  <span className="grid h-20 w-20 place-items-center rounded-[22px] bg-gradient-to-b from-white to-red-100 text-red-600 shadow-[0_6px_0_#7f1d1d]">
+                  <span className={`absolute grid place-items-center rounded-full font-bold ${roundIcons ? "-top-[54px] z-10 h-9 w-9 bg-white text-red-600" : "-top-8 h-11 w-11 bg-red-600 text-lg"}`}>{i + 1}</span>
+                  <span className={`grid h-20 w-20 place-items-center ${roundIcons ? "-mt-11 rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_5px_0_#7f1d1d]" : "rounded-[22px] bg-gradient-to-b from-white to-red-100 text-red-600 shadow-[0_6px_0_#7f1d1d]"}`}>
                     <Icon size={42} strokeWidth={1.9} aria-hidden="true" />
                   </span>
                   <h3 className="mt-7 text-xl font-bold text-white lg:text-2xl">{title}</h3>
@@ -161,11 +162,13 @@ export function Steps({ items = steps, cta = "View Plans", topGlow = false }) {
                 </li>
               ))}
             </ol>
-            <div data-motion="rise" className="relative mt-8 text-center md:-mt-5">
-              <button type="button" onClick={scrollToContact} className={`${primaryButton} focus-visible:outline-white`}>
-                {cta} <ArrowUpRight size={18} aria-hidden="true" />
-              </button>
-            </div>
+            {cta && (
+              <div data-motion="rise" className="relative mt-8 text-center md:-mt-5">
+                <button type="button" onClick={scrollToContact} className={`${primaryButton} focus-visible:outline-white`}>
+                  {cta} <ArrowUpRight size={18} aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
           <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" className={`${wave} -bottom-px`}>
             <path d="M0 56 C80 26 130 8 220 12 C320 16 400 38 500 40 L440 91 H0Z M940 44 C1060 2 1240 40 1440 50 V91 H960Z" fill="#fca5a5" opacity="0.6" />

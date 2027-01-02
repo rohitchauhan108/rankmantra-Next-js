@@ -1,98 +1,85 @@
 "use client";
 
-/* Website Designing's own text and photos, in the Web Development page's section styles. */
+import { ChartNoAxesColumnIncreasing, PanelsTopLeft, Settings, ShieldCheck, UserRound } from "lucide-react";
+import { CheckList } from "@/components/seo/Sections";
+import { Grid } from "@/components/wordpress-development/shapes";
+import { ServicePicture } from "./Art";
 
-import { PhotoRow, RedPanel } from "@/components/web-develop/Sections";
+const red = "text-red-600";
+const bigHeading = "text-3xl leading-[1.15] text-gray-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]";
 
 export function Intro() {
   return (
-    <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
-      <div data-motion="parts" className="mx-auto grid max-w-7xl gap-x-20 gap-y-8 lg:grid-cols-[1fr_1.2fr]">
-        <p data-move="rise 0" className="text-xl font-semibold leading-relaxed text-gray-900 md:text-2xl md:leading-relaxed">
-          Your website is often the first point of contact potential customers have with your business, making it a
-          critical tool for creating a strong first impression. We specialize in custom website design services that are
-          tailored to meet your specific business needs.
+    <section className="bg-white px-5 pb-16 pt-4 sm:px-8 lg:pb-20">
+      <div data-motion="intro" className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-8">
+        <h2 className={bigHeading}>Designing Websites <br />that Grow <span className={red}>Your <br className="hidden lg:block" />Business</span></h2>
+        <p className="text-base leading-relaxed text-gray-600 lg:border-l-[6px] lg:border-gray-200 lg:py-4 lg:pl-16 lg:text-lg lg:leading-relaxed">
+          Your website is the first point of contact for potential customers. We create custom website designs that not
+          only look great but also deliver a seamless experience, build trust, and drive meaningful results for your business.
         </p>
-        <div data-move="openRight 350" className="space-y-5 text-base leading-relaxed text-gray-600 md:text-lg">
-          <p>
-            Our team designs websites with a user-first approach, ensuring easy navigation and seamless functionality
-            across all devices. We focus on creating responsive, mobile-friendly designs that deliver an exceptional
-            experience for visitors, whether they&apos;re browsing on a desktop or smartphone. With built-in SEO
-            optimization, your site will be positioned to rank higher on search engines, attracting more organic traffic.
-          </p>
-          <p>
-            From stunning visuals to intuitive user interfaces, our goal is to ensure your website not only looks amazing
-            but also drives results. Whether you need a simple landing page or a fully functional e-commerce site,
-            we&apos;re here to bring your vision to life and help your business thrive online. Let us create a website
-            that leaves a lasting impression.
-          </p>
-        </div>
       </div>
     </section>
   );
 }
 
-export function UxDesign() {
-  return (
-    <section className="bg-white px-5 pb-24 sm:px-8 lg:pb-32">
-      <RedPanel image="photo-1545235617-9465d2a55698" alt="UX Design" title="User Experience (UX) Design">
-        <p>Clear, intuitive menus and search options make it easy for users to find what they need.</p>
-        <p>
-          Your website will adapt seamlessly to all devices—smartphones, tablets, and desktops. Fast-loading pages to
-          retain visitors and improve overall performance.
-        </p>
-        <p>
-          We ensure your site is accessible to all, including those with disabilities, using screen readers, and
-          high-contrast text.
-        </p>
-      </RedPanel>
-    </section>
-  );
-}
+const services = [
+  {
+    scene: "ux", Icon: UserRound, title: <>User Experience <br /><span className={red}>(UX)</span> Design</>,
+    text: "We design intuitive and engaging user experiences that make it easy for your visitors to browse, interact, and take action.",
+    points: ["User-friendly & goal-oriented design", "Better engagement & conversions"],
+  },
+  {
+    scene: "ui", Icon: PanelsTopLeft, title: <>User Interface <br /><span className={red}>(UI)</span> Design</>,
+    text: "We craft clean, modern, and visually appealing interfaces that reflect your brand and create a lasting impression.",
+    points: ["Brand-focused & modern layouts", "Consistent and visually striking design"],
+  },
+  {
+    scene: "security", Icon: ShieldCheck, title: "Security",
+    text: "We build secure websites with best practices to protect your data, users, and business from potential threats.",
+    points: ["Secure and up-to-date setup", "Protection against common risks"],
+  },
+  {
+    scene: "analytics", Icon: ChartNoAxesColumnIncreasing, title: "Analytics & Testing",
+    text: "We analyze user behavior, test performance, and make data-driven improvements to ensure your website delivers the best results.",
+    points: ["Performance & user behavior analysis", "Continuous testing & optimization"],
+  },
+  {
+    scene: "maintenance", Icon: Settings, title: "Maintenance",
+    text: "We keep your website running smoothly with regular updates, security checks, and ongoing technical support.",
+    points: ["Regular updates & backups", "Quick issue resolution & support"],
+  },
+];
 
-export function UiDesign() {
+export function Services() {
+  const line = <span aria-hidden="true" className="hidden h-[3px] w-[90px] shrink-0 rounded-full bg-red-400 xl:block" />;
   return (
-    <PhotoRow paper image="photo-1558655146-d09347e92766" alt="UI Design" title="User Interface" highlight="(UI) Design">
-      <p>A cohesive design with consistent colors, fonts, and elements across the site.</p>
-      <p>Important elements like headlines and calls-to-action (CTAs) will grab attention.</p>
-      <p>Proper spacing between elements to prevent clutter and enhance readability.</p>
-    </PhotoRow>
-  );
-}
-
-export function Security() {
-  return (
-    <PhotoRow image="photo-1550751827-4bd374c3f58b" alt="Security" title="Security">
-      <p>
-        Protect your users&apos; data with secure Socket Layer encryption, building trust. Regular backups ensure your
-        data is safe.
-      </p>
-      <p>We implement measures to protect against hacking and other vulnerabilities.</p>
-      <p>We lead drag and drop website builders and make best use of robust SEO capabilities.</p>
-    </PhotoRow>
-  );
-}
-
-export function Analytics() {
-  return (
-    <PhotoRow paper image="photo-1460925895917-afdab827c52f" alt="Analytics" title="Analytics" highlight="& Testing">
-      <p>Tools like Google Analytics help monitor performance and improve your website.</p>
-      <p>We test different page versions to ensure the best user experience and conversion rates.</p>
-    </PhotoRow>
-  );
-}
-
-export function Maintenance() {
-  return (
-    <section className="bg-white px-5 pb-24 pt-20 sm:px-8 lg:pb-32 lg:pt-28">
-      <RedPanel image="photo-1517245386807-bb43f82c33c4" alt="Maintenance" title="Maintenance">
-        <p>Keep your website’s content, software, and plugins up-to-date.</p>
-        <p>We constantly monitor for issues, ensuring a smooth and error-free experience for your visitors.</p>
-        <p>
-          We continuously monitor and improve your website’s performance to ensure fast loading times, seamless user
-          experiences, and high efficiency, even as traffic grows.
-        </p>
-      </RedPanel>
+    <section className="relative overflow-hidden bg-white px-5 pb-28 pt-2 sm:px-8 sm:pb-36 lg:pb-44">
+      <Grid />
+      <div className="relative">
+        <div data-motion="title" className="flex items-center justify-center gap-9">
+          {line}
+          <h2 className={`text-center ${bigHeading}`}>Our <span className={red}>Website Designing</span> Services</h2>
+          {line}
+        </div>
+        <ul className="mx-auto mt-14 max-w-7xl space-y-16 lg:mt-16 lg:space-y-14">
+          {services.map(({ scene, Icon, title, text, points }, i) => {
+            const flip = i % 2 === 1;
+            return (
+              <li key={scene} data-motion="split" className="mx-auto grid max-w-[540px] items-center gap-10 lg:max-w-none lg:grid-cols-2 lg:gap-14 xl:gap-20">
+                <div className={flip ? "lg:order-2" : ""}><ServicePicture scene={scene} flip={flip} /></div>
+                <div className={flip ? "lg:pl-6" : ""}>
+                  <h3 className="flex items-center gap-5 text-3xl font-bold leading-[1.15] text-gray-900 sm:text-4xl lg:text-3xl xl:text-[2.6rem] xl:leading-[1.15]">
+                    <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-red-50 text-red-600 shadow-[0_8px_18px_rgba(220,38,38,0.18)] sm:h-20 sm:w-20"><Icon className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.8} /></span>
+                    <span>{title}</span>
+                  </h3>
+                  <p className="mt-5 max-w-[32rem] text-base leading-relaxed text-gray-600 xl:text-lg xl:leading-relaxed">{text}</p>
+                  <CheckList items={points} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
